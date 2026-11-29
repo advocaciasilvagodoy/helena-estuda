@@ -1,0 +1,823 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#27185c"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Helena Estuda"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui}img{max-width:100%}[hidden]{display:none!important}</style></head><body><title>Helena Estuda</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap">
+<style>
+/* Layout: one-screen phone app, sticky top bar with rank + XP, scrolling content, bottom nav. Single committed look: castle at night (deep indigo) with parchment cards and banner colors. */
+:root{
+  --bg:#1b1240; --bg2:#27185c; --bg3:#33216f;
+  --card:#fff8ec; --card2:#f3e9d2; --card-fg:#2a1b4e; --card-muted:#6b5b8e;
+  --fg:#f6f1ff; --muted:#b9aee0; --line:rgba(255,255,255,.14);
+  --gold:#ffc53d; --gold-dk:#b7820a; --emerald:#2ec27e; --ruby:#ff5d73; --sky:#4cc9f0; --violet:#8b5cf6; --orange:#ff9f43;
+  --display:"Fredoka","Nunito",system-ui,sans-serif; --body:"Nunito",system-ui,sans-serif;
+  --r:18px; --nav-h:64px;
+  color-scheme:dark;
+}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.45;-webkit-text-size-adjust:100%}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg2)}
+*{box-sizing:border-box}
+button{font:inherit;cursor:pointer;border:0;border-radius:14px;color:inherit;background:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button:focus-visible,a:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+h1,h2,h3{font-family:var(--display);line-height:1.15;margin:0;text-wrap:balance;letter-spacing:.2px}
+p{margin:0}
+.hidden{display:none!important}
+
+/* top bar */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--bg2);border-bottom:1px solid var(--line);padding-block:10px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.top-row{display:flex;align-items:center;gap:12px}
+.avatar{width:46px;height:46px;border-radius:50%;background:var(--bg3);display:grid;place-items:center;font-size:26px;border:2px solid var(--gold);flex:none}
+.who{flex:1;min-width:0}
+.who .name{font-family:var(--display);font-weight:700;font-size:17px}
+.who .rank{color:var(--gold);font-size:13px;font-weight:700;letter-spacing:.3px;text-transform:uppercase}
+.stats{display:flex;gap:8px;flex:none}
+.pill{background:var(--bg3);border-radius:999px;padding:5px 10px;font-weight:800;font-size:13px;display:flex;align-items:center;gap:5px;font-variant-numeric:tabular-nums}
+.xpbar{margin-top:8px;height:10px;border-radius:999px;background:rgba(0,0,0,.35);overflow:hidden;position:relative}
+.xpbar>i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),#ffe08a);border-radius:999px;transition:width .5s ease}
+.xplabel{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:4px;font-variant-numeric:tabular-nums}
+
+/* main */
+main{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:16px calc(var(--nav-h) + 24px + env(safe-area-inset-bottom,0px));max-width:560px;margin:0 auto}
+.stack{display:grid;gap:14px}
+.card{background:var(--card);color:var(--card-fg);border-radius:var(--r);padding:16px;box-shadow:0 6px 0 rgba(0,0,0,.25)}
+.card.dark{background:var(--bg3);color:var(--fg);box-shadow:none;border:1px solid var(--line)}
+.eyebrow{font-size:12px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--card-muted)}
+.card.dark .eyebrow{color:var(--muted)}
+.h-xl{font-size:28px;font-weight:700}
+.h-lg{font-size:22px;font-weight:700}
+.h-md{font-size:18px;font-weight:600}
+.muted{color:var(--card-muted)}
+.card.dark .muted{color:var(--muted)}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.grow{flex:1;min-width:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 18px;border-radius:14px;font-family:var(--display);font-weight:700;font-size:17px;color:#1b1240;background:var(--gold);box-shadow:0 4px 0 var(--gold-dk);transition:transform .08s}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--gold-dk)}
+.btn.full{width:100%}
+.btn.ghost{background:transparent;color:var(--fg);box-shadow:none;border:2px solid var(--line)}
+.card:not(.dark) .btn.ghost{color:var(--card-fg);border-color:#cbbfa5}
+.btn.green{background:var(--emerald);box-shadow:0 4px 0 #15804f;color:#07261a}
+.btn.sky{background:var(--sky);box-shadow:0 4px 0 #1b8db0;color:#062430}
+.btn.ruby{background:var(--ruby);box-shadow:0 4px 0 #b0263a;color:#fff}
+.btn.sm{padding:9px 14px;font-size:15px}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.back{display:inline-flex;align-items:center;gap:6px;color:var(--muted);font-weight:800;padding:6px 0;margin-bottom:6px}
+
+/* exam banner */
+.exam{background:linear-gradient(135deg,#3b1f7a,#5b2ea8);border:1px solid rgba(255,255,255,.2);border-radius:var(--r);padding:16px;display:flex;gap:14px;align-items:center}
+.exam .big{font-size:44px;line-height:1}
+.exam .count{font-family:var(--display);font-size:20px;font-weight:700}
+
+/* world map */
+.worlds{display:grid;gap:12px}
+.world{display:flex;align-items:center;gap:14px;padding:14px;border-radius:var(--r);background:var(--card);color:var(--card-fg);text-align:left;width:100%;box-shadow:0 6px 0 rgba(0,0,0,.25);position:relative}
+.world .ico{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;font-size:28px;flex:none;color:#fff}
+.world .t{font-family:var(--display);font-weight:700;font-size:18px}
+.world .s{font-size:13px;color:var(--card-muted);margin-top:2px}
+.world .stars{font-size:15px;letter-spacing:1px}
+.world.locked{filter:grayscale(.9);opacity:.6}
+.world.boss{background:linear-gradient(135deg,#2a1b4e,#5b2ea8);color:#fff;border:2px solid var(--gold)}
+.world.boss .s{color:var(--muted)}
+.lock{position:absolute;right:14px;top:50%;transform:translateY(-50%);font-size:22px}
+
+/* quick actions grid */
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tile{padding:14px;border-radius:var(--r);background:var(--bg3);border:1px solid var(--line);text-align:left;color:var(--fg);display:grid;gap:4px}
+.tile .ico{font-size:26px}
+.tile .t{font-family:var(--display);font-weight:700;font-size:16px}
+.tile .s{font-size:12px;color:var(--muted)}
+
+/* bottom nav */
+nav.bottom{position:fixed;left:0;right:0;bottom:0;z-index:9;background:var(--bg2);border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom,0px);padding-left:max(0px,env(safe-area-inset-left,0px));padding-right:max(0px,env(safe-area-inset-right,0px))}
+nav.bottom button{flex:1;height:var(--nav-h);display:grid;place-items:center;gap:0;font-size:11px;font-weight:800;color:var(--muted);border-radius:0}
+nav.bottom button span{font-size:22px;line-height:1}
+nav.bottom button.on{color:var(--gold)}
+
+/* reading cards */
+.lesson{display:grid;gap:12px}
+.lesson .card h3{font-size:19px;margin-bottom:6px}
+.lesson ul{margin:8px 0 0;padding-left:20px}
+.lesson li{margin:3px 0}
+.dica{margin-top:10px;background:#fff1c2;border-left:5px solid var(--gold);border-radius:10px;padding:10px 12px;font-size:15px}
+.dica b{color:#7a5200}
+.hl{background:#ffe59a;border-radius:4px;padding:0 3px;font-weight:800}
+.progress-dots{display:flex;gap:6px;justify-content:center;margin:6px 0}
+.progress-dots i{width:8px;height:8px;border-radius:50%;background:var(--line)}
+.progress-dots i.on{background:var(--gold)}
+
+/* flashcards */
+.flash{perspective:1200px;min-height:260px}
+.flash .inner{position:relative;min-height:260px;transition:transform .5s;transform-style:preserve-3d}
+.flash.flipped .inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:var(--r);padding:22px;display:grid;place-items:center;text-align:center;backface-visibility:hidden;-webkit-backface-visibility:hidden;font-size:20px;font-weight:700;line-height:1.35}
+.face.front{background:var(--card);color:var(--card-fg)}
+.face.back{background:#2ec27e;color:#07261a;transform:rotateY(180deg);font-size:18px;font-weight:700}
+.face small{display:block;font-size:12px;letter-spacing:1px;text-transform:uppercase;opacity:.65;margin-bottom:10px;font-weight:800}
+@media (prefers-reduced-motion:reduce){.flash .inner{transition:none}.btn{transition:none}}
+
+/* quiz */
+.qhead{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.qbar{flex:1;height:10px;border-radius:999px;background:rgba(0,0,0,.35);overflow:hidden}
+.qbar>i{display:block;height:100%;background:var(--emerald);transition:width .3s}
+.qnum{font-weight:800;color:var(--muted);font-variant-numeric:tabular-nums;font-size:14px}
+.combo{background:var(--orange);color:#3a1d00;border-radius:999px;padding:3px 10px;font-weight:800;font-size:13px}
+.question{font-family:var(--display);font-size:21px;font-weight:600;line-height:1.3}
+.qtype{display:inline-block;font-size:12px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:#fff;background:var(--violet);border-radius:999px;padding:3px 10px;margin-bottom:10px}
+.opts{display:grid;gap:10px;margin-top:14px}
+.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:14px;border-radius:14px;background:#fff;border:2px solid #e7dcc3;color:var(--card-fg);font-weight:700;font-size:16px;line-height:1.3}
+.opt .k{width:30px;height:30px;border-radius:50%;background:var(--card2);display:grid;place-items:center;font-family:var(--display);font-weight:700;flex:none}
+.opt.ok{background:#d9f7e8;border-color:var(--emerald)}
+.opt.ok .k{background:var(--emerald);color:#fff}
+.opt.bad{background:#ffe0e5;border-color:var(--ruby)}
+.opt.bad .k{background:var(--ruby);color:#fff}
+.opt[disabled]{cursor:default}
+.feedback{margin-top:14px;border-radius:14px;padding:14px;font-size:15px;line-height:1.4}
+.feedback.ok{background:#d9f7e8;color:#0a3d26}
+.feedback.bad{background:#ffe0e5;color:#5a0e1a}
+.feedback b{font-family:var(--display);font-size:18px;display:block;margin-bottom:4px}
+.match{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.match .col{display:grid;gap:8px;align-content:start}
+.mopt{padding:12px 10px;border-radius:12px;background:#fff;border:2px solid #e7dcc3;color:var(--card-fg);font-weight:700;font-size:14px;line-height:1.25;min-height:58px;display:grid;place-items:center;text-align:center;width:100%}
+.mopt.sel{border-color:var(--sky);background:#e3f6fc}
+.mopt.done{border-color:var(--emerald);background:#d9f7e8;opacity:.75}
+.mopt.shake{animation:shake .3s}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+textarea{width:100%;min-height:90px;border-radius:12px;border:2px solid #e7dcc3;padding:12px;font:inherit;font-size:15px;background:#fff;color:var(--card-fg);resize:vertical}
+.modelo{margin-top:12px;background:#ece4ff;border-left:5px solid var(--violet);border-radius:10px;padding:12px;font-size:15px}
+.selfgrade{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.selfgrade .btn{padding:12px 6px;font-size:14px}
+
+/* results */
+.result{text-align:center;padding:26px 16px}
+.result .big{font-size:64px;line-height:1}
+.result .stars{font-size:40px;letter-spacing:4px;margin:8px 0}
+.result .pct{font-family:var(--display);font-size:46px;font-weight:700;font-variant-numeric:tabular-nums}
+.gain{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:12px 0}
+.gain .pill{background:var(--card2);color:var(--card-fg);font-size:15px}
+
+/* plan */
+.check{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;padding:12px;border-radius:14px;background:#fff;border:2px solid #e7dcc3;color:var(--card-fg)}
+.check .box{width:28px;height:28px;border-radius:9px;border:2px solid var(--card-muted);display:grid;place-items:center;flex:none;font-weight:900}
+.check.on .box{background:var(--emerald);border-color:var(--emerald);color:#fff}
+.check.on .t{text-decoration:line-through;opacity:.6}
+.check .t{font-weight:800}
+.check .s{font-size:13px;color:var(--card-muted)}
+
+/* treasure */
+.reward{display:flex;gap:12px;align-items:center;padding:12px;border-radius:14px;background:#fff;border:2px solid #e7dcc3;color:var(--card-fg)}
+.reward .cost{font-family:var(--display);font-weight:700;font-size:18px;color:var(--gold-dk);white-space:nowrap;font-variant-numeric:tabular-nums}
+.reward input{width:100%;border:0;border-bottom:2px dashed #cbbfa5;background:transparent;font:inherit;font-weight:700;color:var(--card-fg);padding:4px 0}
+.reward.got{opacity:.6}
+
+/* report */
+table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid #e7dcc3}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.6px;color:var(--card-muted)}
+.bar{height:8px;border-radius:999px;background:#eadfc6;overflow:hidden}
+.bar>i{display:block;height:100%;background:var(--emerald)}
+
+/* mind map */
+.mind{display:grid;gap:10px}
+.mind .center{background:linear-gradient(135deg,var(--gold),#ffe08a);color:#3a2a00;border-radius:var(--r);padding:16px;text-align:center;font-family:var(--display);font-weight:700;font-size:22px}
+.branch{border-radius:var(--r);padding:12px 14px;color:#fff}
+.branch h3{font-size:17px;margin-bottom:6px}
+.branch ul{margin:0;padding-left:18px;font-size:14px}
+.branch li{margin:2px 0}
+.mind.teste li{filter:blur(6px);cursor:pointer;user-select:none;transition:filter .3s}
+.mind.teste li.show{filter:none}
+
+/* história animada */
+.stage{position:relative;height:300px;border-radius:var(--r);overflow:hidden;background:linear-gradient(#8fd3ff 0%,#dff4ff 55%,#7cc46a 55%,#4f9a3f 100%);box-shadow:0 6px 0 rgba(0,0,0,.25)}
+.stage.dusk{background:linear-gradient(#5b2ea8 0%,#ff9f43 60%,#6b4a2b 60%,#3f2a16 100%)}
+.stage.church{background:linear-gradient(#1b1240 0%,#3b1f7a 60%,#8a7a52 60%,#5e5238 100%)}
+.stage.night{background:linear-gradient(#0d0a2a 0%,#27185c 60%,#1f4a2a 60%,#143318 100%)}
+.stage.hall{background:linear-gradient(#7a1f3a 0%,#b03a55 60%,#c9a86a 60%,#8a6a3a 100%)}
+.sun{position:absolute;top:18px;right:22px;width:52px;height:52px;border-radius:50%;background:#ffe08a;box-shadow:0 0 30px #ffd34d;animation:spin 12s linear infinite}
+.moon{position:absolute;top:16px;right:26px;width:44px;height:44px;border-radius:50%;background:#fff6d5;box-shadow:0 0 24px #fff}
+.cloud{position:absolute;top:30px;left:-120px;font-size:40px;opacity:.9;animation:cloud 26s linear infinite}
+.cloud.c2{top:70px;animation-duration:38s;animation-delay:-14s;font-size:30px}
+@keyframes cloud{to{transform:translateX(calc(100vw + 140px))}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.actor{position:absolute;font-size:56px;line-height:1;transform:translate(-50%,-50%);filter:drop-shadow(0 6px 4px rgba(0,0,0,.25));animation-fill-mode:both}
+.actor.big{font-size:92px}.actor.small{font-size:36px}
+.actor.inL{animation:inL .8s cubic-bezier(.2,.9,.3,1.2)}
+.actor.inR{animation:inR .8s cubic-bezier(.2,.9,.3,1.2)}
+.actor.pop{animation:pop .6s cubic-bezier(.2,.9,.3,1.4)}
+.actor.float{animation:floaty 2.6s ease-in-out infinite}
+.actor.walk{animation:walk 1s ease-in-out infinite}
+.actor.shake2{animation:shake .5s ease-in-out 3}
+@keyframes inL{from{opacity:0;transform:translate(-50%,-50%) translateX(-160px)}to{opacity:1;transform:translate(-50%,-50%)}}
+@keyframes inR{from{opacity:0;transform:translate(-50%,-50%) translateX(160px)}to{opacity:1;transform:translate(-50%,-50%)}}
+@keyframes pop{from{opacity:0;transform:translate(-50%,-50%) scale(.2)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+@keyframes floaty{0%,100%{transform:translate(-50%,-50%) translateY(0)}50%{transform:translate(-50%,-50%) translateY(-12px)}}
+@keyframes walk{0%,100%{transform:translate(-50%,-50%) rotate(-5deg)}50%{transform:translate(-50%,-50%) rotate(5deg) translateY(-4px)}}
+.bubble{position:absolute;background:#fff;color:#2a1b4e;border-radius:14px;padding:8px 12px;font-weight:800;font-size:14px;max-width:46%;box-shadow:0 4px 12px rgba(0,0,0,.25);animation:popB .5s .6s both;line-height:1.25}
+@keyframes popB{from{opacity:0;transform:scale(.2)}to{opacity:1;transform:scale(1)}}
+@keyframes popL{from{opacity:0;transform:translateX(-50%) scale(.2)}to{opacity:1;transform:translateX(-50%) scale(1)}}
+.bubble::after{content:"";position:absolute;bottom:-8px;left:22px;border:8px solid transparent;border-top-color:#fff;border-bottom:0}
+.label{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);background:var(--gold);color:#1b1240;font-family:var(--display);font-weight:700;font-size:18px;padding:6px 14px;border-radius:999px;white-space:nowrap;animation:popL .5s .9s both;max-width:92%;overflow:hidden;text-overflow:ellipsis}
+.story-text{font-size:17px;line-height:1.5}
+.story-text b{color:#7a3e00;background:#ffe59a;border-radius:4px;padding:0 3px}
+.controls{display:grid;grid-template-columns:1fr 1.4fr 1fr;gap:8px}
+@media (prefers-reduced-motion:reduce){.actor,.bubble,.label,.cloud,.sun{animation:none!important;opacity:1}}
+
+/* toast + confetti */
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--nav-h) + 16px + env(safe-area-inset-bottom,0px));background:var(--gold);color:#1b1240;font-family:var(--display);font-weight:700;padding:12px 18px;border-radius:999px;z-index:20;box-shadow:0 6px 20px rgba(0,0,0,.4);max-width:90vw;text-align:center}
+canvas#confetti{position:fixed;inset:0;pointer-events:none;z-index:30}
+.timer{font-family:var(--display);font-size:42px;font-weight:700;text-align:center;font-variant-numeric:tabular-nums;color:var(--gold)}
+.timer.low{color:var(--ruby)}
+.badge{display:inline-flex;align-items:center;gap:6px;background:var(--card2);border-radius:999px;padding:6px 12px;font-weight:800;font-size:13px;color:var(--card-fg)}
+.badge.off{opacity:.4;filter:grayscale(1)}
+.badges{display:flex;flex-wrap:wrap;gap:8px}
+.tiny{font-size:12px;color:var(--muted)}
+</style>
+
+<div class="top" id="top"></div>
+<main id="app"></main>
+<nav class="bottom" id="nav"></nav>
+<canvas id="confetti"></canvas>
+
+<script>
+/* =====================================================================
+   CONTEÚDO — História, 6º ano: FEUDALISMO
+   Fonte: revisão de prova dada em sala (material organizado em 29/11/2026).
+   Cada matéria nova entra como outro objeto em MATERIAS, no mesmo app,
+   para que XP, moedas e patente da Helena continuem de uma prova para a outra.
+   ===================================================================== */
+const MATERIAS = [{
+  id:'hist-feudalismo', materia:'História', titulo:'Feudalismo', prova:'2026-11-30', emoji:'🏰',
+  resumo:[
+    ['Período','Idade Média'],['Economia','agricultura e pecuária, para o próprio consumo'],['Dono das terras','senhor feudal'],
+    ['Trabalhadores do feudo','servos'],['Instituição mais influente','Igreja Católica'],['Acordo entre nobres','suserania e vassalagem'],
+    ['Sociedade dividida em','clero, nobreza e camponeses'],['Corveia','trabalho obrigatório para o senhor'],['Banalidade','taxa para usar moinho, forno, prensa, arado'],
+    ['Vilões','trabalhadores livres'],['Servos da gleba','trabalhadores presos à terra'],['Clero regular','monges e freiras (mosteiros)'],['Clero secular','padres e bispos (junto ao povo)']
+  ],
+  mundos:[
+  {id:'m1', nome:'O Feudo', emoji:'🌾', cor:'#2ec27e', sub:'O que foi o feudalismo, a terra, a economia, o senhor e os servos',
+   cards:[
+    {t:'1. O que foi o feudalismo?', txt:'O feudalismo foi a <span class="hl">forma de organização da sociedade na Idade Média</span>. Nesse período, a vida acontecia principalmente <b>no campo</b>, dentro dos <b>feudos</b>.', dica:'FEUDalismo = a vida acontecia no FEUDo. Se a pergunta for "em que período?", a resposta é <b>Idade Média</b>.', pq:['Por que a vida acontecia no campo e não nas cidades?','Porque a sociedade estava organizada em feudos: grandes terras onde as pessoas moravam, plantavam e produziam quase tudo o que precisavam. Não dependiam de cidades.']},
+    {t:'2. O que era um feudo?', txt:'O feudo era uma <span class="hl">grande propriedade de terra</span>. Nele moravam e trabalhavam:', lista:['os senhores feudais;','os servos;','outros trabalhadores e membros da Igreja.'], dica:'Pense no feudo como um "mundo fechado": tinha quem mandava, quem trabalhava e quem rezava, tudo dentro da mesma terra.', pq:['Por que o feudo tinha gente de tipos tão diferentes morando junto?','Porque ele funcionava como um mundo completo: alguém precisava mandar (senhor), alguém trabalhar (servos e outros trabalhadores) e alguém cuidar da religião (membros da Igreja).']},
+    {t:'3. Como era a economia?', txt:'A principal atividade econômica era a <span class="hl">agricultura</span>. Também existia a <b>pecuária</b> (criação de animais). A produção era voltada principalmente para o <span class="hl">próprio consumo</span>: produzia-se para sobreviver dentro do feudo, não para vender.', dica:'Na prova: principal atividade = <b>agricultura</b>. Para que servia = <b>consumo próprio</b> (quase nada era vendido).', pq:['Por que quase nada era vendido?','Porque cada feudo produzia o que precisava para sobreviver. A produção era para o próprio consumo, então não sobrava quase nada para o comércio.']},
+    {t:'4. Quem mandava no feudo?', txt:'Quem possuía as terras era o <span class="hl">senhor feudal</span>, um <b>nobre</b> dono do feudo. Ele exercia poder sobre:', lista:['a terra;','os trabalhadores;','a produção;','a cobrança de impostos e obrigações.'], dica:'Senhor feudal = nobre + dono da terra + quem cobra. Guarde o nome completo: <b>senhor feudal</b>.', pq:['Por que o senhor feudal tinha tanto poder?','Porque ele era o dono da terra, e na Idade Média tudo vinha da terra: a comida, o trabalho e os impostos. Quem tinha a terra mandava em quem vivia nela.']},
+    {t:'5. Quem trabalhava na terra?', txt:'Os principais trabalhadores eram os <span class="hl">servos</span>. Eles moravam no feudo e cultivavam a terra. <b>Não eram escravos</b>, mas também <b>não eram totalmente livres</b>, porque estavam ligados à terra.', dica:'Pegadinha clássica: servo <b>não</b> é escravo. Ele não podia ser vendido como objeto, mas também não podia simplesmente ir embora do feudo.', pq:['Por que o servo não era escravo, se não podia ir embora?','Porque o escravo era tratado como propriedade de alguém. O servo não era propriedade: ele estava preso à terra, não a uma pessoa. Mas, como não podia sair da terra, também não era livre.']}
+   ],
+   flash:[
+    ['O que foi o feudalismo?','A forma de organização da sociedade na Idade Média, com a vida no campo, dentro dos feudos.'],
+    ['Em que período existiu o feudalismo?','Na Idade Média.'],
+    ['O que era um feudo?','Uma grande propriedade de terra onde moravam e trabalhavam senhores, servos, outros trabalhadores e membros da Igreja.'],
+    ['Qual era a principal atividade econômica?','A agricultura (e também a pecuária).'],
+    ['Para que servia a produção do feudo?','Principalmente para o próprio consumo: produzir para sobreviver.'],
+    ['Quem era o dono das terras?','O senhor feudal, um nobre.'],
+    ['Sobre o que o senhor feudal tinha poder?','Terra, trabalhadores, produção e cobrança de impostos e obrigações.'],
+    ['Os servos eram escravos?','Não. Mas também não eram totalmente livres: estavam ligados à terra.']
+   ],
+   quiz:[
+    {type:'mc', q:'O feudalismo foi a forma de organização da sociedade em qual período?', opts:['Idade Antiga','Idade Média','Idade Moderna','Idade Contemporânea'], a:1, why:'O feudalismo é a organização da sociedade na Idade Média.'},
+    {type:'mc', q:'O que era um feudo?', opts:['Uma cidade comercial','Um navio de guerra','Uma grande propriedade de terra','Um imposto da Igreja'], a:2, why:'Feudo = grande propriedade de terra onde as pessoas moravam e trabalhavam.'},
+    {type:'mc', q:'A principal atividade econômica dos feudos era:', opts:['indústria','comércio marítimo','agricultura','mineração'], a:2, why:'A agricultura era a principal; a pecuária também existia.'},
+    {type:'vf', q:'A produção do feudo era vendida principalmente para outros países.', a:false, why:'Falso. A produção era voltada para o próprio consumo, para sobreviver dentro do feudo.'},
+    {type:'mc', q:'O nobre dono do feudo era chamado de:', opts:['servo','vilão','senhor feudal','artesão'], a:2, why:'O senhor feudal era o nobre dono da terra.'},
+    {type:'vf', q:'Os servos eram escravos.', a:false, why:'Falso. Os servos não eram escravos, mas também não eram totalmente livres: estavam ligados à terra.'},
+    {type:'mc', q:'Na Idade Média, a vida acontecia principalmente...', opts:['nas grandes cidades','no campo, dentro dos feudos','nos portos','nas fábricas'], a:1, why:'A vida acontecia no campo, dentro dos feudos.'},
+    {type:'mc', q:'Além da agricultura, qual outra atividade existia nos feudos?', opts:['pecuária','navegação','indústria têxtil','mineração de ouro'], a:0, why:'Agricultura (principal) e pecuária (criação de animais).'},
+    {type:'mc', q:'O senhor feudal exercia poder sobre:', opts:['apenas a terra','apenas a produção','terra, trabalhadores, produção e cobrança de impostos','apenas os impostos'], a:2, why:'O poder dele era sobre tudo isso: terra, trabalhadores, produção e cobrança de impostos e obrigações.'},
+    {type:'match', q:'Ligue cada palavra ao seu significado.', pairs:[['Feudo','grande propriedade de terra'],['Senhor feudal','nobre dono do feudo'],['Servo','trabalhador ligado à terra'],['Agricultura','principal atividade econômica']], why:'Feudo é a terra; senhor feudal é o dono; servo é quem trabalha nela; agricultura é a atividade principal.'},
+    {type:'mc', q:'Quem sou eu? "Moro no feudo, cultivo a terra, não sou escravo, mas não posso sair quando quiser."', opts:['senhor feudal','bispo','servo','rei'], a:2, why:'É o servo: trabalhava a terra e estava ligado a ela.'},
+    {type:'vf', q:'Dentro do feudo também viviam membros da Igreja.', a:true, why:'Verdadeiro. No feudo moravam senhores, servos, outros trabalhadores e membros da Igreja.'},
+    {type:'mc', q:'Complete a frase: "A produção do feudo era voltada principalmente para o ______."', opts:['comércio com outros reinos','próprio consumo','pagamento ao rei','mercado das cidades'], a:1, why:'Produzia-se para sobreviver dentro do feudo: próprio consumo.'},
+    {type:'mc', q:'Complete a frase: "Os servos não eram escravos, mas também não eram totalmente livres, porque estavam ______."', opts:['presos nos castelos','ligados à terra','a serviço da Igreja','sem trabalho'], a:1, why:'O servo estava ligado à terra: não podia sair livremente do feudo.'}
+   ]},
+  {id:'m2', nome:'Igreja e Nobres', emoji:'⛪', cor:'#8b5cf6', sub:'O poder da Igreja, suserania e vassalagem, clero regular e secular',
+   cards:[
+    {t:'6. Qual era a influência da Igreja?', txt:'A <span class="hl">Igreja Católica</span> tinha enorme poder na sociedade feudal. Ela influenciava:', lista:['a religião;','a cultura;','a educação;','os costumes;','a vida social.'], dica:'Na Idade Média, a Igreja era <b>uma das instituições mais poderosas</b>. Se a questão falar em "instituição que mais influenciava", é a Igreja Católica.', pq:['Por que a Igreja era tão poderosa?','Porque ela cuidava da religião, da educação e dos costumes de todo mundo, do servo ao rei. Quase tudo na vida das pessoas passava pela Igreja.']},
+    {t:'7. Suserania e vassalagem', txt:'Era uma relação <span class="hl">entre nobres</span>:', lista:['<b>Suserano:</b> nobre que doava ou concedia terras.','<b>Vassalo:</b> nobre que recebia a terra e prometia fidelidade.'], dica:'<b>SU</b>serano <b>SO</b>lta a terra. <b>VA</b>ssalo <b>VA</b>i receber e jura fidelidade. Os dois são <b>nobres</b>: não confunda com o servo.', pq:['Por que um nobre daria terra para outro nobre?','Em troca de fidelidade: o vassalo prometia ser fiel e ajudar o suserano, por exemplo na guerra. A terra era o pagamento por essa lealdade.']},
+    {t:'8. Clero regular', txt:'Formado por <span class="hl">monges e freiras</span>. Viviam em <b>mosteiros ou conventos</b> e seguiam <b>regras</b> religiosas.', dica:'<b>REGULAR</b> vem de <b>REGRA</b>: quem vive fechado no mosteiro seguindo regras.', pq:['Por que se chama "regular"?','Porque monges e freiras seguiam uma regra (um conjunto de normas) dentro do mosteiro ou convento. Regular = que segue regra.']},
+    {t:'9. Clero secular', txt:'Formado por <span class="hl">padres, bispos</span> e outros religiosos. Viviam <b>em contato com a população</b> e atuavam nas <b>igrejas e comunidades</b>.', dica:'<b>SECULAR</b> = no meio do povo ("no século", no mundo). O padre da paróquia é clero secular.', pq:['Por que se chama "secular"?','Porque "século" significava o mundo comum, onde o povo vive. O clero secular vivia nesse mundo, nas igrejas das vilas, e não fechado no mosteiro.']}
+   ],
+   flash:[
+    ['Qual instituição mais influenciava a sociedade feudal?','A Igreja Católica.'],
+    ['O que a Igreja influenciava?','Religião, cultura, educação, costumes e vida social.'],
+    ['Quem era o suserano?','O nobre que doava ou concedia terras.'],
+    ['Quem era o vassalo?','O nobre que recebia a terra e prometia fidelidade.'],
+    ['Suserania e vassalagem era uma relação entre quem?','Entre nobres.'],
+    ['Quem formava o clero regular?','Monges e freiras, que viviam em mosteiros ou conventos seguindo regras.'],
+    ['Quem formava o clero secular?','Padres, bispos e outros religiosos, em contato com a população.'],
+    ['Onde viviam os monges e as freiras?','Em mosteiros ou conventos.']
+   ],
+   quiz:[
+    {type:'mc', q:'A instituição que mais influenciava a sociedade feudal era:', opts:['o Exército','a Escola','a Igreja Católica','a Prefeitura'], a:2, why:'A Igreja Católica tinha enorme poder: religião, cultura, educação, costumes e vida social.'},
+    {type:'mc', q:'O suserano era o nobre que...', opts:['doava ou concedia terras','trabalhava na terra','pagava a banalidade','vivia no mosteiro'], a:0, why:'Suserano = nobre que doava ou concedia terras.'},
+    {type:'mc', q:'O vassalo era o nobre que...', opts:['cobrava impostos da Igreja','recebia a terra e prometia fidelidade','rezava no convento','fazia a corveia'], a:1, why:'Vassalo = nobre que recebia a terra e prometia fidelidade ao suserano.'},
+    {type:'vf', q:'Suserania e vassalagem era uma relação entre um nobre e um servo.', a:false, why:'Falso. Era uma relação entre nobres: suserano e vassalo.'},
+    {type:'mc', q:'O clero regular era formado por:', opts:['reis e cavaleiros','padres e bispos','monges e freiras','servos e vilões'], a:2, why:'Clero regular = monges e freiras, em mosteiros ou conventos, seguindo regras.'},
+    {type:'mc', q:'O clero secular era formado por:', opts:['monges e freiras','padres e bispos','senhores feudais','camponeses'], a:1, why:'Clero secular = padres, bispos e outros religiosos em contato com a população.'},
+    {type:'mc', q:'Onde vivia o clero regular?', opts:['nos castelos','em mosteiros ou conventos','nas praças das vilas','nos moinhos'], a:1, why:'Monges e freiras viviam em mosteiros ou conventos.'},
+    {type:'vf', q:'O clero secular vivia em contato com a população, nas igrejas e comunidades.', a:true, why:'Verdadeiro. Essa é a marca do clero secular.'},
+    {type:'mc', q:'Assinale a alternativa correta:', opts:['O clero regular vivia em contato direto com a população o tempo todo.','O clero secular era formado apenas por monges.','O clero regular era formado por religiosos de mosteiros e conventos.','O clero secular não fazia parte da Igreja.'], a:2, why:'O clero regular é o dos mosteiros e conventos (monges e freiras).'},
+    {type:'match', q:'Ligue cada palavra ao seu significado.', pairs:[['Suserano','nobre que concede a terra'],['Vassalo','nobre que recebe a terra e jura fidelidade'],['Clero regular','monges e freiras nos mosteiros'],['Clero secular','padres e bispos junto ao povo']], why:'Suserano dá, vassalo recebe; regular no mosteiro, secular junto ao povo.'},
+    {type:'mc', q:'Quem sou eu? "Sou monge, vivo num mosteiro e sigo regras religiosas."', opts:['clero secular','clero regular','nobreza','vilão'], a:1, why:'Monge em mosteiro seguindo regras = clero regular.'},
+    {type:'vf', q:'A Igreja tinha pouca importância na sociedade feudal.', a:false, why:'Falso. A Igreja era uma das instituições mais poderosas da Idade Média.'},
+    {type:'mc', q:'Complete a frase: "O ______ recebia a terra e prometia fidelidade ao ______."', opts:['suserano / vassalo','vassalo / suserano','servo / senhor feudal','monge / bispo'], a:1, why:'Vassalo recebe e jura fidelidade; suserano concede a terra.'},
+    {type:'mc', q:'Complete a frase: "Monges e freiras formam o clero ______; padres e bispos formam o clero ______."', opts:['secular / regular','regular / secular','nobre / camponês','feudal / real'], a:1, why:'Regular = mosteiros (regras); secular = junto ao povo.'}
+   ]},
+  {id:'m3', nome:'A Sociedade', emoji:'👥', cor:'#4cc9f0', sub:'Os três estamentos, os vilões e os servos da gleba',
+   cards:[
+    {t:'10. Como a sociedade era dividida?', txt:'A sociedade feudal era dividida em <span class="hl">três estamentos</span> (grupos sociais fixos, em que a pessoa normalmente já nascia):', lista:['<b>1. Clero</b>: membros da Igreja. Função: <b>rezar</b>.','<b>2. Nobreza</b>: reis, senhores feudais e guerreiros. Função: <b>guerrear e administrar</b>.','<b>3. Camponeses</b>: servos, vilões e trabalhadores do campo. Função: <b>trabalhar</b>.'], dica:'Decore a frase: <b>"os que rezam, os que guerreiam, os que trabalham"</b>. São <b>TRÊS</b> estamentos, não dois nem quatro.', pq:['Por que se diz que a pessoa "já nascia" no seu estamento?','Porque era quase impossível mudar de grupo: filho de camponês era camponês, filho de nobre era nobre. O lugar na sociedade vinha do nascimento, não do esforço.']},
+    {t:'11. Quem eram os vilões?', txt:'Os vilões eram <span class="hl">trabalhadores livres</span>. Eles não estavam presos à terra como os servos, podiam circular mais livremente e trabalhavam no feudo ou em suas próprias pequenas terras.', dica:'Vilão aqui <b>não é bandido</b>! A palavra vem de "vila". Vilão = camponês <b>livre</b>.', pq:['Por que a palavra "vilão" virou sinônimo de bandido hoje?','Com o tempo, os nobres passaram a usar "vilão" para falar do camponês simples, com desprezo, e a palavra foi ganhando sentido de "pessoa ruim". Na Idade Média, não: era só o morador livre da vila.']},
+    {t:'12. Quem eram os servos da gleba?', txt:'Os servos da gleba eram trabalhadores <span class="hl">ligados à terra</span> do feudo ("gleba" significa pedaço de terra). Viviam nas terras do senhor, trabalhavam nelas e <b>não podiam sair livremente</b> como quisessem.', dica:'Compare: <b>vilão = livre</b>; <b>servo da gleba = preso à terra</b>. Os dois fazem parte dos <b>camponeses</b>.', pq:['Por que o servo ficava preso à terra?','Porque o senhor precisava de gente trabalhando sempre na sua terra. Se os servos pudessem sair, o feudo não produziria. Então eles pertenciam à terra: se a terra mudava de dono, os servos iam junto.']}
+   ],
+   flash:[
+    ['Em quantos estamentos a sociedade feudal era dividida?','Três: clero, nobreza e camponeses.'],
+    ['Qual era a função do clero?','Rezar.'],
+    ['Qual era a função da nobreza?','Guerrear e administrar.'],
+    ['Qual era a função dos camponeses?','Trabalhar.'],
+    ['Quem fazia parte da nobreza?','Reis, senhores feudais e guerreiros.'],
+    ['Quem eram os vilões?','Trabalhadores livres, que não estavam presos à terra.'],
+    ['Quem eram os servos da gleba?','Trabalhadores ligados à terra do feudo, que não podiam sair livremente.'],
+    ['Servos e vilões pertenciam a qual estamento?','Aos camponeses.']
+   ],
+   quiz:[
+    {type:'mc', q:'A sociedade feudal era dividida em:', opts:['dois grupos sociais','três estamentos','quatro classes','cinco ordens'], a:1, why:'Três estamentos: clero, nobreza e camponeses.'},
+    {type:'mc', q:'Qual era a função do clero?', opts:['trabalhar','guerrear','rezar','vender'], a:2, why:'O clero (membros da Igreja) tinha a função de rezar.'},
+    {type:'mc', q:'Qual era a função da nobreza?', opts:['rezar','guerrear e administrar','cultivar a terra','pagar a banalidade'], a:1, why:'A nobreza guerreava e administrava.'},
+    {type:'mc', q:'Qual era a função dos camponeses?', opts:['administrar','rezar','trabalhar','conceder terras'], a:2, why:'Os camponeses trabalhavam no campo.'},
+    {type:'mc', q:'Quem fazia parte da nobreza?', opts:['monges e freiras','reis, senhores feudais e guerreiros','servos e vilões','padres e bispos'], a:1, why:'Nobreza = reis, senhores feudais e guerreiros.'},
+    {type:'mc', q:'Os vilões eram:', opts:['bandidos da Idade Média','trabalhadores livres','nobres sem terra','membros do clero'], a:1, why:'Vilões eram trabalhadores livres, com mais liberdade que os servos.'},
+    {type:'vf', q:'Na Idade Média, "vilão" significava bandido.', a:false, why:'Falso. Vilão era o trabalhador livre (a palavra vem de "vila").'},
+    {type:'mc', q:'Os servos da gleba eram:', opts:['guerreiros do rei','trabalhadores ligados à terra do feudo','padres das vilas','comerciantes livres'], a:1, why:'Servos da gleba = presos à terra; não podiam sair livremente.'},
+    {type:'vf', q:'Os vilões eram trabalhadores mais livres do que os servos.', a:true, why:'Verdadeiro. Os vilões podiam circular mais livremente.'},
+    {type:'match', q:'Ligue cada grupo à sua função ou característica.', pairs:[['Clero','rezar'],['Nobreza','guerrear e administrar'],['Camponeses','trabalhar'],['Vilões','trabalhadores livres']], why:'Os que rezam, os que guerreiam, os que trabalham; vilões são camponeses livres.'},
+    {type:'mc', q:'Quem sou eu? "Sou trabalhador livre, posso circular e cuido da minha pequena terra."', opts:['servo da gleba','vilão','vassalo','monge'], a:1, why:'Trabalhador livre = vilão.'},
+    {type:'vf', q:'Os servos da gleba podiam sair do feudo quando quisessem.', a:false, why:'Falso. Eles estavam ligados à terra e não podiam sair livremente.'},
+    {type:'mc', q:'Servos e vilões faziam parte de qual estamento?', opts:['clero','nobreza','camponeses','realeza'], a:2, why:'Os dois eram camponeses (trabalhadores do campo).'},
+    {type:'mc', q:'Complete a frase: "Os que rezam, os que ______, os que trabalham."', opts:['plantam','guerreiam','vendem','navegam'], a:1, why:'Clero reza, nobreza guerreia (e administra), camponeses trabalham.'},
+    {type:'mc', q:'Complete a frase: "Gleba significa ______; por isso o servo da gleba era o trabalhador preso à ______."', opts:['castelo / nobreza','pedaço de terra / terra','igreja / religião','moeda / taxa'], a:1, why:'Gleba = pedaço de terra. O servo da gleba estava ligado à terra.'}
+   ]},
+  {id:'m4', nome:'Obrigações', emoji:'⚙️', cor:'#ff9f43', sub:'Corveia e banalidade: o que os servos deviam ao senhor',
+   cards:[
+    {t:'13. O que foi a corveia?', txt:'A corveia era o <span class="hl">trabalho obrigatório</span> que os servos faziam <b>nas terras do senhor feudal</b> durante <b>alguns dias da semana</b>.', dica:'<b>CORveia</b> = o <b>CORpo</b> trabalhando de graça para o senhor. É <b>trabalho</b>, não dinheiro.', pq:['Por que o servo aceitava trabalhar de graça?','Porque era a obrigação em troca de poder morar e plantar na terra do senhor. Quem não cumpria a corveia perdia o direito de viver no feudo.']},
+    {t:'14. O que foi a banalidade?', txt:'A banalidade era uma <span class="hl">taxa</span> paga pelos servos para <b>usar instalações e instrumentos do senhor feudal</b>, como:', lista:['moinho;','forno;','prensa;','arado.'], dica:'<b>BANalidade</b> = paga para usar o que é do senhor. Lembre dos 4: <b>moinho, forno, prensa, arado</b>.', pq:['Por que o servo não construía o próprio moinho?','Porque o moinho, o forno e a prensa eram caros e só o senhor podia ter. Ele era o dono de tudo isso no feudo e cobrava uma taxa de quem usasse.']},
+    {t:'15. Corveia x banalidade', txt:'As duas eram obrigações dos servos para o senhor feudal, mas são diferentes:', lista:['<b>Corveia</b> = TRABALHO obrigatório (dias de serviço).','<b>Banalidade</b> = TAXA (pagamento) pelo uso de moinho, forno, prensa e arado.'], dica:'Se a questão falar em "dias da semana" ou "trabalho", é corveia. Se falar em "pagar para usar", é banalidade.', pq:['Por que o senhor cobrava as duas coisas?','Porque ele vivia do que os servos produziam. A corveia dava trabalho de graça na terra dele; a banalidade dava pagamento pelo uso das coisas dele. As duas aumentavam a riqueza do senhor.']}
+   ],
+   flash:[
+    ['O que foi a corveia?','O trabalho obrigatório que os servos faziam nas terras do senhor feudal, alguns dias da semana.'],
+    ['O que foi a banalidade?','A taxa paga pelos servos para usar instalações e instrumentos do senhor, como moinho, forno, prensa e arado.'],
+    ['Cite os 4 exemplos de instalações da banalidade.','Moinho, forno, prensa e arado.'],
+    ['Corveia era trabalho ou pagamento?','Trabalho obrigatório.'],
+    ['Banalidade era trabalho ou pagamento?','Pagamento: uma taxa pelo uso.'],
+    ['Quem cobrava corveia e banalidade?','O senhor feudal.'],
+    ['Quem devia corveia e banalidade?','Os servos.']
+   ],
+   quiz:[
+    {type:'mc', q:'A corveia era:', opts:['uma festa religiosa','um imposto sobre animais','o trabalho obrigatório prestado ao senhor feudal','o nome de um castelo'], a:2, why:'Corveia = trabalho obrigatório dos servos nas terras do senhor, alguns dias da semana.'},
+    {type:'mc', q:'A banalidade era:', opts:['uma guerra entre reis','uma taxa pelo uso de instrumentos e instalações do senhor','uma plantação comunitária','um tipo de feudo'], a:1, why:'Banalidade = taxa para usar moinho, forno, prensa e arado do senhor.'},
+    {type:'mc', q:'Qual destes NÃO é exemplo de instalação ligada à banalidade?', opts:['moinho','forno','prensa','castelo'], a:3, why:'Os exemplos são moinho, forno, prensa e arado.'},
+    {type:'vf', q:'A corveia era paga em dinheiro.', a:false, why:'Falso. A corveia era trabalho obrigatório, não pagamento.'},
+    {type:'vf', q:'Na banalidade, o servo pagava uma taxa para usar o moinho do senhor.', a:true, why:'Verdadeiro. Essa é exatamente a banalidade.'},
+    {type:'mc', q:'Quem cobrava a corveia e a banalidade?', opts:['o bispo','o senhor feudal','o vilão','o rei de outro país'], a:1, why:'O senhor feudal, dono da terra, cobrava as obrigações.'},
+    {type:'mc', q:'Quem devia a corveia e a banalidade?', opts:['os servos','os nobres','os monges','os suseranos'], a:0, why:'Eram obrigações dos servos para o senhor feudal.'},
+    {type:'match', q:'Ligue cada item ao que ele é.', pairs:[['Corveia','trabalho obrigatório'],['Banalidade','taxa pelo uso'],['Moinho','instalação do senhor'],['Alguns dias da semana','tempo da corveia']], why:'Corveia é trabalho em dias da semana; banalidade é taxa; moinho é uma instalação do senhor.'},
+    {type:'mc', q:'Quem sou eu? "Sou uma taxa. O servo me paga para usar o forno e o moinho."', opts:['corveia','banalidade','vassalagem','dízimo'], a:1, why:'Taxa pelo uso = banalidade.'},
+    {type:'mc', q:'Qual é a diferença entre corveia e banalidade?', opts:['corveia é taxa; banalidade é trabalho','corveia é trabalho; banalidade é taxa','as duas são festas','as duas são guerras'], a:1, why:'Corveia = trabalho obrigatório; banalidade = taxa pelo uso de instrumentos.'},
+    {type:'mc', q:'Complete a frase: "A corveia era o trabalho obrigatório nas terras do senhor durante ______."', opts:['o ano inteiro, sem parar','alguns dias da semana','as festas religiosas','a guerra'], a:1, why:'Alguns dias da semana o servo trabalhava de graça na terra do senhor.'},
+    {type:'mc', q:'Complete a frase: "Na banalidade, o servo pagava uma taxa para usar o ______, o forno, a prensa e o arado."', opts:['castelo','moinho','mosteiro','navio'], a:1, why:'Os quatro exemplos: moinho, forno, prensa e arado.'}
+   ]}
+  ],
+  boss:{
+   objetivas:[
+    {type:'mc', q:'1. O feudalismo surgiu em qual período histórico?', opts:['Idade Antiga','Idade Média','Idade Moderna','Idade Contemporânea'], a:1, why:'Idade Média.'},
+    {type:'mc', q:'2. A principal atividade econômica dos feudos era:', opts:['indústria','comércio marítimo','agricultura','mineração'], a:2, why:'Agricultura.'},
+    {type:'mc', q:'3. Os nobres donos de terras eram chamados de:', opts:['servos','vilões','senhores feudais','artesãos'], a:2, why:'Senhores feudais.'},
+    {type:'mc', q:'4. Os trabalhadores que viviam e cultivavam as terras dos senhores feudais eram chamados de:', opts:['monges','servos','cavaleiros','burgueses'], a:1, why:'Servos.'},
+    {type:'mc', q:'5. A instituição que mais influenciava a sociedade feudal era:', opts:['o Exército','a Escola','a Igreja Católica','a Prefeitura'], a:2, why:'A Igreja Católica.'},
+    {type:'mc', q:'6. O acordo entre nobres baseado em fidelidade e concessão de terras era chamado de:', opts:['corveia','suserania e vassalagem','banalidade','cruzadas'], a:1, why:'Suserania e vassalagem.'},
+    {type:'mc', q:'7. A sociedade feudal era dividida em:', opts:['dois grupos sociais','três estamentos','quatro classes','cinco ordens'], a:1, why:'Três estamentos: clero, nobreza e camponeses.'},
+    {type:'mc', q:'8. Assinale a alternativa correta:', opts:['O clero regular vivia em contato direto com a população o tempo todo.','O clero secular era formado apenas por monges.','O clero regular era formado por religiosos de mosteiros e conventos.','O clero secular não fazia parte da Igreja.'], a:2, why:'Clero regular = mosteiros e conventos.'},
+    {type:'mc', q:'9. A corveia era:', opts:['uma festa religiosa','um imposto sobre animais','o trabalho obrigatório prestado ao senhor feudal','o nome de um castelo'], a:2, why:'Trabalho obrigatório ao senhor feudal.'},
+    {type:'mc', q:'10. A banalidade era:', opts:['uma guerra entre reis','uma taxa pelo uso de instrumentos e instalações do senhor','uma plantação comunitária','um tipo de feudo'], a:1, why:'Taxa pelo uso de instrumentos e instalações do senhor.'},
+    {type:'vf', q:'11. Os servos eram totalmente livres para sair do feudo quando quisessem.', a:false, why:'Falso. Estavam ligados à terra.'},
+    {type:'vf', q:'12. Os vilões eram trabalhadores mais livres do que os servos.', a:true, why:'Verdadeiro.'},
+    {type:'vf', q:'13. A Igreja tinha pouca importância na sociedade feudal.', a:false, why:'Falso. Era uma das instituições mais poderosas.'},
+    {type:'vf', q:'14. A nobreza fazia parte da sociedade feudal.', a:true, why:'Verdadeiro. Era um dos três estamentos.'},
+    {type:'vf', q:'15. Os camponeses eram responsáveis pelo trabalho no campo.', a:true, why:'Verdadeiro. A função deles era trabalhar.'}
+   ],
+   abertas:[
+    {q:'16. Em quais três estamentos a sociedade feudal era dividida?', modelo:'Clero, nobreza e camponeses.', pontos:['clero','nobreza','camponeses']},
+    {q:'17. Qual a diferença entre clero regular e clero secular?', modelo:'Clero regular: monges e freiras que viviam em mosteiros ou conventos, seguindo regras religiosas. Clero secular: padres e bispos que viviam em contato com a população.', pontos:['regular = monges e freiras em mosteiros/conventos, com regras','secular = padres e bispos junto à população']},
+    {q:'18. Quem eram os servos da gleba?', modelo:'Eram trabalhadores ligados à terra do senhor feudal, que viviam no feudo e não tinham liberdade total para sair.', pontos:['ligados à terra','viviam e trabalhavam no feudo','não podiam sair livremente']},
+    {q:'19. Quem eram os vilões?', modelo:'Eram trabalhadores livres, com mais liberdade do que os servos.', pontos:['trabalhadores livres','mais liberdade que os servos']},
+    {q:'20. Explique com suas palavras o que foi a banalidade.', modelo:'Era a taxa paga pelos servos para usar instrumentos, equipamentos e instalações do senhor feudal, como moinho, forno e prensa.', pontos:['taxa/pagamento','pelo uso de coisas do senhor','exemplos: moinho, forno, prensa, arado']}
+   ]
+  }
+}];
+
+/* HISTÓRIA ANIMADA — "A viagem da Helena à Idade Média". Uma cena por ideia da matéria. */
+const STORY=[
+ {bg:'night', sky:'moon', actors:[{e:'🧒',x:'28%',y:'62%',a:'inL'},{e:'⏳',x:'68%',y:'48%',a:'float',big:1}], bubble:{t:'Vamos lá!',x:'10%',y:'22%'}, label:'Viagem no tempo',
+  txt:'Helena, prepara a mochila! Vamos viajar mais de <b>mil anos</b> para o passado, até a <b>Idade Média</b>. Lá você vai conhecer um lugar chamado feudo e as pessoas que viviam nele.'},
+ {bg:'day', sky:'sun', actors:[{e:'🏰',x:'72%',y:'42%',a:'inR',big:1},{e:'🌾',x:'20%',y:'68%',a:'pop'},{e:'🌾',x:'38%',y:'72%',a:'pop'},{e:'🐄',x:'52%',y:'70%',a:'walk'},{e:'🧒',x:'14%',y:'52%',a:'inL',small:1}], label:'Feudalismo = vida no feudo',
+  txt:'Olha só: nada de cidade grande! Na Idade Média a vida acontecia <b>no campo</b>, dentro do <b>feudo</b>, uma <b>grande propriedade de terra</b>. Esse jeito de organizar a sociedade se chama <b>feudalismo</b>.'},
+ {bg:'day', sky:'sun', actors:[{e:'👨‍🌾',x:'30%',y:'60%',a:'walk'},{e:'🌾',x:'50%',y:'70%',a:'pop'},{e:'🐑',x:'70%',y:'70%',a:'walk'},{e:'🥖',x:'60%',y:'38%',a:'float'}], bubble:{t:'Plantar e criar animais, todo dia!',x:'6%',y:'14%'}, label:'Agricultura + pecuária',
+  txt:'Aqui todo mundo planta e cria animais. A <b>agricultura</b> é a principal atividade, e a <b>pecuária</b> ajuda. E para onde vai a comida? Para eles mesmos: produziam para o <b>próprio consumo</b>, não para vender.'},
+ {bg:'dusk', actors:[{e:'🏰',x:'70%',y:'40%',a:'pop',big:1},{e:'🤴',x:'32%',y:'60%',a:'inL'},{e:'🪙',x:'48%',y:'36%',a:'float',small:1}], bubble:{t:'Esta terra é minha! Paguem os impostos.',x:'4%',y:'10%'}, label:'Senhor feudal',
+  txt:'Quem é o dono de tudo isso? O <b>senhor feudal</b>, um <b>nobre</b>. Ele manda na <b>terra</b>, nos <b>trabalhadores</b>, na <b>produção</b> e ainda cobra <b>impostos e obrigações</b>.'},
+ {bg:'day', sky:'sun', actors:[{e:'👨‍🌾',x:'40%',y:'60%',a:'inL'},{e:'🌾',x:'62%',y:'70%',a:'pop'},{e:'⛓️',x:'22%',y:'74%',a:'pop',small:1},{e:'🧒',x:'80%',y:'56%',a:'inR',small:1}], bubble:{t:'Eu sou o Tomás. Não sou escravo, mas não posso ir embora.',x:'4%',y:'8%'}, label:'Servos',
+  txt:'E quem trabalha? Os <b>servos</b>. Esse é o Tomás: mora no feudo e cultiva a terra. Ele <b>não é escravo</b>, mas também <b>não é totalmente livre</b>: está <b>ligado à terra</b> e não pode simplesmente ir embora.'},
+ {bg:'church', sky:'moon', actors:[{e:'⛪',x:'50%',y:'40%',a:'pop',big:1},{e:'🔔',x:'22%',y:'30%',a:'shake2'},{e:'📖',x:'76%',y:'66%',a:'float',small:1},{e:'🎨',x:'28%',y:'68%',a:'float',small:1}], label:'Igreja Católica',
+  txt:'Ouviu o sino? É a <b>Igreja Católica</b>, uma das instituições <b>mais poderosas</b> daquele tempo. Ela influenciava a <b>religião</b>, a <b>cultura</b>, a <b>educação</b>, os <b>costumes</b> e a <b>vida social</b>.'},
+ {bg:'church', sky:'moon', actors:[{e:'🏛️',x:'68%',y:'42%',a:'pop',big:1},{e:'🧑‍🦲',x:'30%',y:'62%',a:'inL'},{e:'📜',x:'44%',y:'40%',a:'float',small:1}], bubble:{t:'Sou o irmão Bento. Vivo no mosteiro e sigo as regras.',x:'4%',y:'8%'}, label:'Clero regular = regra',
+  txt:'Dentro do mosteiro vive o irmão Bento, um monge. Monges e freiras formam o <b>clero regular</b>: vivem em <b>mosteiros ou conventos</b> e seguem <b>regras</b> religiosas. Regular vem de <b>regra</b>!'},
+ {bg:'day', sky:'sun', actors:[{e:'⛪',x:'76%',y:'44%',a:'pop'},{e:'🙏',x:'34%',y:'60%',a:'inL'},{e:'👥',x:'54%',y:'66%',a:'pop'},{e:'👶',x:'20%',y:'72%',a:'pop',small:1}], bubble:{t:'Sou o padre Lucas. Vivo aqui na vila, com o povo.',x:'4%',y:'8%'}, label:'Clero secular = com o povo',
+  txt:'Já o padre Lucas vive na vila, no meio do povo. <b>Padres e bispos</b> formam o <b>clero secular</b>: atuam nas <b>igrejas e comunidades</b>, em contato com a <b>população</b>.'},
+ {bg:'hall', actors:[{e:'🤴',x:'28%',y:'56%',a:'inL'},{e:'🤝',x:'50%',y:'50%',a:'pop'},{e:'🧑‍🦰',x:'72%',y:'56%',a:'inR'},{e:'🗺️',x:'50%',y:'26%',a:'float',small:1}], bubble:{t:'Serei fiel ao senhor!',x:'54%',y:'8%'}, label:'Suserania e vassalagem',
+  txt:'Agora uma cerimônia entre <b>dois nobres</b>. O <b>suserano</b> entrega uma terra. O <b>vassalo</b> recebe e <b>promete fidelidade</b>. Essa relação se chama <b>suserania e vassalagem</b>. Lembre: é entre nobres, não com o servo!'},
+ {bg:'dusk', actors:[{e:'🙏',x:'22%',y:'56%',a:'pop'},{e:'⚔️',x:'50%',y:'56%',a:'pop'},{e:'👨‍🌾',x:'78%',y:'56%',a:'pop'},{e:'3️⃣',x:'50%',y:'22%',a:'float',small:1}], label:'Clero · Nobreza · Camponeses',
+  txt:'A sociedade era dividida em <b>três estamentos</b>, grupos em que a pessoa já nascia. O <b>clero</b> <b>reza</b>. A <b>nobreza</b> (reis, senhores feudais e guerreiros) <b>guerreia e administra</b>. Os <b>camponeses</b> <b>trabalham</b>. Decore: os que rezam, os que guerreiam, os que trabalham.'},
+ {bg:'day', sky:'sun', actors:[{e:'👩‍🌾',x:'36%',y:'60%',a:'walk'},{e:'🏡',x:'70%',y:'50%',a:'pop'},{e:'🛒',x:'18%',y:'70%',a:'pop',small:1}], bubble:{t:'Sou a Rosa. Sou livre: vou à feira e volto para a minha terrinha!',x:'4%',y:'6%'}, label:'Vilões = trabalhadores livres',
+  txt:'Conheça a Rosa. Ela é uma <b>vilã</b>. Calma, não é bandida! Vilão vem de <b>vila</b>: é o trabalhador <b>livre</b>, que não está preso à terra, pode <b>circular</b> e trabalha no feudo ou na sua <b>pequena terra</b>.'},
+ {bg:'day', sky:'sun', actors:[{e:'👨‍🌾',x:'40%',y:'60%',a:'inL'},{e:'🌾',x:'64%',y:'70%',a:'pop'},{e:'🔗',x:'24%',y:'74%',a:'pop',small:1},{e:'🚫',x:'82%',y:'40%',a:'pop',small:1}], bubble:{t:'Gleba é pedaço de terra. Eu fico aqui.',x:'4%',y:'8%'}, label:'Servos da gleba = presos à terra',
+  txt:'Lembra do Tomás? Ele é um <b>servo da gleba</b>. Gleba quer dizer <b>pedaço de terra</b>. Ele vive e trabalha nas <b>terras do senhor</b> e <b>não pode sair livremente</b>. Rosa é livre; Tomás não. Os dois são camponeses.'},
+ {bg:'day', sky:'sun', actors:[{e:'📅',x:'20%',y:'30%',a:'pop',small:1},{e:'👨‍🌾',x:'40%',y:'62%',a:'walk'},{e:'🌾',x:'60%',y:'72%',a:'pop'},{e:'🏰',x:'80%',y:'40%',a:'pop'}], bubble:{t:'Hoje é dia de trabalhar de graça na terra do senhor...',x:'4%',y:'6%'}, label:'Corveia = trabalho obrigatório',
+  txt:'Segunda-feira: Tomás vai trabalhar <b>de graça</b> nas <b>terras do senhor feudal</b>, <b>alguns dias da semana</b>. Isso é a <b>corveia</b>: <b>trabalho obrigatório</b>. Lembre: COR-veia, o CORpo trabalhando.'},
+ {bg:'dusk', actors:[{e:'⚙️',x:'66%',y:'44%',a:'float',big:1},{e:'👨‍🌾',x:'30%',y:'62%',a:'inL'},{e:'🪙',x:'48%',y:'60%',a:'pop',small:1},{e:'🍞',x:'84%',y:'70%',a:'pop',small:1}], bubble:{t:'Para usar o moinho, tenho que pagar!',x:'4%',y:'8%'}, label:'Banalidade = taxa pelo uso',
+  txt:'Para moer o trigo, Tomás usa o moinho... que é do senhor. E paga uma <b>taxa</b> por isso. <b>Moinho, forno, prensa e arado</b>: pagar para usar o que é do senhor é a <b>banalidade</b>. Corveia é trabalho; banalidade é taxa.'},
+ {bg:'night', sky:'moon', actors:[{e:'🧒',x:'50%',y:'56%',a:'pop',big:1},{e:'🏆',x:'22%',y:'36%',a:'float'},{e:'⭐',x:'78%',y:'30%',a:'float',small:1},{e:'⭐',x:'16%',y:'72%',a:'float',small:1}], label:'Viagem concluída!',
+  txt:'Você viu tudo: <b>feudalismo</b> na <b>Idade Média</b>, o <b>feudo</b>, o <b>senhor feudal</b>, os <b>servos</b>, a <b>Igreja</b>, o clero <b>regular</b> e <b>secular</b>, <b>suserania e vassalagem</b>, os <b>três estamentos</b>, <b>vilões</b>, <b>servos da gleba</b>, <b>corveia</b> e <b>banalidade</b>. Agora é com você, Helena: vá conquistar o Mundo 1!'}
+];
+
+const RANKS=[[0,'Aprendiz','🌱'],[150,'Escudeira','🛡️'],[400,'Cavaleira','⚔️'],[800,'Senhora do Feudo','🏰'],[1300,'Rainha da História','👑'],[2000,'Lenda da Idade Média','🌟']];
+const DEFAULT_REWARDS=[
+  {nome:'Escolher a sobremesa do dia', custo:40},
+  {nome:'30 minutos a mais de tela no fim de semana', custo:90},
+  {nome:'Escolher o filme da família', custo:160},
+  {nome:'Passeio ou sorvete especial', custo:300}
+];
+const BADGES=[
+  ['primeira','Primeira missão','🎯', s=>Object.values(s.mundos).some(m=>m.done)],
+  ['tres','3 estrelas','⭐', s=>Object.values(s.mundos).some(m=>m.stars===3)],
+  ['mundos','Todos os mundos','🗺️', s=>MATERIAS[0].mundos.every(m=>s.mundos[m.id]&&s.mundos[m.id].done)],
+  ['boss','Prova final vencida','🏆', s=>(s.boss.best||0)>=70],
+  ['perfeito','Nota 100 na prova final','💯', s=>(s.boss.best||0)>=100],
+  ['flash','Relâmpago: 10+ em 60s','⚡', s=>(s.flashRecord||0)>=10],
+  ['bau','Baú limpo','🧹', s=>s.bauLimpo],
+  ['cavaleira','Virou Cavaleira','⚔️', s=>s.xp>=400],
+  ['viajante','Viajante do tempo','🎬', s=>s.historiaVista],
+  ['elefante','Memória de elefante','🐘', s=>(s.recallBest||0)>=12],
+  ['espacada','5 cartões na caixa 4','🔁', s=>Object.values(s.leitner||{}).filter(x=>x.box>=4).length>=5]
+];
+/* Repetição espaçada (caixas de Leitner): intervalo cresce a cada "sabia" */
+const LEITNER_MS=[0, 10*60e3, 60*60e3, 24*3600e3, 4*24*3600e3, 10*24*3600e3];
+function allFlash(){return M.mundos.flatMap(m=>m.flash.map((c,i)=>({f:c[0],b:c[1],key:m.id+'-'+i,mundo:m.id})))}
+function leitnerUp(key){S.leitner=S.leitner||{};const it=S.leitner[key]||{box:1};it.box=Math.min(it.box+1,5);it.due=Date.now()+LEITNER_MS[it.box];S.leitner[key]=it;save()}
+function leitnerDown(key){S.leitner=S.leitner||{};S.leitner[key]={box:1,due:Date.now()+2*60e3};save()}
+function dueCards(){const L=S.leitner||{};return allFlash().filter(c=>L[c.key]&&L[c.key].due<=Date.now())}
+function nextDueIn(){const L=S.leitner||{};const t=Object.values(L).map(x=>x.due).filter(d=>d>Date.now()).sort((a,b)=>a-b)[0];if(!t)return null;const m=Math.round((t-Date.now())/60e3);return m<60?`${m} min`:m<1440?`${Math.round(m/60)} h`:`${Math.round(m/1440)} dia(s)`}
+const RECALL_TERMS=['feudalismo','Idade Média','feudo','agricultura','senhor feudal','servos','Igreja Católica','suserano','vassalo','clero regular','clero secular','clero, nobreza e camponeses','vilões','servos da gleba','corveia','banalidade'];
+const RECALL_KEYS=[['feudalismo'],['idade media','idade média'],['feudo'],['agricultura','plant'],['senhor feudal','senhor'],['servo'],['igreja'],['suseran'],['vassal'],['regular','monge','freira'],['secular','padre','bispo'],['estamento','clero','nobreza','campon'],['vil'],['gleba'],['corveia'],['banalidade']];
+
+/* ---------- estado ---------- */
+const KEY='helenaEstuda.v1';
+const fresh=()=>({xp:0,moedas:0,streak:0,lastDay:null,mundos:{},boss:{best:0,tentativas:0},erros:{},flashRecord:0,segundos:0,plano:{},recompensas:DEFAULT_REWARDS.map(r=>({...r,resgatada:false})),resgates:[],stats:{},badges:[],som:true,narr:true,bauLimpo:false,historiaVista:false,instalarOk:false,nome:'Helena'});
+let S=load();
+function load(){try{const r=localStorage.getItem(KEY);if(r){const o=JSON.parse(r);return Object.assign(fresh(),o)}}catch(e){}return fresh()}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function today(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+(function streak(){const t=today();if(S.lastDay===t)return;const y=new Date();y.setDate(y.getDate()-1);const ys=y.getFullYear()+'-'+String(y.getMonth()+1).padStart(2,'0')+'-'+String(y.getDate()).padStart(2,'0');S.streak=(S.lastDay===ys)?S.streak+1:1;S.lastDay=t;save()})();
+setInterval(()=>{if(document.visibilityState==='visible'){S.segundos++;if(S.segundos%15===0)save()}},1000);
+
+const M=MATERIAS[0];
+const allQuiz=()=>M.mundos.flatMap(m=>m.quiz.map((q,i)=>({...q,id:m.id+'-'+i,mundo:m.id})));
+function rankOf(xp){let r=RANKS[0],next=null;for(let i=0;i<RANKS.length;i++){if(xp>=RANKS[i][0])r=RANKS[i];else{next=RANKS[i];break}}return{r,next}}
+function unlocked(idx){if(idx===0)return true;const prev=M.mundos[idx-1];return !!(S.mundos[prev.id]&&S.mundos[prev.id].done)}
+function allDone(){return M.mundos.every(m=>S.mundos[m.id]&&S.mundos[m.id].done)}
+function daysToExam(){const [y,mo,d]=M.prova.split('-').map(Number);const e=new Date(y,mo-1,d);const t=new Date();t.setHours(0,0,0,0);return Math.round((e-t)/86400000)}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+
+/* ---------- som e efeitos ---------- */
+let AC=null;
+function beep(kind){if(!S.som)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.connect(g);g.connect(AC.destination);const t=AC.currentTime;if(kind==='ok'){o.frequency.setValueAtTime(660,t);o.frequency.setValueAtTime(880,t+.08);g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.001,t+.25);o.start(t);o.stop(t+.25)}else if(kind==='bad'){o.type='sawtooth';o.frequency.setValueAtTime(220,t);o.frequency.exponentialRampToValueAtTime(110,t+.25);g.gain.setValueAtTime(.08,t);g.gain.exponentialRampToValueAtTime(.001,t+.3);o.start(t);o.stop(t+.3)}else{[523,659,784,1046].forEach((f,i)=>{const oo=AC.createOscillator(),gg=AC.createGain();oo.connect(gg);gg.connect(AC.destination);oo.frequency.value=f;gg.gain.setValueAtTime(.1,t+i*.1);gg.gain.exponentialRampToValueAtTime(.001,t+i*.1+.3);oo.start(t+i*.1);oo.stop(t+i*.1+.3)})}}catch(e){}}
+function toast(msg){const el=document.createElement('div');el.className='toast';el.textContent=msg;document.body.appendChild(el);setTimeout(()=>el.remove(),2200)}
+function confetti(){const c=document.getElementById('confetti');const ctx=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;const cols=['#ffc53d','#2ec27e','#ff5d73','#4cc9f0','#8b5cf6','#ff9f43'];const P=Array.from({length:120},()=>({x:Math.random()*c.width,y:-20-Math.random()*c.height*.5,vx:(Math.random()-.5)*3,vy:2+Math.random()*4,r:4+Math.random()*5,c:cols[Math.floor(Math.random()*cols.length)],a:Math.random()*6}));let n=0;const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;if(reduce)return;(function f(){ctx.clearRect(0,0,c.width,c.height);P.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.a+=.1;ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.a);ctx.fillStyle=p.c;ctx.fillRect(-p.r,-p.r/2,p.r*2,p.r);ctx.restore()});if(n++<140)requestAnimationFrame(f);else ctx.clearRect(0,0,c.width,c.height)})()}
+
+/* ---------- ganhos ---------- */
+function gainXP(n){const before=rankOf(S.xp).r;S.xp+=n;const after=rankOf(S.xp).r;if(after!==before){setTimeout(()=>{confetti();beep('win');toast(after[2]+' Nova patente: '+after[1]+'!')},400)}save();renderTop()}
+function gainCoins(n){S.moedas+=n;save();renderTop()}
+function checkBadges(){BADGES.forEach(([id,nome,ico,test])=>{if(!S.badges.includes(id)&&test(S)){S.badges.push(id);save();setTimeout(()=>toast(ico+' Conquista: '+nome),900)}})}
+function recordAnswer(qid,mundo,ok){S.stats[mundo]=S.stats[mundo]||{c:0,t:0};S.stats[mundo].t++;if(ok)S.stats[mundo].c++;if(ok){if(S.erros[qid]){S.erros[qid]--;if(S.erros[qid]<=0)delete S.erros[qid]}}else{S.erros[qid]=2}save()}
+
+/* ---------- render: topo e nav ---------- */
+function renderTop(){const {r,next}=rankOf(S.xp);const pct=next?Math.round((S.xp-r[0])/(next[0]-r[0])*100):100;document.getElementById('top').innerHTML=`
+  <div class="top-row">
+    <div class="avatar" aria-hidden="true">${r[2]}</div>
+    <div class="who"><div class="name">${esc(S.nome)}</div><div class="rank">${r[1]}</div></div>
+    <div class="stats"><div class="pill" title="Moedas">🪙 ${S.moedas}</div><div class="pill" title="Dias seguidos">🔥 ${S.streak}</div></div>
+  </div>
+  <div class="xpbar" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pct}%"></i></div>
+  <div class="xplabel"><span>${S.xp} XP</span><span>${next?`faltam ${next[0]-S.xp} XP para ${next[1]} ${next[2]}`:'patente máxima!'}</span></div>`}
+const NAV=[['home','🏰','Início'],['plano','📅','Plano'],['bau','🧰','Baú'],['tesouro','💎','Tesouro'],['pai','📊','Relatório']];
+let view='home',ctx={};
+function renderNav(){document.getElementById('nav').innerHTML=NAV.map(([id,ico,t])=>`<button class="${view===id?'on':''}" data-go="${id}"><span>${ico}</span>${t}</button>`).join('')}
+document.getElementById('nav').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(b.dataset.go)});
+function go(v,c={}){view=v;ctx=c;stopTimer();stopStory();render();scrollTo({top:0,behavior:'instant'})}
+function render(){renderTop();renderNav();const app=document.getElementById('app');const fn=VIEWS[view]||VIEWS.home;app.innerHTML=fn();if(VIEWS[view+'_bind'])VIEWS[view+'_bind']()}
+document.getElementById('app').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){const c=b.dataset.ctx?JSON.parse(b.dataset.ctx):{};go(b.dataset.go,c)}});
+
+/* ---------- telas ---------- */
+const VIEWS={};
+VIEWS.home=()=>{const d=daysToExam();const exam=d===0?'A prova é HOJE!':d===1?'A prova é AMANHÃ!':d<0?'Prova já passou. Continue treinando!':`Faltam ${d} dias para a prova`;
+ const tip=d<=1?'Hoje: missões + flashcards antes de dormir. Amanhã cedo: a Prova Final em 15 min. Dormir bem vale mais que virar a noite.':'Faça uma missão por dia e repasse o Baú de Revisão.';
+ return `<div class="stack">
+  <div class="exam"><div class="big">${M.emoji}</div><div class="grow"><div class="eyebrow" style="color:#d9ccff">${esc(M.materia)} · 6º ano</div><div class="count">${esc(M.titulo)}: ${exam}</div><div class="tiny" style="color:#e9e2ff;margin-top:4px">${tip}</div></div></div>
+  <button class="world" style="background:linear-gradient(135deg,#ff5d73,#8b5cf6);color:#fff" data-go="historia"><div class="ico" style="background:rgba(255,255,255,.22)">🎬</div><div class="grow"><div class="t">${S.historiaVista?'Rever a história animada':'Assista primeiro: a história animada'}</div><div class="s" style="color:#ffe9ee">A viagem da Helena à Idade Média: 15 cenas com narração, toda a matéria. ${S.historiaVista?'':'🪙 +15 ao terminar'}</div></div></button>
+  <button class="world hidden" id="videoTile" data-go="videoview"><div class="ico" style="background:#ff5d73">🎥</div><div class="grow"><div class="t">Vídeo da história (com voz)</div><div class="s">A mesma viagem em vídeo narrado, 3 min 40 s. Bom para ver no caminho da escola.</div></div></button>
+  ${installGuide()}
+  <div><div class="eyebrow" style="color:var(--muted);margin-bottom:8px">Mapa das missões</div>
+  <div class="worlds">
+   ${M.mundos.map((m,i)=>{const st=S.mundos[m.id]||{};const un=unlocked(i);return `<button class="world ${un?'':'locked'}" ${un?`data-go="mundo" data-ctx='${JSON.stringify({id:m.id})}'`:'disabled'}>
+     <div class="ico" style="background:${m.cor}">${m.emoji}</div>
+     <div class="grow"><div class="t">Mundo ${i+1}: ${esc(m.nome)}</div><div class="s">${esc(m.sub)}</div>
+     <div class="stars">${st.done?'⭐'.repeat(st.stars||1)+'☆'.repeat(3-(st.stars||1))+` <span class="tiny" style="color:var(--card-muted)">melhor: ${st.best}%</span>`:(un?'<span style="color:var(--card-muted);font-size:13px">Toque para começar</span>':'<span style="color:var(--card-muted);font-size:13px">Complete o mundo anterior</span>')}</div></div>
+     ${un?'':'<div class="lock">🔒</div>'}</button>`}).join('')}
+   <button class="world boss ${allDone()?'':'locked'}" ${allDone()?'data-go="boss"':'disabled'}>
+     <div class="ico" style="background:var(--gold);color:#1b1240">🐉</div>
+     <div class="grow"><div class="t">Chefão: Prova Final</div><div class="s">20 questões no formato da prova de verdade. ${S.boss.best?`Melhor nota: ${S.boss.best}%`:'Libere vencendo os 4 mundos.'}</div></div>
+     ${allDone()?'':'<div class="lock">🔒</div>'}</button>
+  </div></div>
+  <div class="eyebrow" style="color:var(--muted)">Treinos de memória</div>
+  <div class="grid2">
+   ${(()=>{const d=dueCards().length;const nx=nextDueIn();return `<button class="tile" data-go="flashdue" style="${d?'border-color:var(--gold);background:#3b2a6f':''}"><div class="ico">🔁</div><div class="t">Revisão espaçada${d?` (${d})`:''}</div><div class="s">${d?`${d} cartões vencidos: revise agora`:nx?`Nada vence agora. Próximo em ${nx}`:'Marque flashcards para começar'}</div></button>`})()}
+   <button class="tile" data-go="recall"><div class="ico">🧠</div><div class="t">Lembrança livre</div><div class="s">90 s: escreva tudo que lembra. Melhor: ${S.recallBest||0}/16</div></button>
+   <button class="tile" data-go="flashall"><div class="ico">🃏</div><div class="t">Flashcards gerais</div><div class="s">Todas as perguntas rápidas</div></button>
+   <button class="tile" data-go="relampago"><div class="ico">⚡</div><div class="t">Desafio relâmpago</div><div class="s">60 segundos. Recorde: ${S.flashRecord}</div></button>
+   ${M.mundos.filter(m=>S.mundos[m.id]&&S.mundos[m.id].done).length>=2?`<button class="tile" data-go="quiz" data-ctx='{"mode":"mista"}'><div class="ico">🎲</div><div class="t">Missão mista</div><div class="s">12 questões misturando os mundos. Melhor: ${S.mistaBest||0}%</div></button>`:`<button class="tile" disabled style="opacity:.5"><div class="ico">🎲</div><div class="t">Missão mista</div><div class="s">Libera com 2 mundos vencidos</div></button>`}
+   <button class="tile" data-go="mapa"><div class="ico">🗺️</div><div class="t">Mapa mental</div><div class="s">Com modo teste: diga, depois confira</div></button>
+   <button class="tile" data-go="resumo"><div class="ico">📜</div><div class="t">Resumo ultra-rápido</div><div class="s">13 linhas para decorar</div></button>
+  </div>
+  <div class="card dark"><div class="eyebrow">Conquistas</div><div class="badges" style="margin-top:8px">${BADGES.map(([id,n,ico])=>`<span class="badge ${S.badges.includes(id)?'':'off'}">${ico} ${n}</span>`).join('')}</div></div>
+ </div>`};
+
+/* guia de instalação: vira ícone na tela inicial */
+function isStandalone(){return matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}
+function installGuide(){if(S.instalarOk||isStandalone())return '';const ios=/iPhone|iPad|iPod/i.test(navigator.userAgent);const steps=ios?['Toque no botão <b>Compartilhar</b> do Safari (quadrado com seta).','Escolha <b>Adicionar à Tela de Início</b>.','Toque em <b>Adicionar</b>. Pronto: o ícone 🏰 aparece junto dos outros apps.']:['Toque nos <b>três pontinhos</b> (⋮) no canto do Chrome.','Escolha <b>Adicionar à tela inicial</b> (ou <b>Instalar app</b>).','Toque em <b>Adicionar</b>. Pronto: o ícone 🏰 aparece junto dos outros apps.'];
+ return `<div class="card dark" id="installCard"><div class="eyebrow">📲 Virar app no celular</div><ol style="margin:8px 0 0;padding-left:20px;font-size:14px;line-height:1.5">${steps.map(s=>`<li>${s}</li>`).join('')}</ol><button class="btn ghost sm" style="margin-top:10px" id="installDone">Já fiz, esconder</button></div>`}
+let videoOk=null;
+VIEWS.home_bind=()=>{const b=document.getElementById('installDone');if(b)b.onclick=()=>{S.instalarOk=true;save();render()};
+ const vt=document.getElementById('videoTile');if(!vt)return;if(videoOk===true){vt.classList.remove('hidden');return}if(videoOk===false)return;
+ if(location.protocol==='file:'){videoOk=false;return}
+ fetch('viagem.mp4',{method:'HEAD'}).then(r=>{videoOk=r.ok&&/video/i.test(r.headers.get('content-type')||'video');if(videoOk)vt.classList.remove('hidden')}).catch(()=>{videoOk=false})};
+
+/* vídeo narrado (arquivo publicado junto com o app) */
+VIEWS.videoview=()=>`<button class="back" data-go="home">← Início</button>
+ <div class="stack"><div class="card" style="padding:0;overflow:hidden"><video id="vid" controls playsinline preload="metadata" style="width:100%;display:block;background:#000;aspect-ratio:16/9" src="viagem.mp4">Seu navegador não abre o vídeo aqui.</video></div>
+ <div class="card"><div class="eyebrow">A viagem da Helena à Idade Média</div><p style="margin-top:6px">15 cenas narradas com toda a matéria. Depois de assistir, faça a <b>lembrança livre</b>: é a melhor forma de guardar o que viu.</p><p class="tiny" style="margin-top:6px;color:var(--card-muted)">Se o vídeo não carregar (sem internet ou versão baixada do app), use a história animada, que funciona sem vídeo.</p>
+ <div class="row" style="margin-top:12px"><button class="btn sky grow" data-go="historia">História animada</button><button class="btn grow" data-go="recall">Lembrança livre</button></div></div></div>`;
+VIEWS.videoview_bind=()=>{const v=document.getElementById('vid');if(v)v.onended=()=>{if(!S.historiaVista){S.historiaVista=true;gainCoins(15);save();checkBadges();confetti();toast('🎬 Viajante do tempo! 🪙 +15')}}};
+
+/* história animada */
+let storyTimer=null,storyUtter=null;
+function stopStory(){if(storyTimer){clearTimeout(storyTimer);storyTimer=null}try{if('speechSynthesis' in window)speechSynthesis.cancel()}catch(e){}storyUtter=null}
+function pickVoice(){try{const vs=speechSynthesis.getVoices();return vs.find(v=>/pt[-_]BR/i.test(v.lang)&&/female|feminina|Francisca|Luciana|Maria|Google/i.test(v.name))||vs.find(v=>/pt[-_]BR/i.test(v.lang))||vs.find(v=>/^pt/i.test(v.lang))||null}catch(e){return null}}
+if('speechSynthesis' in window){try{speechSynthesis.onvoiceschanged=()=>{}}catch(e){}}
+function narrate(html,onend){const text=html.replace(/<[^>]+>/g,'');const est=Math.max(5000,text.length*62);let fired=false;const done=()=>{if(fired)return;fired=true;onend&&onend()};
+ if(S.narr&&'speechSynthesis' in window){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='pt-BR';u.rate=0.95;u.pitch=1.05;const v=pickVoice();if(v)u.voice=v;u.onend=()=>setTimeout(done,900);u.onerror=()=>setTimeout(done,est);storyUtter=u;speechSynthesis.speak(u);storyTimer=setTimeout(done,est+6000);return}catch(e){}}
+ storyTimer=setTimeout(done,est)}
+VIEWS.historia=()=>{ctx.i=ctx.i||0;ctx.playing=ctx.playing===undefined?true:ctx.playing;const sc=STORY[ctx.i];if(!sc)return storyEnd();
+ const sky=sc.sky==='sun'?'<div class="sun"></div><div class="cloud">☁️</div><div class="cloud c2">☁️</div>':sc.sky==='moon'?'<div class="moon"></div>':'';
+ return `<button class="back" data-go="home">← Sair da história</button>
+ <div class="stack">
+  <div class="qhead"><span class="qnum">Cena ${ctx.i+1}/${STORY.length}</span><div class="qbar"><i style="width:${(ctx.i+1)/STORY.length*100}%"></i></div></div>
+  <div class="stage ${sc.bg}" id="stage" role="img" aria-label="${esc(sc.label)}">${sky}
+   ${sc.actors.map((a,k)=>`<span class="actor ${a.a||''} ${a.big?'big':''} ${a.small?'small':''}" style="left:${a.x};top:${a.y};animation-delay:${a.a==='float'||a.a==='walk'?'0s':(k*.18)+'s'}">${a.e}</span>`).join('')}
+   ${sc.bubble?`<div class="bubble" style="left:${sc.bubble.x};top:${sc.bubble.y}">${esc(sc.bubble.t)}</div>`:''}
+   <div class="label">${esc(sc.label)}</div>
+  </div>
+  <div class="card"><p class="story-text">${sc.txt}</p></div>
+  <div class="controls">
+   <button class="btn ghost" id="stPrev" ${ctx.i===0?'disabled':''}>◀ Voltar</button>
+   <button class="btn ${ctx.playing?'sky':'green'}" id="stPlay">${ctx.playing?'⏸ Pausar':'▶ Continuar'}</button>
+   <button class="btn ghost" id="stNext">Próxima ▶</button>
+  </div>
+  <div class="row" style="justify-content:center"><button class="btn ghost sm" id="stNarr">🔊 Narração: ${S.narr?'ligada':'desligada'}</button></div>
+  <p class="tiny" style="text-align:center">${'speechSynthesis' in window?'A voz é do próprio celular. Se não ouvir nada, aumente o volume ou toque em Continuar.':'Este navegador não tem voz: leia o texto de cada cena.'}</p>
+ </div>`};
+VIEWS.historia_bind=()=>{const sc=STORY[ctx.i];if(!sc)return;const next=()=>{stopStory();ctx.i++;render()};
+ const p=document.getElementById('stPrev'),n=document.getElementById('stNext'),pl=document.getElementById('stPlay'),nr=document.getElementById('stNarr');
+ if(!pl)return;
+ p.onclick=()=>{stopStory();ctx.i=Math.max(0,ctx.i-1);render()};n.onclick=next;
+ pl.onclick=()=>{ctx.playing=!ctx.playing;stopStory();render()};
+ nr.onclick=()=>{S.narr=!S.narr;save();stopStory();render()};
+ document.getElementById('stage').onclick=next;
+ if(ctx.playing)narrate(sc.txt,()=>{if(view==='historia'&&ctx.playing)next()})};
+function storyEnd(){stopStory();let bonus=0;if(!S.historiaVista){S.historiaVista=true;bonus=15;gainCoins(15);save();checkBadges();confetti();beep('win')}
+ return `<div class="card result"><div class="big">🎬</div><h2 class="h-lg">Fim da viagem!</h2><p class="muted" style="margin-top:6px">Você viu toda a matéria em 15 cenas.</p>${bonus?`<div class="gain"><span class="pill">🪙 +${bonus}</span><span class="pill">🎬 Viajante do tempo</span></div>`:''}
+  <div class="stack" style="margin-top:16px"><button class="btn green full" data-go="mundo" data-ctx='{"id":"m1"}'>Começar o Mundo 1 🌾</button><button class="btn full" data-go="historia">Assistir de novo</button><button class="btn ghost full" data-go="home">Voltar ao mapa</button></div></div>`}
+
+VIEWS.mundo=()=>{const m=M.mundos.find(x=>x.id===ctx.id);const i=M.mundos.indexOf(m);const st=S.mundos[m.id]||{};return `
+ <button class="back" data-go="home">← Mapa</button>
+ <div class="stack">
+  <div class="card" style="border-top:8px solid ${m.cor}"><div class="eyebrow">Mundo ${i+1}</div><h2 class="h-xl">${m.emoji} ${esc(m.nome)}</h2><p class="muted" style="margin-top:6px">${esc(m.sub)}</p>
+   <p style="margin-top:10px;font-weight:800">Caminho: <span style="color:${m.cor}">1 Ler</span> → <span style="color:${m.cor}">2 Flashcards</span> → <span style="color:${m.cor}">3 Missão</span></p></div>
+  <button class="world" data-go="ler" data-ctx='${JSON.stringify({id:m.id,i:0})}'><div class="ico" style="background:${m.cor}">📖</div><div class="grow"><div class="t">1. Ler a apostila</div><div class="s">${m.cards.length} cartões curtos, com dicas para decorar</div></div></button>
+  <button class="world" data-go="flash" data-ctx='${JSON.stringify({id:m.id})}'><div class="ico" style="background:${m.cor}">🃏</div><div class="grow"><div class="t">2. Flashcards</div><div class="s">${m.flash.length} perguntas rápidas: vire e confira</div></div></button>
+  <button class="world" data-go="quiz" data-ctx='${JSON.stringify({mode:'mundo',id:m.id})}'><div class="ico" style="background:${m.cor}">🎯</div><div class="grow"><div class="t">3. Missão</div><div class="s">${m.quiz.length} questões. Acerte 70% para liberar o próximo mundo. ${st.done?`Melhor: ${st.best}% ${'⭐'.repeat(st.stars)}`:''}</div></div></button>
+ </div>`};
+
+VIEWS.ler=()=>{const m=M.mundos.find(x=>x.id===ctx.id);const i=ctx.i||0;const c=m.cards[i];return `
+ <button class="back" data-go="mundo" data-ctx='${JSON.stringify({id:m.id})}'>← ${esc(m.nome)}</button>
+ <div class="lesson">
+  <div class="progress-dots">${m.cards.map((_,k)=>`<i class="${k<=i?'on':''}"></i>`).join('')}</div>
+  <div class="card"><div class="eyebrow">Apostila · ${i+1} de ${m.cards.length}</div><h3>${c.t}</h3><p>${c.txt}</p>${c.lista?`<ul>${c.lista.map(l=>`<li>${l}</li>`).join('')}</ul>`:''}<div class="dica"><b>💡 Dica para decorar:</b> ${c.dica}</div>
+   ${c.pq?`<div style="margin-top:10px"><button class="btn sky sm" id="pqBtn">🤔 ${esc(c.pq[0])}</button><div class="modelo hidden" id="pqAns"><b>Pense primeiro, depois compare:</b> ${esc(c.pq[1])}</div></div>`:''}</div>
+  <div class="row">${i>0?`<button class="btn ghost grow" data-go="ler" data-ctx='${JSON.stringify({id:m.id,i:i-1})}'>← Anterior</button>`:''}
+   ${i<m.cards.length-1?`<button class="btn grow" data-go="ler" data-ctx='${JSON.stringify({id:m.id,i:i+1})}'>Próximo →</button>`:`<button class="btn green grow" data-go="flash" data-ctx='${JSON.stringify({id:m.id})}'>Ir para os flashcards 🃏</button>`}</div>
+ </div>`};
+VIEWS.ler_bind=()=>{const b=document.getElementById('pqBtn');if(b)b.onclick=()=>{document.getElementById('pqAns').classList.remove('hidden');b.disabled=true;gainXP(1)}};
+
+/* flashcards (com repetição espaçada) */
+VIEWS.flash=()=>{const m=M.mundos.find(x=>x.id===ctx.id);ctx.cards=ctx.cards||shuffle(allFlash().filter(c=>c.mundo===m.id));ctx.i=ctx.i||0;ctx.sabia=ctx.sabia||0;ctx.n=ctx.n||ctx.cards.length;const c=ctx.cards[ctx.i];if(!c)return flashEnd(m);return flashUI(c,ctx.i,ctx.cards.length,`← ${esc(m.nome)}`,{go:'mundo',ctx:{id:m.id}})};
+VIEWS.flashall=()=>{ctx.cards=ctx.cards||shuffle(allFlash());ctx.i=ctx.i||0;ctx.sabia=ctx.sabia||0;const c=ctx.cards[ctx.i];if(!c)return flashEnd(null);return flashUI(c,ctx.i,ctx.cards.length,'← Início',{go:'home',ctx:{}})};
+VIEWS.flashdue=()=>{if(!ctx.cards){const d=dueCards();if(!d.length){const nx=nextDueIn();return `<button class="back" data-go="home">← Início</button><div class="card result"><div class="big">🔁</div><h2 class="h-lg">Nada vence agora</h2><p class="muted" style="margin-top:6px">${nx?`O próximo cartão vence em ${nx}. A memória fixa melhor quando você revisa um pouco depois, não logo em seguida.`:'Passe pelos flashcards dos mundos: cada cartão que você marcar entra na fila de revisão espaçada.'}</p><div class="stack" style="margin-top:16px"><button class="btn full" data-go="flashall">Flashcards gerais</button><button class="btn ghost full" data-go="home">Voltar</button></div></div>`}ctx.cards=shuffle(d)}ctx.i=ctx.i||0;ctx.sabia=ctx.sabia||0;const c=ctx.cards[ctx.i];if(!c)return flashEnd(null,true);return flashUI(c,ctx.i,ctx.cards.length,'← Início',{go:'home',ctx:{}})};
+function boxLabel(key){const it=(S.leitner||{})[key];return it?`caixa ${it.box} de 5`:'cartão novo'}
+function flashUI(c,i,n,backLabel,back){return `
+ <button class="back" data-go="${back.go}" data-ctx='${JSON.stringify(back.ctx)}'>${backLabel}</button>
+ <div class="stack">
+  <div class="qhead"><span class="qnum">${i+1}/${n}</span><div class="qbar"><i style="width:${i/n*100}%"></i></div><span class="tiny">🔁 ${boxLabel(c.key)}</span></div>
+  <div class="flash" id="flash"><div class="inner">
+   <div class="face front"><div><small>Pergunta · toque para virar</small>${esc(c.f)}</div></div>
+   <div class="face back"><div><small>Resposta</small>${esc(c.b)}</div></div>
+  </div></div>
+  <p class="tiny" style="text-align:center">Diga a resposta em voz alta ANTES de virar. Seja honesta: "Sabia" só se acertou de verdade.</p>
+  <div class="row" id="flashBtns" style="visibility:hidden"><button class="btn ruby grow" id="fNo">Ainda não sei</button><button class="btn green grow" id="fYes">Sabia! +2 XP</button></div>
+ </div>`}
+function flashEnd(m,due){const n=ctx.cards.length;const nx=nextDueIn();if(due&&!ctx.closed){ctx.closed=true;gainCoins(10);toast('🪙 +10 pela revisão espaçada')}return `
+ <div class="card result"><div class="big">🃏</div><h2 class="h-lg">${due?'Revisão espaçada feita!':'Flashcards concluídos!'}</h2><p class="pct">${ctx.sabia}/${n}</p><p class="muted">Você já sabia ${ctx.sabia} de ${n}. ${ctx.sabia===n?'Perfeito!':'Os que faltaram voltaram para a caixa 1.'}${nx?` Próxima revisão em ${nx}.`:''}</p>
+  <div class="stack" style="margin-top:16px">
+   ${due?'':`<button class="btn full" data-go="${m?'flash':'flashall'}" data-ctx='${JSON.stringify(m?{id:m.id}:{})}'>Repetir embaralhado</button>`}
+   ${m?`<button class="btn green full" data-go="quiz" data-ctx='${JSON.stringify({mode:'mundo',id:m.id})}'>Partir para a Missão 🎯</button>`:''}
+   <button class="btn ghost full" data-go="home">Voltar ao mapa</button>
+  </div></div>`}
+VIEWS.flash_bind=VIEWS.flashall_bind=VIEWS.flashdue_bind=()=>{const f=document.getElementById('flash');if(!f)return;const btns=document.getElementById('flashBtns');f.addEventListener('click',()=>{f.classList.toggle('flipped');btns.style.visibility='visible'});
+ const c=ctx.cards[ctx.i];
+ document.getElementById('fYes').onclick=()=>{ctx.sabia++;leitnerUp(c.key);gainXP(2);beep('ok');checkBadges();ctx.i++;render()};
+ document.getElementById('fNo').onclick=()=>{leitnerDown(c.key);ctx.cards.push(c);ctx.i++;render()}};
+
+/* lembrança livre: escrever tudo o que lembra, depois conferir */
+VIEWS.recall=()=>{ctx.fase=ctx.fase||'intro';
+ if(ctx.fase==='intro')return `<button class="back" data-go="home">← Início</button><div class="card"><div class="eyebrow">Lembrança livre</div><h2 class="h-xl">🧠 Esvazie a memória</h2><p style="margin-top:8px">Em <b>90 segundos</b>, escreva (ou fale em voz alta e anote só palavras-chave) <b>tudo</b> o que você lembra sobre Feudalismo, sem olhar nada. Depois confira a lista de 16 ideias e marque o que lembrou.</p><p class="muted" style="margin-top:6px">Por que isso funciona: puxar da memória sem ajuda é o que mais fortalece a lembrança. Errar e conferir vale mais do que reler.</p><p class="muted" style="margin-top:6px">Melhor marca: <b>${S.recallBest||0}/16</b></p><button class="btn full" style="margin-top:14px" id="recallStart">Começar os 90 segundos</button></div>`;
+ if(ctx.fase==='escrevendo')return `<div class="stack"><div class="timer" id="timer">${ctx.left}s</div><div class="card"><div class="eyebrow">Escreva tudo o que lembra</div><textarea id="recallText" style="min-height:220px" placeholder="feudo, Idade Média, senhor feudal, ...">${esc(ctx.text||'')}</textarea><button class="btn green full" style="margin-top:10px" id="recallDone">Terminei</button></div></div>`;
+ const txt=(ctx.text||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');ctx.marks=ctx.marks||RECALL_KEYS.map(ks=>ks.some(k=>txt.includes(k.normalize('NFD').replace(/[̀-ͯ]/g,''))));
+ const n=ctx.marks.filter(Boolean).length;
+ return `<div class="stack"><div class="card"><div class="eyebrow">Confira</div><h2 class="h-lg">Marque o que você lembrou</h2><p class="muted" style="margin-top:4px">As que já estão marcadas apareceram no seu texto. Marque também o que lembrou de cabeça. Seja justa.</p></div>
+  ${RECALL_TERMS.map((t,i)=>`<button class="check ${ctx.marks[i]?'on':''}" data-mark="${i}"><span class="box">${ctx.marks[i]?'✓':''}</span><span class="grow"><span class="t">${esc(t)}</span></span></button>`).join('')}
+  <div class="card result"><p class="pct" id="recallScore">${n}/16</p><button class="btn full" id="recallFinish">Registrar resultado</button></div></div>`};
+VIEWS.recall_bind=()=>{const s=document.getElementById('recallStart');if(s){s.onclick=()=>{ctx.fase='escrevendo';ctx.left=90;render();timerId=setInterval(()=>{ctx.left--;const t=document.getElementById('timer');const ta=document.getElementById('recallText');if(ta)ctx.text=ta.value;if(t){t.textContent=ctx.left+'s';if(ctx.left<=10)t.classList.add('low')}if(ctx.left<=0){stopTimer();ctx.fase='conferir';render()}},1000)};return}
+ const d=document.getElementById('recallDone');if(d){d.onclick=()=>{ctx.text=document.getElementById('recallText').value;stopTimer();ctx.fase='conferir';render()};document.getElementById('recallText').focus();return}
+ document.querySelectorAll('[data-mark]').forEach(b=>b.onclick=()=>{const i=+b.dataset.mark;ctx.marks[i]=!ctx.marks[i];render()});
+ const f=document.getElementById('recallFinish');if(f)f.onclick=()=>{if(ctx.closed)return;ctx.closed=true;const n=ctx.marks.filter(Boolean).length;gainXP(n*3);S.recallBest=Math.max(S.recallBest||0,n);const bonus=n>=12?15:n>=8?8:3;gainCoins(bonus);save();checkBadges();if(n>=12){confetti();beep('win')}toast(`+${n*3} XP · 🪙 +${bonus}`);const faltou=RECALL_TERMS.filter((t,i)=>!ctx.marks[i]);document.getElementById('app').innerHTML=`<div class="card result"><div class="big">${n>=12?'🐘':n>=8?'💪':'📖'}</div><h2 class="h-lg">${n}/16 ideias lembradas</h2><p class="muted" style="margin-top:6px">${faltou.length?'Ficaram de fora: <b>'+esc(faltou.join(', '))+'</b>. Leia esses cartões e repita a lembrança livre daqui a 1 hora.':'Tudo lembrado! Repita amanhã cedo para confirmar.'}</p><div class="stack" style="margin-top:16px"><button class="btn full" data-go="recall">Fazer de novo</button><button class="btn ghost full" data-go="home">Voltar ao mapa</button></div></div>`}};
+
+/* quiz engine (missões, chefão, baú, relâmpago) */
+function buildQuiz(){if(ctx.mode==='mundo'){const m=M.mundos.find(x=>x.id===ctx.id);return shuffle(m.quiz.map((q,i)=>({...q,id:m.id+'-'+i,mundo:m.id})))}
+ if(ctx.mode==='bau'){const all=allQuiz();return shuffle(all.filter(q=>S.erros[q.id]))}
+ if(ctx.mode==='boss'){const ob=M.boss.objetivas.map((q,i)=>({...q,id:'boss-'+i,mundo:'boss'}));const ab=M.boss.abertas.map((q,i)=>({...q,type:'open',id:'bossA-'+i,mundo:'boss'}));return ob.concat(ab)}
+ if(ctx.mode==='relampago'){return shuffle(allQuiz().filter(q=>q.type!=='match'))}
+ if(ctx.mode==='mista'){const done=M.mundos.filter(m=>S.mundos[m.id]&&S.mundos[m.id].done).map(m=>m.id);return shuffle(allQuiz().filter(q=>done.includes(q.mundo))).slice(0,12)}
+ return []}
+VIEWS.quiz=()=>{if(!ctx.qs){ctx.qs=buildQuiz();ctx.i=0;ctx.ok=0;ctx.combo=0;ctx.xp=0;ctx.coins=0;ctx.answered=false;ctx.selfOpen=0;if(ctx.mode==='relampago'){ctx.left=60;startTimer()}}
+ const q=ctx.qs[ctx.i];if(!q||(ctx.mode==='relampago'&&ctx.left<=0))return quizEnd();
+ const title={mundo:'Missão',bau:'Baú de revisão',boss:'Prova Final',relampago:'Desafio relâmpago',mista:'Missão mista'}[ctx.mode];
+ const back=ctx.mode==='mundo'?{go:'mundo',ctx:{id:ctx.id}}:{go:'home',ctx:{}};
+ const typeLabel={mc:'Múltipla escolha',vf:'Verdadeiro ou falso',match:'Ligue os pares',open:'Responda'}[q.type];
+ let body='';
+ if(q.type==='mc')body=`<div class="opts">${q.opts.map((o,k)=>`<button class="opt" data-ans="${k}"><span class="k">${'ABCD'[k]}</span><span>${esc(o)}</span></button>`).join('')}</div>`;
+ else if(q.type==='vf')body=`<div class="opts"><button class="opt" data-ans="1"><span class="k">V</span><span>Verdadeiro</span></button><button class="opt" data-ans="0"><span class="k">F</span><span>Falso</span></button></div>`;
+ else if(q.type==='match'){ctx.left1=ctx.left1||shuffle(q.pairs.map((p,i)=>({t:p[0],i})));ctx.right1=ctx.right1||shuffle(q.pairs.map((p,i)=>({t:p[1],i})));body=`<div class="match"><div class="col">${ctx.left1.map(x=>`<button class="mopt" data-side="l" data-i="${x.i}">${esc(x.t)}</button>`).join('')}</div><div class="col">${ctx.right1.map(x=>`<button class="mopt" data-side="r" data-i="${x.i}">${esc(x.t)}</button>`).join('')}</div></div>`}
+ else if(q.type==='open')body=`<textarea id="openAns" placeholder="Escreva sua resposta com suas palavras (ou só pense nela)..."></textarea><button class="btn sky full" id="showModel" style="margin-top:10px">Ver resposta esperada</button><div id="modelBox" class="hidden"><div class="modelo"><b>Resposta esperada:</b> ${esc(q.modelo)}<br><br><b>Precisa ter:</b> ${q.pontos.map(p=>'• '+esc(p)).join('<br>')}</div><p style="margin-top:10px;font-weight:800">Seja justa: como foi a sua resposta?</p><div class="selfgrade"><button class="btn ruby" data-self="0">Errei</button><button class="btn" data-self="1">Quase</button><button class="btn green" data-self="2">Acertei</button></div></div>`;
+ return `
+ <button class="back" data-go="${back.go}" data-ctx='${JSON.stringify(back.ctx)}'>← Sair</button>
+ <div class="stack">
+  ${ctx.mode==='relampago'?`<div class="timer ${ctx.left<=10?'low':''}" id="timer">${ctx.left}s</div>`:''}
+  <div class="qhead"><span class="qnum">${ctx.mode==='relampago'?`✔ ${ctx.ok}`:`${ctx.i+1}/${ctx.qs.length}`}</span><div class="qbar"><i style="width:${ctx.mode==='relampago'?(ctx.left/60*100):(ctx.i/ctx.qs.length*100)}%"></i></div>${ctx.combo>=3?`<span class="combo">🔥 ${ctx.combo} seguidas</span>`:''}</div>
+  <div class="card"><div class="eyebrow" style="margin-bottom:6px">${title}</div><span class="qtype">${typeLabel}</span><p class="question">${esc(q.q)}</p>${body}<div id="fb"></div></div>
+  <div id="nextWrap"></div>
+ </div>`};
+VIEWS.quiz_bind=()=>{const q=ctx.qs&&ctx.qs[ctx.i];if(!q)return;const card=document.querySelector('#app .card');
+ const finish=(ok,partial)=>{ctx.answered=true;const fb=document.getElementById('fb');let xp=0,coins=0;
+  if(ok){ctx.ok++;ctx.combo++;xp=ctx.mode==='relampago'?5:10;if(ctx.combo>0&&ctx.combo%3===0){xp+=5;toast('🔥 Combo! +5 XP')}coins=1;beep('ok')}else if(partial){xp=5;ctx.combo=0;beep('ok')}else{ctx.combo=0;beep('bad')}
+  ctx.xp+=xp;ctx.coins+=coins;gainXP(xp);gainCoins(coins);
+  if(q.type!=='open')recordAnswer(q.id,q.mundo,ok);
+  if(ctx.mode==='relampago'){ctx.i++;setTimeout(()=>{ctx.answered=false;render()},ok?350:900);if(!ok)fb.innerHTML=`<div class="feedback bad"><b>Era: ${q.type==='vf'?(q.a?'Verdadeiro':'Falso'):esc(q.opts[q.a])}</b></div>`;return}
+  fb.innerHTML=ok?`<div class="feedback ok"><b>Acertou! +${xp} XP 🪙+1</b>${esc(q.why||'')}</div>`:partial?`<div class="feedback ok"><b>Quase lá! +5 XP</b>${esc(q.why||'Veja o que faltou na resposta esperada e repita depois.')}</div>`:`<div class="feedback bad"><b>Ainda não.</b>${esc(q.why||'')} <br><span class="tiny" style="color:#7a1a2a">Esta questão foi para o seu Baú de Revisão.</span></div>`;
+  document.getElementById('nextWrap').innerHTML=`<button class="btn full" id="next">${ctx.i+1<ctx.qs.length?'Próxima →':'Ver resultado 🏁'}</button>`;
+  document.getElementById('next').onclick=()=>{ctx.i++;ctx.answered=false;ctx.left1=null;ctx.right1=null;render()};
+  document.getElementById('next').focus({preventScroll:true})};
+ if(q.type==='mc'||q.type==='vf'){card.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(ctx.answered)return;const k=+b.dataset.ans;const ok=q.type==='mc'?k===q.a:(k===1)===q.a;card.querySelectorAll('.opt').forEach(x=>{x.disabled=true;const kk=+x.dataset.ans;const right=q.type==='mc'?kk===q.a:(kk===1)===q.a;if(right)x.classList.add('ok');else if(x===b)x.classList.add('bad')});finish(ok)})}
+ else if(q.type==='match'){let sel=null,mist=0,done=0;card.querySelectorAll('.mopt').forEach(b=>b.onclick=()=>{if(b.classList.contains('done'))return;if(!sel){sel=b;b.classList.add('sel');return}if(sel===b){b.classList.remove('sel');sel=null;return}if(sel.dataset.side===b.dataset.side){sel.classList.remove('sel');sel=b;b.classList.add('sel');return}
+   if(sel.dataset.i===b.dataset.i){sel.classList.remove('sel');sel.classList.add('done');b.classList.add('done');done++;beep('ok');if(done===q.pairs.length)finish(mist===0)}else{mist++;b.classList.add('shake');sel.classList.add('shake');beep('bad');setTimeout(()=>{b.classList.remove('shake');sel&&sel.classList.remove('shake','sel');sel=null},300)}})}
+ else if(q.type==='open'){document.getElementById('showModel').onclick=function(){this.classList.add('hidden');document.getElementById('modelBox').classList.remove('hidden')};card.querySelectorAll('[data-self]').forEach(b=>b.onclick=()=>{if(ctx.answered)return;const v=+b.dataset.self;card.querySelectorAll('[data-self]').forEach(x=>x.disabled=true);finish(v===2,v===1)})}};
+function quizEnd(){stopTimer();const n=ctx.qs.length;const pct=n?Math.round(ctx.ok/n*100):0;let extra='',coinsBonus=0,msg='';
+ if(ctx.mode==='mundo'&&!ctx.closed){ctx.closed=true;const st=S.mundos[ctx.id]||{best:0,stars:0,done:false};const stars=pct>=90?3:pct>=70?2:pct>=50?1:0;const passed=pct>=70;const first=passed&&!st.done;st.best=Math.max(st.best,pct);st.stars=Math.max(st.stars,stars);st.done=st.done||passed;S.mundos[ctx.id]=st;if(passed){coinsBonus=first?25:10;if(stars===3)coinsBonus+=5;gainCoins(coinsBonus);confetti();beep('win')}save();checkBadges();
+  msg=passed?(first?'Mundo conquistado! O próximo foi liberado.':'Mundo revisado com sucesso!'):'Quase! Precisa de 70% para liberar o próximo. Releia a apostila e tente de novo: cada tentativa dá XP.'}
+ if(ctx.mode==='boss'&&!ctx.closed){ctx.closed=true;S.boss.tentativas++;const first=pct>=70&&S.boss.best<70;S.boss.best=Math.max(S.boss.best,pct);if(pct>=70){coinsBonus=first?60:20;gainCoins(coinsBonus);confetti();beep('win')}save();checkBadges();msg=pct>=90?'Nota de Rainha! Você está pronta para a prova.':pct>=70?'Chefão vencido! Repasse o Baú e tente a nota 100.':'O dragão ainda está de pé. Veja os erros no Baú e volte: você consegue.'}
+ if(ctx.mode==='relampago'&&!ctx.closed){ctx.closed=true;if(ctx.ok>S.flashRecord){S.flashRecord=ctx.ok;coinsBonus=15;gainCoins(15);confetti();beep('win');msg='Novo recorde! 🪙+15'}else msg=`Recorde atual: ${S.flashRecord}. Tente bater!`;save();checkBadges()}
+ if(ctx.mode==='mista'&&!ctx.closed){ctx.closed=true;S.mistaBest=Math.max(S.mistaBest||0,pct);if(pct>=70){coinsBonus=10;gainCoins(10);beep('win')}save();msg=pct>=70?'Misturar os mundos é o treino mais parecido com a prova. Mandou bem!':'Misturado fica mais difícil, e é por isso que funciona. Revise o Baú e tente de novo.'}
+ if(ctx.mode==='bau'&&!ctx.closed){ctx.closed=true;if(Object.keys(S.erros).length===0){S.bauLimpo=true;coinsBonus=20;gainCoins(20);confetti();beep('win');msg='Baú limpo! Nenhum erro pendente. 🪙+20'}else msg=`Ainda restam ${Object.keys(S.erros).length} questões no Baú. Acerte cada uma duas vezes para sumir.`;save();checkBadges()}
+ const stars=ctx.mode==='mundo'?(pct>=90?3:pct>=70?2:pct>=50?1:0):null;
+ return `<div class="card result"><div class="big">${pct>=70?'🏆':pct>=50?'💪':'📖'}</div><h2 class="h-lg">${ctx.mode==='relampago'?'Tempo esgotado!':'Resultado'}</h2>
+  ${stars!==null?`<div class="stars">${'⭐'.repeat(stars)}${'☆'.repeat(3-stars)}</div>`:''}
+  <p class="pct">${ctx.mode==='relampago'?ctx.ok+' acertos':pct+'%'}</p><p class="muted">${ctx.mode==='relampago'?'em 60 segundos':`${ctx.ok} de ${n} questões`}</p>
+  <div class="gain"><span class="pill">✨ +${ctx.xp} XP</span><span class="pill">🪙 +${ctx.coins+coinsBonus}</span></div>
+  <p style="font-weight:800">${msg}</p>
+  <div class="stack" style="margin-top:16px">
+   ${ctx.mode==='mundo'?`<button class="btn full" data-go="quiz" data-ctx='${JSON.stringify({mode:'mundo',id:ctx.id})}'>Jogar de novo</button><button class="btn ghost full" data-go="ler" data-ctx='${JSON.stringify({id:ctx.id,i:0})}'>Reler a apostila</button>`:''}
+   ${ctx.mode==='boss'?`<button class="btn full" data-go="boss">Enfrentar de novo</button>`:''}
+   ${ctx.mode==='relampago'?`<button class="btn full" data-go="relampago">De novo ⚡</button>`:''}
+   ${ctx.mode==='mista'?`<button class="btn full" data-go="quiz" data-ctx='{"mode":"mista"}'>Outra missão mista 🎲</button>`:''}
+   ${Object.keys(S.erros).length?`<button class="btn sky full" data-go="bau">Abrir o Baú de Revisão (${Object.keys(S.erros).length})</button>`:''}
+   <button class="btn ghost full" data-go="home">Voltar ao mapa</button>
+  </div></div>`}
+let timerId=null;function startTimer(){stopTimer();timerId=setInterval(()=>{if(view!=='quiz'||ctx.mode!=='relampago')return stopTimer();ctx.left--;const t=document.getElementById('timer');if(t){t.textContent=ctx.left+'s';if(ctx.left<=10)t.classList.add('low')}if(ctx.left<=0){render()}},1000)}
+function stopTimer(){if(timerId){clearInterval(timerId);timerId=null}}
+
+VIEWS.boss=()=>{if(!allDone())return VIEWS.home();return `
+ <button class="back" data-go="home">← Mapa</button>
+ <div class="card" style="border:3px solid var(--gold)"><div class="eyebrow">Chefão</div><h2 class="h-xl">🐉 A Prova Final</h2>
+  <p style="margin-top:8px">É a prova de treino no formato da prova de verdade: <b>10 de múltipla escolha, 5 de verdadeiro ou falso e 5 para responder</b>. Nas 5 últimas você escreve (ou pensa) a resposta, confere com a resposta esperada e se corrige com honestidade.</p>
+  <ul style="margin:10px 0 0;padding-left:20px"><li>Vença com <b>70%</b> ou mais: <b>🪙 +60</b> na primeira vez.</li><li>Nota 100: conquista 💯.</li><li>Tentativas até agora: ${S.boss.tentativas}. Melhor nota: ${S.boss.best}%.</li></ul>
+  <button class="btn full" style="margin-top:16px" data-go="quiz" data-ctx='{"mode":"boss"}'>Começar a Prova Final</button></div>`};
+VIEWS.relampago=()=>`
+ <button class="back" data-go="home">← Mapa</button>
+ <div class="card"><div class="eyebrow">Desafio</div><h2 class="h-xl">⚡ Relâmpago</h2><p style="margin-top:8px">60 segundos. Quantas você acerta? Perguntas de todos os mundos, embaralhadas. Cada acerto vale 5 XP; novo recorde vale 🪙+15.</p><p class="muted" style="margin-top:6px">Recorde atual: <b>${S.flashRecord}</b></p>
+  <button class="btn full" style="margin-top:16px" data-go="quiz" data-ctx='{"mode":"relampago"}'>Valendo!</button></div>`;
+VIEWS.bau=()=>{const n=Object.keys(S.erros).length;const all=allQuiz();const list=all.filter(q=>S.erros[q.id]);return `
+ <div class="stack">
+  <div class="card"><div class="eyebrow">Baú de Revisão</div><h2 class="h-xl">🧰 ${n?`${n} para revisar`:'Baú vazio!'}</h2>
+   <p style="margin-top:8px">${n?'Toda questão errada cai aqui. Acerte cada uma <b>duas vezes</b> para ela sumir. É o jeito mais rápido de subir a nota.':'Nenhum erro pendente. Faça uma missão, o Relâmpago ou a Prova Final para continuar treinando.'}</p>
+   ${n?`<button class="btn sky full" style="margin-top:14px" data-go="quiz" data-ctx='{"mode":"bau"}'>Revisar agora</button>`:''}</div>
+  ${list.length?`<div class="card dark"><div class="eyebrow">O que está no baú</div><ul style="margin:8px 0 0;padding-left:18px;font-size:14px">${list.map(q=>`<li style="margin:4px 0">${esc(q.q)} <span class="tiny">(${M.mundos.find(m=>m.id===q.mundo)?.nome||'Prova'})</span></li>`).join('')}</ul></div>`:''}
+ </div>`};
+VIEWS.plano=()=>{const d=daysToExam();const itens=d<=1?[
+  ['p0','Primeiro: assistir à história animada','15 cenas com narração. Uns 8 minutos. Dá uma visão geral antes de treinar.'],
+  ['p1','Agora: Mundo 1 e Mundo 2','Ler + flashcards + missão. Uns 20 minutos.'],
+  ['p2','Pausa de 10 minutos','Levanta, bebe água, alonga. O cérebro guarda melhor com pausas.'],
+  ['p3','Depois: Mundo 3 e Mundo 4','Mais 20 minutos. Libere o Chefão.'],
+  ['p7','Lembrança livre (90 s) + Revisão espaçada','5 minutos. Puxar da memória sem olhar é o que mais fixa.'],
+  ['p8','Prova Final (Chefão) + Missão mista','20 minutos. Treino no formato da prova, com os assuntos misturados.'],
+  ['p4','Antes de dormir: Revisão espaçada + Baú','10 minutos. Dormir cedo faz a memória fixar o que estudou.'],
+  ['p5','Amanhã cedo: Lembrança livre + Prova Final','15 minutos. Depois, Resumo ultra-rápido no caminho da escola.'],
+  ['p6','Explicar a matéria para alguém em voz alta','Explique os 3 estamentos e a diferença corveia x banalidade para o pai ou a mãe. Quem explica, aprende.']
+ ]:[
+  ['p1','Dia 1: Mundo 1 e 2','Ler, flashcards e missão.'],['p2','Dia 2: Mundo 3 e 4','Ler, flashcards e missão.'],['p3','Dia 3: Baú + Relâmpago','Limpar os erros.'],['p4','Véspera: Prova Final + flashcards gerais','Dormir cedo.'],['p5','Explicar a matéria em voz alta para alguém','Quem explica, aprende.']
+ ];
+ return `<div class="stack">
+  <div class="card"><div class="eyebrow">Plano de estudo</div><h2 class="h-xl">📅 ${d===0?'Prova hoje':d===1?'Prova amanhã':d<0?'Prova já foi':`Faltam ${d} dias`}</h2>
+   <p style="margin-top:8px">Marque cada etapa feita. Cada etapa concluída vale <b>🪙 +5</b>.</p></div>
+  ${itens.map(([id,t,s])=>`<button class="check ${S.plano[id]?'on':''}" data-plan="${id}"><span class="box">${S.plano[id]?'✓':''}</span><span class="grow"><span class="t">${t}</span><br><span class="s">${s}</span></span></button>`).join('')}
+  <div class="card dark"><div class="eyebrow">Por que assim?</div><p style="font-size:14px;margin-top:6px">Estudar em blocos curtos, <b>responder perguntas</b> em vez de só reler, <b>revisar espaçado</b> (um pouco depois, não logo em seguida), <b>misturar os assuntos</b>, <b>explicar o porquê</b> e <b>dormir</b> são o que a ciência da aprendizagem mostra que mais faz a nota subir.</p></div>
+ </div>`};
+VIEWS.plano_bind=()=>{document.querySelectorAll('[data-plan]').forEach(b=>b.onclick=()=>{const id=b.dataset.plan;if(S.plano[id]){S.plano[id]=false}else{S.plano[id]=true;gainCoins(5);beep('ok');toast('🪙 +5 por cumprir o plano!')}save();render()})};
+VIEWS.tesouro=()=>`<div class="stack">
+  <div class="card"><div class="eyebrow">Tesouro</div><h2 class="h-xl">💎 ${S.moedas} moedas</h2><p style="margin-top:8px">Moedas se ganham acertando questões, vencendo missões, cumprindo o plano e batendo recordes. Troque por prêmios combinados com a família. Quando resgatar, mostre esta tela para o responsável.</p></div>
+  ${S.recompensas.map((r,i)=>`<div class="reward ${r.resgatada?'got':''}"><div class="grow"><input id="rw${i}" value="${esc(r.nome)}" aria-label="Nome do prêmio" ${r.resgatada?'disabled':''}><div class="tiny" style="color:var(--card-muted)">${r.resgatada?'✅ Resgatado em '+r.quando:'Toque no texto para o responsável ajustar o prêmio'}</div></div><div class="cost">🪙 ${r.custo}</div><button class="btn sm ${S.moedas>=r.custo&&!r.resgatada?'green':''}" data-redeem="${i}" ${S.moedas>=r.custo&&!r.resgatada?'':'disabled'}>${r.resgatada?'Feito':'Resgatar'}</button></div>`).join('')}
+  <div class="card dark"><div class="eyebrow">Para o responsável</div><p style="font-size:14px;margin-top:6px">Os prêmios acima são sugestões: edite o texto para o que fizer sentido na sua casa. O custo pode ser alterado nos ajustes. O que funciona melhor: prêmios de <b>tempo junto e escolha</b> (filme, passeio, cardápio), não dinheiro.</p>
+   <div class="row" style="margin-top:10px"><button class="btn ghost sm" id="resetRewards">Reabrir prêmios resgatados</button><button class="btn ghost sm" id="toggleSom">Som: ${S.som?'ligado':'desligado'}</button></div></div>
+  ${S.resgates.length?`<div class="card"><div class="eyebrow">Histórico de resgates</div><ul style="margin:8px 0 0;padding-left:18px;font-size:14px">${S.resgates.map(r=>`<li>${esc(r.quando)}: ${esc(r.nome)} (🪙 ${r.custo})</li>`).join('')}</ul></div>`:''}
+ </div>`;
+VIEWS.tesouro_bind=()=>{S.recompensas.forEach((r,i)=>{const inp=document.getElementById('rw'+i);if(inp)inp.onchange=()=>{r.nome=inp.value.trim()||r.nome;save()}});
+ document.querySelectorAll('[data-redeem]').forEach(b=>b.onclick=()=>{const r=S.recompensas[+b.dataset.redeem];if(S.moedas<r.custo||r.resgatada)return;S.moedas-=r.custo;r.resgatada=true;r.quando=new Date().toLocaleDateString('pt-BR');S.resgates.push({nome:r.nome,custo:r.custo,quando:r.quando});save();confetti();beep('win');toast('🎁 Prêmio resgatado! Mostre ao responsável.');render()});
+ document.getElementById('resetRewards').onclick=()=>{S.recompensas.forEach(r=>r.resgatada=false);save();render()};
+ document.getElementById('toggleSom').onclick=()=>{S.som=!S.som;save();render()}};
+VIEWS.pai=()=>{const rows=M.mundos.map(m=>{const s=S.stats[m.id]||{c:0,t:0};const st=S.mundos[m.id]||{};return {m,s,st,pct:s.t?Math.round(s.c/s.t*100):null}});const weakest=rows.filter(r=>r.pct!==null).sort((a,b)=>a.pct-b.pct)[0];const min=Math.round(S.segundos/60);const errs=allQuiz().filter(q=>S.erros[q.id]);
+ return `<div class="stack">
+  <div class="card"><div class="eyebrow">Relatório para o responsável</div><h2 class="h-xl">📊 Como a ${esc(S.nome)} está</h2>
+   <div class="row" style="margin-top:10px;gap:8px"><span class="badge">⏱ ${min} min estudados</span><span class="badge">✨ ${S.xp} XP</span><span class="badge">🔥 ${S.streak} dia(s) seguidos</span><span class="badge">🐉 Prova Final: ${S.boss.best?S.boss.best+'%':'não feita'}</span></div></div>
+  <div class="card"><div class="eyebrow">Acertos por mundo</div><table style="margin-top:8px"><thead><tr><th>Mundo</th><th>Acertos</th><th style="width:36%">Taxa</th></tr></thead><tbody>
+   ${rows.map(r=>`<tr><td><b>${r.m.emoji} ${esc(r.m.nome)}</b><br><span class="tiny" style="color:var(--card-muted)">${r.st.done?'concluído '+'⭐'.repeat(r.st.stars):'não concluído'}</span></td><td>${r.s.c}/${r.s.t}</td><td>${r.pct===null?'<span class="tiny">sem dados</span>':`<div class="bar"><i style="width:${r.pct}%"></i></div><span class="tiny" style="color:var(--card-muted)">${r.pct}%</span>`}</td></tr>`).join('')}
+  </tbody></table></div>
+  <div class="card"><div class="eyebrow">Onde ajudar</div>${weakest?`<p style="margin-top:6px">O ponto mais fraco até agora é <b>${esc(weakest.m.nome)}</b> (${weakest.pct}% de acerto). Sugestão: peça para ela explicar em voz alta: <i>${esc(weakest.m.sub)}</i>.</p>`:'<p style="margin-top:6px">Ainda sem dados. Depois da primeira missão, aqui aparece o ponto mais fraco e o que perguntar para ela.</p>'}
+   ${errs.length?`<p style="margin-top:10px;font-weight:800">Questões que ela ainda erra (${errs.length}):</p><ul style="margin:6px 0 0;padding-left:18px;font-size:14px">${errs.slice(0,8).map(q=>`<li>${esc(q.q)}</li>`).join('')}${errs.length>8?`<li>... e mais ${errs.length-8}</li>`:''}</ul>`:''}</div>
+  <div class="card dark"><div class="eyebrow">Técnicas de memorização que o app usa</div><table style="margin-top:8px;font-size:13px"><tr><td><b>Lembrar ativamente</b></td><td>flashcards, missões, lembrança livre</td></tr><tr><td><b>Repetição espaçada</b></td><td>caixas de Leitner: 10 min → 1 h → 1 dia → 4 dias → 10 dias</td></tr><tr><td><b>Intercalar assuntos</b></td><td>missão mista, relâmpago, prova final</td></tr><tr><td><b>Explicar o porquê</b></td><td>botão "por quê?" em cada cartão</td></tr><tr><td><b>Mnemônicos</b></td><td>dica para decorar em cada cartão</td></tr><tr><td><b>Dupla codificação</b></td><td>história animada + mapa mental</td></tr><tr><td><b>Corrigir o erro na hora</b></td><td>explicação em toda questão; Baú de Revisão</td></tr><tr><td><b>Ensinar alguém</b></td><td>plano: explicar em voz alta no jantar</td></tr><tr><td><b>Sono e pausas</b></td><td>plano de estudo</td></tr></table>
+   <p class="tiny" style="margin-top:8px">Lembrança livre: melhor marca ${S.recallBest||0}/16. Cartões na fila espaçada: ${Object.keys(S.leitner||{}).length}, vencidos agora: ${dueCards().length}.</p></div>
+  <div class="card dark"><div class="eyebrow">Perguntas para fazer a ela no jantar</div><ol style="margin:8px 0 0;padding-left:20px;font-size:14px;line-height:1.5"><li>Quais são os três estamentos e o que cada um fazia?</li><li>Qual a diferença entre corveia e banalidade?</li><li>Quem era o suserano e quem era o vassalo?</li><li>Por que o servo não era escravo, mas também não era livre?</li><li>Qual a diferença entre clero regular e clero secular?</li></ol></div>
+  <div class="card dark"><div class="eyebrow">Ajustes</div><div class="row" style="margin-top:8px"><button class="btn ghost sm" id="resetAll">Zerar todo o progresso</button></div><p class="tiny" style="margin-top:6px">O progresso fica salvo neste celular/navegador. Se trocar de aparelho, começa do zero.</p></div>
+ </div>`};
+VIEWS.pai_bind=()=>{const b=document.getElementById('resetAll');let armed=false;b.onclick=()=>{if(!armed){armed=true;b.textContent='Tem certeza? Toque de novo para zerar';b.classList.add('ruby');return}S=fresh();save();go('home');toast('Progresso zerado.')}};
+VIEWS.mapa=()=>`<button class="back" data-go="home">← Mapa</button>
+ <div class="card dark" style="margin-bottom:12px"><div class="row"><div class="grow"><b>Modo teste</b><div class="tiny">Esconde as ideias. Diga em voz alta o que vem em cada ramo e toque para conferir.</div></div><button class="btn sm ${ctx.teste?'green':'ghost'}" id="mapaTeste">${ctx.teste?'Ligado':'Ligar'}</button></div></div>
+ <div class="mind ${ctx.teste?'teste':''}">
+  <div class="center">🏰 FEUDALISMO<br><span style="font-size:14px;font-weight:600">organização da sociedade na Idade Média · vida no campo, nos feudos</span></div>
+  <div class="branch" style="background:#1f8a5a"><h3>🌾 O feudo e a economia</h3><ul><li>Feudo = grande propriedade de terra</li><li>Agricultura (principal) + pecuária</li><li>Produção para o próprio consumo</li><li>Senhor feudal: nobre dono da terra, cobra impostos</li><li>Servos: trabalham a terra, não são escravos, não são livres</li></ul></div>
+  <div class="branch" style="background:#6d3fd6"><h3>⛪ Igreja e nobres</h3><ul><li>Igreja Católica: religião, cultura, educação, costumes, vida social</li><li>Clero regular: monges e freiras, mosteiros, regras</li><li>Clero secular: padres e bispos, junto ao povo</li><li>Suserano concede a terra · Vassalo recebe e jura fidelidade (entre nobres)</li></ul></div>
+  <div class="branch" style="background:#1d8fb0"><h3>👥 Três estamentos</h3><ul><li>Clero: rezar</li><li>Nobreza (reis, senhores, guerreiros): guerrear e administrar</li><li>Camponeses (servos, vilões): trabalhar</li><li>Vilões = livres · Servos da gleba = presos à terra</li></ul></div>
+  <div class="branch" style="background:#c96a12"><h3>⚙️ Obrigações dos servos</h3><ul><li>Corveia = trabalho obrigatório nas terras do senhor (dias da semana)</li><li>Banalidade = taxa para usar moinho, forno, prensa, arado</li></ul></div>
+ </div>`;
+VIEWS.mapa_bind=()=>{document.getElementById('mapaTeste').onclick=()=>{ctx.teste=!ctx.teste;render()};document.querySelectorAll('.mind.teste li').forEach(li=>li.onclick=()=>{li.classList.add('show');gainXP(1)})};
+VIEWS.resumo=()=>`<button class="back" data-go="home">← Mapa</button>
+ <div class="card"><div class="eyebrow">Resumo ultra-rápido</div><h2 class="h-lg">📜 13 linhas para decorar</h2><table style="margin-top:10px">${M.resumo.map(([k,v])=>`<tr><td style="font-weight:800;width:42%">${esc(k)}</td><td>${esc(v)}</td></tr>`).join('')}</table>
+  <div class="dica" style="margin-top:14px"><b>Palavras que precisam estar na ponta da língua:</b> feudalismo, senhor feudal, servo, Igreja Católica, suserania e vassalagem, clero, nobreza, camponeses, corveia, banalidade, vilões, servos da gleba.</div>
+  <button class="btn full" style="margin-top:14px" data-go="flashall">Testar com flashcards 🃏</button></div>`;
+
+/* boot */
+function start(){render();checkBadges()}
+window.claude?.hot?.ready?window.claude.hot.ready(start):start();
+addEventListener('resize',()=>{const c=document.getElementById('confetti');c.width=innerWidth;c.height=innerHeight});
+</script>
+<script>if("serviceWorker" in navigator){addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))}</script></body></html>
