@@ -527,8 +527,7 @@ VIEWS.home=()=>{const d=daysToExam();const exam=d===0?'A prova é HOJE!':d===1?'
  const tip=d<=1?'Hoje: missões + flashcards antes de dormir. Amanhã cedo: a Prova Final em 15 min. Dormir bem vale mais que virar a noite.':'Faça uma missão por dia e repasse o Baú de Revisão.';
  return `<div class="stack">
   <div class="exam"><div class="big">${M.emoji}</div><div class="grow"><div class="eyebrow" style="color:#d9ccff">${esc(M.materia)} · 6º ano</div><div class="count">${esc(M.titulo)}: ${exam}</div><div class="tiny" style="color:#e9e2ff;margin-top:4px">${tip}</div></div></div>
-  <button class="world" style="background:linear-gradient(135deg,#ff5d73,#8b5cf6);color:#fff" data-go="historia"><div class="ico" style="background:rgba(255,255,255,.22)">🎬</div><div class="grow"><div class="t">${S.historiaVista?'Rever a história animada':'Assista primeiro: a história animada'}</div><div class="s" style="color:#ffe9ee">A viagem da Helena à Idade Média: 15 cenas com narração, toda a matéria. ${S.historiaVista?'':'🪙 +15 ao terminar'}</div></div></button>
-  <button class="world hidden" id="videoTile" data-go="videoview"><div class="ico" style="background:#ff5d73">🎥</div><div class="grow"><div class="t">Vídeo da história (ilustrado, com voz)</div><div class="s">A viagem em desenho, narrada, 4 minutos. Bom para ver no caminho da escola.</div></div></button>
+  <button class="world" style="background:linear-gradient(135deg,#ff5d73,#8b5cf6);color:#fff" data-go="assistir"><div class="ico" style="background:rgba(255,255,255,.22)">🎬</div><div class="grow"><div class="t">${S.historiaVista?'Rever a história animada':'Assista primeiro: a história animada'}</div><div class="s" style="color:#ffe9ee">A viagem da Helena à Idade Média: vídeo ilustrado e narrado, 4 minutos, toda a matéria. ${S.historiaVista?'':'🪙 +15 ao terminar'}</div></div></button>
   ${installGuide()}
   <div><div class="eyebrow" style="color:var(--muted);margin-bottom:8px">Mapa das missões</div>
   <div class="worlds">
@@ -559,18 +558,19 @@ VIEWS.home=()=>{const d=daysToExam();const exam=d===0?'A prova é HOJE!':d===1?'
 function isStandalone(){return matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}
 function installGuide(){if(S.instalarOk||isStandalone())return '';const ios=/iPhone|iPad|iPod/i.test(navigator.userAgent);const steps=ios?['Toque no botão <b>Compartilhar</b> do Safari (quadrado com seta).','Escolha <b>Adicionar à Tela de Início</b>.','Toque em <b>Adicionar</b>. Pronto: o ícone 🏰 aparece junto dos outros apps.']:['Toque nos <b>três pontinhos</b> (⋮) no canto do Chrome.','Escolha <b>Adicionar à tela inicial</b> (ou <b>Instalar app</b>).','Toque em <b>Adicionar</b>. Pronto: o ícone 🏰 aparece junto dos outros apps.'];
  return `<div class="card dark" id="installCard"><div class="eyebrow">📲 Virar app no celular</div><ol style="margin:8px 0 0;padding-left:20px;font-size:14px;line-height:1.5">${steps.map(s=>`<li>${s}</li>`).join('')}</ol><button class="btn ghost sm" style="margin-top:10px" id="installDone">Já fiz, esconder</button></div>`}
-let videoOk=null;
-VIEWS.home_bind=()=>{const b=document.getElementById('installDone');if(b)b.onclick=()=>{S.instalarOk=true;save();render()};
- const vt=document.getElementById('videoTile');if(!vt)return;if(videoOk===true){vt.classList.remove('hidden');return}if(videoOk===false)return;
- if(location.protocol==='file:'){videoOk=false;return}
- fetch('viagem.mp4',{method:'HEAD'}).then(r=>{videoOk=r.ok&&/video/i.test(r.headers.get('content-type')||'video');if(videoOk)vt.classList.remove('hidden')}).catch(()=>{videoOk=false})};
+VIEWS.home_bind=()=>{const b=document.getElementById('installDone');if(b)b.onclick=()=>{S.instalarOk=true;save();render()}};
 
-/* vídeo narrado (arquivo publicado junto com o app) */
-VIEWS.videoview=()=>`<button class="back" data-go="home">← Início</button>
- <div class="stack"><div class="card" style="padding:0;overflow:hidden"><video id="vid" controls playsinline preload="metadata" style="width:100%;display:block;background:#000;aspect-ratio:16/9" src="viagem.mp4">Seu navegador não abre o vídeo aqui.</video></div>
- <div class="card"><div class="eyebrow">A viagem da Helena à Idade Média</div><p style="margin-top:6px">15 cenas ilustradas e narradas com toda a matéria. Depois de assistir, faça a <b>lembrança livre</b>: é a melhor forma de guardar o que viu.</p><p class="tiny" style="margin-top:6px;color:var(--card-muted)">Se o vídeo não carregar (sem internet ou versão baixada do app), use a história animada, que funciona sem vídeo.</p>
- <div class="row" style="margin-top:12px"><button class="btn sky grow" data-go="historia">História animada</button><button class="btn grow" data-go="recall">Lembrança livre</button></div></div></div>`;
-VIEWS.videoview_bind=()=>{const v=document.getElementById('vid');if(v)v.onended=()=>{if(!S.historiaVista){S.historiaVista=true;gainCoins(15);save();checkBadges();confetti();toast('🎬 Viajante do tempo! 🪙 +15')}}};
+/* "Assista primeiro": vídeo ilustrado (publicado junto com o app ou embutido no arquivo);
+   se o vídeo não abrir, cai sozinho na história animada, que funciona sem vídeo */
+const VIDEO_SRC=()=>window.__VIDEO_DATA||'viagem.mp4';
+VIEWS.assistir=()=>`<button class="back" data-go="home">← Início</button>
+ <div class="stack"><div class="card" style="padding:0;overflow:hidden"><video id="vid" controls playsinline preload="auto" style="width:100%;display:block;background:#000;aspect-ratio:16/9" src="${VIDEO_SRC()}"></video></div>
+ <div class="card"><div class="eyebrow">A viagem da Helena à Idade Média</div><p style="margin-top:6px">Toque no ▶ para assistir: 15 cenas ilustradas e narradas, toda a matéria em 4 minutos. Ao terminar, você ganha 🪙 +15 e a conquista Viajante do tempo.</p><p style="margin-top:6px">Depois de assistir, faça a <b>lembrança livre</b>: é a melhor forma de guardar o que viu.</p>
+ <div class="row" style="margin-top:12px"><button class="btn sky grow" data-go="historia">Versão interativa</button><button class="btn grow" data-go="recall">Lembrança livre</button></div></div></div>`;
+VIEWS.assistir_bind=()=>{const v=document.getElementById('vid');if(!v)return;
+ v.onended=()=>{if(!S.historiaVista){S.historiaVista=true;gainCoins(15);save();checkBadges();confetti();beep('win');toast('🎬 Viajante do tempo! 🪙 +15')}};
+ v.onerror=()=>{if(view!=='assistir')return;toast('Sem o vídeo aqui. Abrindo a história animada.');go('historia')}};
+VIEWS.videoview=VIEWS.assistir;VIEWS.videoview_bind=VIEWS.assistir_bind;
 
 /* história animada */
 let storyTimer=null,storyUtter=null;
@@ -755,7 +755,7 @@ VIEWS.bau=()=>{const n=Object.keys(S.erros).length;const all=allQuiz();const lis
   ${list.length?`<div class="card dark"><div class="eyebrow">O que está no baú</div><ul style="margin:8px 0 0;padding-left:18px;font-size:14px">${list.map(q=>`<li style="margin:4px 0">${esc(q.q)} <span class="tiny">(${M.mundos.find(m=>m.id===q.mundo)?.nome||'Prova'})</span></li>`).join('')}</ul></div>`:''}
  </div>`};
 VIEWS.plano=()=>{const d=daysToExam();const itens=d<=1?[
-  ['p0','Primeiro: assistir à história animada','15 cenas com narração. Uns 8 minutos. Dá uma visão geral antes de treinar.'],
+  ['p0','Primeiro: assistir à história animada','Vídeo ilustrado de 4 minutos. Dá uma visão geral antes de treinar.'],
   ['p1','Agora: Mundo 1 e Mundo 2','Ler + flashcards + missão. Uns 20 minutos.'],
   ['p2','Pausa de 10 minutos','Levanta, bebe água, alonga. O cérebro guarda melhor com pausas.'],
   ['p3','Depois: Mundo 3 e Mundo 4','Mais 20 minutos. Libere o Chefão.'],
