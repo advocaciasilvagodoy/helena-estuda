@@ -583,7 +583,7 @@ const MATERIAS = [{
     {q:'20. Explique por que as chuvas intensas podem provocar alagamentos na cidade e cite uma medida para reduzir esse problema.', modelo:'O solo impermeabilizado (asfalto e concreto) dificulta a infiltração e o lixo pode entupir os bueiros, então a água acumula. Medida: calçadas permeáveis, ampliação de áreas verdes ou limpeza dos bueiros.', pontos:['solo impermeabilizado: a água não infiltra','bueiros entupidos pelo lixo','uma medida: calçada permeável, área verde ou bueiro limpo']}
    ]
   },
-  video:null,
+  video:'viagem-geo.mp4',
   palavras:'agricultura, pecuária, extrativismo, desmatamento, compactação, erosão, agrotóxicos, lençol freático, mata ciliar, assoreamento, Unidade de Conservação, Proteção Integral, Uso Sustentável, Reserva Extrativista, poluição, ilha de calor, impermeabilização, alagamento, deslizamento, calçada permeável',
   jantar:['Quais são as três atividades do campo e qual delas não planta nada?','Explique a cadeia: tirar a mata ciliar leva a quê, e depois a quê?','Qual a diferença entre Proteção Integral e Uso Sustentável?','Por que a cidade é mais quente que o campo em volta?','Por que a chuva alaga a cidade e o que resolveria?'],
   mapa:{centro:'🌍 QUESTÕES SOCIOAMBIENTAIS', sub:'rurais e urbanas · sociedade + natureza', ramos:[
@@ -754,7 +754,7 @@ VIEWS.home=()=>{const d=daysToExam();const exam=d===0?'A prova é HOJE!':d===1?'
  return `<div class="stack">
   ${MATERIAS.length>1?`<div><div class="eyebrow" style="color:var(--muted);margin-bottom:8px">Qual prova?</div><div class="row" style="gap:8px">${MATERIAS.map(m=>`<button class="btn sm ${m.id===M.id?'':'ghost'}" data-reino="${m.id}" style="flex:1;min-width:0;padding:10px 8px;font-size:15px">${m.emoji} ${esc(m.materia)}<br><span style="font-size:12px;font-weight:600;opacity:.8">${esc(m.titulo)} · ${fmtData(m.prova)}</span></button>`).join('')}</div></div>`:''}
   <div class="exam"><div class="big">${M.emoji}</div><div class="grow"><div class="eyebrow" style="color:#d9ccff">${esc(M.materia)} · 6º ano</div><div class="count">${esc(M.titulo)}: ${exam}</div><div class="tiny" style="color:#e9e2ff;margin-top:4px">${tip}</div></div></div>
-  <button class="world" style="background:linear-gradient(135deg,#ff5d73,#8b5cf6);color:#fff" data-go="${M.video?'assistir':'historia'}"><div class="ico" style="background:rgba(255,255,255,.22)">🎬</div><div class="grow"><div class="t">${R().historiaVista?'Rever a história animada':'Assista primeiro: a história animada'}</div><div class="s" style="color:#ffe9ee">${M.video?'A viagem da Helena à Idade Média: vídeo ilustrado e narrado, 4 minutos, toda a matéria.':'A viagem da Helena do campo à cidade: 15 cenas com narração, toda a matéria.'} ${R().historiaVista?'':'🪙 +15 ao terminar'}</div></div></button>
+  <button class="world" style="background:linear-gradient(135deg,#ff5d73,#8b5cf6);color:#fff" data-go="${M.video?'assistir':'historia'}"><div class="ico" style="background:rgba(255,255,255,.22)">🎬</div><div class="grow"><div class="t">${R().historiaVista?'Rever a história animada':'Assista primeiro: a história animada'}</div><div class="s" style="color:#ffe9ee">${M.id==='geo-socioambiental'?'A viagem da Helena do campo à cidade: vídeo ilustrado e narrado, 4 minutos, toda a matéria.':'A viagem da Helena à Idade Média: vídeo ilustrado e narrado, 4 minutos, toda a matéria.'} ${R().historiaVista?'':'🪙 +15 ao terminar'}</div></div></button>
   ${installGuide()}
   <div><div class="eyebrow" style="color:var(--muted);margin-bottom:8px">Mapa das missões</div>
   <div class="worlds">
@@ -793,7 +793,7 @@ VIEWS.home_bind=()=>{const b=document.getElementById('installDone');if(b)b.oncli
 const VIDEO_SRC=()=>(M.video==='viagem.mp4'&&window.__VIDEO_DATA)?window.__VIDEO_DATA:(M.video||'sem-video.mp4');
 VIEWS.assistir=()=>`<button class="back" data-go="home">← Início</button>
  <div class="stack"><div class="card" style="padding:0;overflow:hidden"><video id="vid" controls playsinline preload="auto" style="width:100%;display:block;background:#000;aspect-ratio:16/9" src="${VIDEO_SRC()}"></video></div>
- <div class="card"><div class="eyebrow">A viagem da Helena à Idade Média</div><p style="margin-top:6px">Toque no ▶ para assistir: 15 cenas ilustradas e narradas, toda a matéria em 4 minutos. Ao terminar, você ganha 🪙 +15 e a conquista Viajante do tempo.</p><p style="margin-top:6px">Depois de assistir, faça a <b>lembrança livre</b>: é a melhor forma de guardar o que viu.</p>
+ <div class="card"><div class="eyebrow">${M.id==='geo-socioambiental'?'A viagem da Helena do campo à cidade':'A viagem da Helena à Idade Média'}</div><p style="margin-top:6px">Toque no ▶ para assistir: 15 cenas ilustradas e narradas, toda a matéria em 4 minutos. Ao terminar, você ganha 🪙 +15 e a conquista Viajante do tempo.</p><p style="margin-top:6px">Depois de assistir, faça a <b>lembrança livre</b>: é a melhor forma de guardar o que viu.</p>
  <div class="row" style="margin-top:12px"><button class="btn sky grow" data-go="historia">Versão interativa</button><button class="btn grow" data-go="recall">Lembrança livre</button></div></div></div>`;
 VIEWS.assistir_bind=()=>{const v=document.getElementById('vid');if(!v)return;
  v.onended=()=>{if(!R().historiaVista){R().historiaVista=true;gainCoins(15);save();checkBadges();confetti();beep('win');toast('🎬 Viajante do tempo! 🪙 +15')}};

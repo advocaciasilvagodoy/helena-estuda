@@ -1,5 +1,5 @@
 /* Helena Estuda: deixa o app funcionar sem internet depois da primeira abertura. */
-const CACHE = 'helena-estuda-v5';
+const CACHE = 'helena-estuda-v6';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
