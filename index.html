@@ -406,7 +406,228 @@ const MATERIAS = [{
     {q:'19. Quem eram os vilões?', modelo:'Eram trabalhadores livres, com mais liberdade do que os servos.', pontos:['trabalhadores livres','mais liberdade que os servos']},
     {q:'20. Explique com suas palavras o que foi a banalidade.', modelo:'Era a taxa paga pelos servos para usar instrumentos, equipamentos e instalações do senhor feudal, como moinho, forno e prensa.', pontos:['taxa/pagamento','pelo uso de coisas do senhor','exemplos: moinho, forno, prensa, arado']}
    ]
-  }
+  },
+  video:'viagem.mp4',
+  palavras:'feudalismo, senhor feudal, servo, Igreja Católica, suserania e vassalagem, clero, nobreza, camponeses, corveia, banalidade, vilões, servos da gleba',
+  jantar:['Quais são os três estamentos e o que cada um fazia?','Qual a diferença entre corveia e banalidade?','Quem era o suserano e quem era o vassalo?','Por que o servo não era escravo, mas também não era livre?','Qual a diferença entre clero regular e clero secular?'],
+  mapa:{centro:'🏰 FEUDALISMO', sub:'organização da sociedade na Idade Média · vida no campo, nos feudos', ramos:[
+   {cor:'#1f8a5a', t:'🌾 O feudo e a economia', itens:['Feudo = grande propriedade de terra','Agricultura (principal) + pecuária','Produção para o próprio consumo','Senhor feudal: nobre dono da terra, cobra impostos','Servos: trabalham a terra, não são escravos, não são livres']},
+   {cor:'#6d3fd6', t:'⛪ Igreja e nobres', itens:['Igreja Católica: religião, cultura, educação, costumes, vida social','Clero regular: monges e freiras, mosteiros, regras','Clero secular: padres e bispos, junto ao povo','Suserano concede a terra · Vassalo recebe e jura fidelidade (entre nobres)']},
+   {cor:'#1d8fb0', t:'👥 Três estamentos', itens:['Clero: rezar','Nobreza (reis, senhores, guerreiros): guerrear e administrar','Camponeses (servos, vilões): trabalhar','Vilões = livres · Servos da gleba = presos à terra']},
+   {cor:'#c96a12', t:'⚙️ Obrigações dos servos', itens:['Corveia = trabalho obrigatório nas terras do senhor (dias da semana)','Banalidade = taxa para usar moinho, forno, prensa, arado']}
+  ]},
+  recall:{terms:['feudalismo','Idade Média','feudo','agricultura','senhor feudal','servos','Igreja Católica','suserano','vassalo','clero regular','clero secular','clero, nobreza e camponeses','vilões','servos da gleba','corveia','banalidade'],
+   keys:[['feudalismo'],['idade media','idade média'],['feudo'],['agricultura','plant'],['senhor feudal','senhor'],['servo'],['igreja'],['suseran'],['vassal'],['regular','monge','freira'],['secular','padre','bispo'],['estamento','clero','nobreza','campon'],['vil'],['gleba'],['corveia'],['banalidade']]}
+},
+/* ===================== GEOGRAFIA — Questões socioambientais rurais e urbanas =====================
+   Fonte: revisão da professora (24 e 25/11/2026, 15 questões) organizada em material de estudo. */
+{
+  id:'geo-socioambiental', materia:'Geografia', titulo:'Questões socioambientais', prova:'2026-12-01', emoji:'🌍',
+  resumo:[
+    ['Atividades do campo','agricultura, pecuária e extrativismo'],['Desmatamento','tira a vegetação e deixa o solo desprotegido'],['Queimadas e gado em pasto mal manejado','compactação do solo, perda de nutrientes e erosão'],
+    ['Agrotóxicos e fertilizantes em excesso','contaminam solo, lençóis freáticos e alimentos'],['Mata ciliar','vegetação das margens dos rios; protege o solo e a água'],['Erosão','desgaste e transporte do solo'],
+    ['Assoreamento','acúmulo de sedimentos no leito do rio; rio fica raso'],['Unidades de Conservação','áreas protegidas pelo poder público'],['Proteção Integral','como regra, só uso indireto (pesquisa, educação ambiental)'],
+    ['Uso Sustentável','conservação + uso responsável (Reservas Extrativistas)'],['Poluição na cidade','esgoto e lixo nos rios; carros e indústrias no ar'],['Ilha de calor','asfalto e concreto no lugar de árvores: cidade mais quente'],
+    ['Impermeabilização','água não infiltra; chuva escoa; bueiros entupidos: alagamentos'],['Deslizamentos','chuva forte + encosta desmatada + moradia em área de risco'],['Soluções','parques, calçadas permeáveis, lixo no lugar certo, esgoto tratado, planejamento'],
+    ['Resposta curta: campo','desmatamento e contaminação do solo e da água'],['Resposta curta: cidade','acúmulo de lixo e poluição atmosférica']
+  ],
+  mundos:[
+  {id:'g1', nome:'O Campo', emoji:'🌾', cor:'#2ec27e', sub:'Atividades do campo e os estragos que elas podem causar',
+   cards:[
+    {t:'1. Atividades econômicas do campo', txt:'No espaço rural existem três atividades principais:', lista:['<b>Agricultura</b>: cultivo de plantas e produção de alimentos.','<b>Pecuária</b>: criação de animais.','<b>Extrativismo</b>: retirada de recursos da natureza, como frutos, sementes e látex.'], dica:'<b>A-P-E</b>: <b>A</b>gricultura planta, <b>P</b>ecuária cria, <b>E</b>xtrativismo retira o que a natureza já fez.', pq:['Por que o extrativismo é diferente da agricultura?','Na agricultura a pessoa planta e colhe. No extrativismo ela não planta: só retira o que a natureza produziu sozinha, como frutos, sementes e látex das árvores.']},
+    {t:'2. Desmatamento', txt:'O desmatamento <span class="hl">remove a vegetação</span> e deixa o <span class="hl">solo desprotegido</span>. Sem as plantas, a chuva e o vento levam o solo embora com facilidade.', dica:'A vegetação é o "cobertor" do solo. Tirou o cobertor, o solo fica exposto.', pq:['Por que o solo sem vegetação sofre mais?','Porque as raízes seguram a terra e as folhas amortecem a chuva. Sem elas, a água bate direto no chão e arrasta a terra: é o começo da erosão.']},
+    {t:'3. Queimadas e gado em pasto mal manejado', txt:'Queimadas e a <b>criação intensiva de gado</b> em pastagens mal manejadas podem causar:', lista:['<b>compactação do solo</b> (o solo fica duro, pisoteado);','<b>perda de nutrientes</b> (o solo empobrece);','<b>erosão</b> (o solo é desgastado e levado embora).'], dica:'Três estragos no solo: <b>compacta, empobrece, erode</b>. Decore os três: a prova pede juntos.', pq:['Por que o gado compacta o solo?','Porque muitos animais pisando sempre no mesmo lugar apertam a terra. Solo apertado não deixa a água entrar nem as raízes crescerem.']},
+    {t:'4. Agrotóxicos e fertilizantes em excesso', txt:'O <span class="hl">excesso</span> de agrotóxicos e fertilizantes químicos pode <b>contaminar</b>:', lista:['o <b>solo</b>;','os <b>lençóis freáticos</b> (a água que fica debaixo da terra);','os <b>alimentos</b>.'], dica:'Três coisas contaminadas: <b>solo, água de baixo da terra, comida</b>. Lençol freático = água subterrânea.', pq:['Por que o problema é o excesso e não o uso?','Porque uma quantidade controlada ajuda a plantação. Em excesso, o que sobra escorre com a chuva para o solo e para a água do subsolo, e fica nos alimentos.']},
+    {t:'5. Resposta curta que a prova pede: impactos no campo', txt:'Se a questão pedir <b>dois impactos socioambientais no espaço rural</b>, responda: <span class="hl">desmatamento</span> e <span class="hl">contaminação do solo e da água</span>. Também valem: erosão, compactação do solo e perda de nutrientes.', dica:'Campo = <b>desmata + contamina</b>. Guarde essa dupla.', pq:['Por que se chama "socioambiental"?','Porque o problema envolve a sociedade (quem produz e quem consome) e o ambiente (solo, água, plantas). Sociedade + natureza.']}
+   ],
+   flash:[
+    ['Quais são as três atividades econômicas do campo?','Agricultura, pecuária e extrativismo.'],
+    ['O que é extrativismo?','Retirada de recursos da natureza, como frutos, sementes e látex.'],
+    ['O que o desmatamento faz com o solo?','Remove a vegetação e deixa o solo desprotegido.'],
+    ['Queimadas e gado em pasto mal manejado causam o quê?','Compactação do solo, perda de nutrientes e erosão.'],
+    ['O excesso de agrotóxicos e fertilizantes contamina o quê?','O solo, os lençóis freáticos e os alimentos.'],
+    ['O que é lençol freático?','A água que fica debaixo da terra (subterrânea).'],
+    ['Dois impactos das atividades no campo (resposta curta)?','Desmatamento e contaminação do solo e da água.']
+   ],
+   quiz:[
+    {type:'mc', q:'Em uma propriedade rural, quais são as atividades econômicas típicas do campo?', opts:['Comércio bancário, metrô e turismo urbano','Agricultura, pecuária e extrativismo','Construção de prédios e bolsas de valores','Shopping centers e transporte metropolitano'], a:1, why:'Agricultura (plantar), pecuária (criar animais) e extrativismo (retirar da natureza).'},
+    {type:'mc', q:'Retirar frutos, sementes e látex da natureza é:', opts:['pecuária','agricultura','extrativismo','indústria'], a:2, why:'Extrativismo = retirada de recursos da natureza.'},
+    {type:'vf', q:'Pecuária é o cultivo de plantas para produzir alimentos.', a:false, why:'Falso. Pecuária é a criação de animais; cultivo de plantas é agricultura.'},
+    {type:'mc', q:'O desmatamento deixa o solo:', opts:['mais fértil','desprotegido','mais úmido','mais rico em nutrientes'], a:1, why:'Sem vegetação o solo fica desprotegido da chuva e do vento.'},
+    {type:'mc', q:'Queimadas e criação intensiva de gado em pastagens mal manejadas podem causar:', opts:['Compactação do solo, perda de nutrientes e erosão','Aumento da proteção das nascentes','Recuperação automática da fertilidade','Eliminação dos riscos de erosão'], a:0, why:'Os três estragos: compacta, empobrece e erode o solo.'},
+    {type:'mc', q:'O uso excessivo de agrotóxicos e fertilizantes químicos pode provocar:', opts:['Purificação dos rios','Contaminação do solo, dos lençóis freáticos e dos alimentos','Desaparecimento da erosão','Proteção automática das nascentes'], a:1, why:'O excesso contamina solo, água subterrânea e comida.'},
+    {type:'vf', q:'Lençol freático é a água que fica debaixo da terra.', a:true, why:'Verdadeiro. É a água subterrânea, que pode ser contaminada pelos agrotóxicos.'},
+    {type:'match', q:'Ligue cada atividade ou problema ao seu significado.', pairs:[['Agricultura','cultivo de plantas'],['Pecuária','criação de animais'],['Extrativismo','retirada de recursos da natureza'],['Compactação','solo duro, pisoteado']], why:'A-P-E: planta, cria, retira; compactação é o solo apertado pelo pisoteio.'},
+    {type:'mc', q:'Quem sou eu? "Fico debaixo da terra e posso ser contaminado pelo excesso de agrotóxicos."', opts:['mata ciliar','lençol freático','pastagem','ilha de calor'], a:1, why:'Lençol freático: água subterrânea.'},
+    {type:'mc', q:'Complete a frase: "O desmatamento remove a ______ e deixa o solo ______."', opts:['água / molhado','vegetação / desprotegido','cidade / asfaltado','chuva / seco'], a:1, why:'Remove a vegetação; solo desprotegido.'},
+    {type:'mc', q:'Dois impactos socioambientais das atividades no espaço rural são:', opts:['desmatamento e contaminação do solo e da água','ilha de calor e enchentes','metrô lotado e trânsito','esgoto nos rios e fumaça das fábricas'], a:0, why:'Campo = desmatamento + contaminação. Ilha de calor e enchentes são da cidade.'},
+    {type:'vf', q:'Criar gado em pasto mal manejado pode causar perda de nutrientes do solo.', a:true, why:'Verdadeiro. Junto com compactação e erosão.'}
+   ]},
+  {id:'g2', nome:'Rios e Conservação', emoji:'🏞️', cor:'#4cc9f0', sub:'Mata ciliar, erosão, assoreamento e as Unidades de Conservação',
+   cards:[
+    {t:'6. Mata ciliar', txt:'A mata ciliar é a <span class="hl">vegetação que cresce nas margens dos rios</span>. Ela protege o solo e evita que terra e resíduos cheguem à água.', dica:'<b>Ciliar</b> vem de <b>cílios</b>: assim como os cílios protegem o olho, a mata ciliar protege o rio.', pq:['Por que a mata ciliar protege o rio?','Porque as raízes seguram a terra da margem e as plantas filtram o que a chuva arrasta. Sem ela, a terra escorrega direto para dentro do rio.']},
+    {t:'7. Erosão', txt:'Erosão é o <span class="hl">desgaste e transporte do solo</span>. Quando a mata ciliar é retirada, a chuva carrega partículas de solo para o rio.', dica:'Erosão = o solo sendo <b>raspado e levado embora</b> pela chuva ou pelo vento.', pq:['Qual a ligação entre erosão e mata ciliar?','A mata ciliar segura o solo da margem. Sem ela, a chuva desgasta a terra (erosão) e leva essa terra para o rio.']},
+    {t:'8. Assoreamento', txt:'Assoreamento é o <span class="hl">acúmulo de sedimentos no leito do rio</span>. Com a terra se acumulando no fundo, o rio fica <b>mais raso</b>.', lista:['A cadeia completa: <b>retirada da mata ciliar → erosão → sedimentos no rio → assoreamento</b>.'], dica:'<b>Assoreamento = areia no rio.</b> Erosão tira o solo da terra; assoreamento é esse solo se acumulando no fundo do rio.', pq:['Por que o assoreamento é um problema?','O rio fica raso: cabe menos água, transborda mais fácil nas chuvas, os peixes perdem espaço e os barcos não passam.']},
+    {t:'9. Unidades de Conservação (UCs)', txt:'São <span class="hl">áreas naturais criadas e protegidas pelo poder público</span> para preservar a <b>biodiversidade</b>, os <b>recursos naturais</b> e os <b>ecossistemas</b>.', dica:'UC = pedaço de natureza que o governo cerca para proteger. Objetivo: <b>preservar</b> (não transformar em indústria nem pasto).', pq:['Por que é o poder público que cria as UCs?','Porque proteger a natureza é interesse de todos, e só o governo pode criar a regra que vale para todo mundo naquela área.']},
+    {t:'10. Proteção Integral x Uso Sustentável', txt:'As UCs têm dois grupos:', lista:['<b>Proteção Integral</b>: como regra, permite <b>apenas o uso indireto</b> dos recursos naturais, como pesquisa e educação ambiental.','<b>Uso Sustentável</b>: <b>concilia</b> a conservação da natureza com o <b>uso responsável</b> dos recursos. Exemplo: nas <b>Reservas Extrativistas</b>, comunidades tradicionais coletam frutos, sementes e látex sem destruir a floresta.'], dica:'<b>Integral = quase Intocada</b> (só olhar, pesquisar, aprender). <b>Sustentável = Sustenta a família</b> (pode usar, com responsabilidade).', pq:['Por que existem dois tipos?','Porque há lugares que precisam ficar intocados para a natureza se manter, e há lugares onde pessoas já vivem da floresta e podem continuar vivendo dela sem destruí-la.']}
+   ],
+   flash:[
+    ['O que é mata ciliar?','A vegetação que cresce nas margens dos rios e protege o solo e a água.'],
+    ['O que é erosão?','Desgaste e transporte do solo.'],
+    ['O que é assoreamento?','Acúmulo de sedimentos no leito do rio, que fica mais raso.'],
+    ['Qual a cadeia que leva ao assoreamento?','Retirada da mata ciliar → erosão → sedimentos no rio → assoreamento.'],
+    ['O que são Unidades de Conservação?','Áreas naturais criadas e protegidas pelo poder público para preservar biodiversidade, recursos naturais e ecossistemas.'],
+    ['O que a Proteção Integral permite?','Como regra, apenas o uso indireto: pesquisa e educação ambiental.'],
+    ['O que o Uso Sustentável faz?','Concilia conservação com uso responsável dos recursos (Reservas Extrativistas).'],
+    ['O que fazem as comunidades nas Reservas Extrativistas?','Coletam frutos, sementes e látex sem destruir a floresta.']
+   ],
+   quiz:[
+    {type:'mc', q:'Qual alternativa explica corretamente a função da mata ciliar?', opts:['Aumenta o lançamento de esgoto nos rios','Substitui o tratamento de água','Impede qualquer chuva de atingir o rio','Protege as margens e reduz a chegada de sedimentos ao leito'], a:3, why:'A vegetação das margens protege o solo e segura os sedimentos.'},
+    {type:'mc', q:'Após a retirada da vegetação das margens, a chuva carrega terra para o leito e o rio fica mais raso. Esse processo é:', opts:['Ilha de calor','Inversão térmica','Chuva ácida','Assoreamento'], a:3, why:'Assoreamento = acúmulo de sedimentos no leito do rio.'},
+    {type:'mc', q:'Erosão é:', opts:['o acúmulo de areia no rio','o desgaste e transporte do solo','a plantação de árvores na margem','o aumento da temperatura da cidade'], a:1, why:'Erosão = desgaste e transporte do solo.'},
+    {type:'vf', q:'Assoreamento é o mesmo que erosão.', a:false, why:'Falso. Erosão é o solo sendo desgastado e levado; assoreamento é esse solo se acumulando no leito do rio.'},
+    {type:'mc', q:'Qual é o principal objetivo das Unidades de Conservação?', opts:['Preservar a biodiversidade, os recursos naturais e os ecossistemas','Transformar florestas em áreas industriais','Liberar o desmatamento para abrir estradas','Substituir a vegetação nativa por pastagens'], a:0, why:'UCs existem para preservar a natureza.'},
+    {type:'mc', q:'Sobre as Unidades de Conservação de Proteção Integral, assinale a correta:', opts:['Permitem livre exploração comercial de madeira','Têm como objetivo ampliar áreas urbanas','Permitem mineração sem fiscalização','Como regra, permitem apenas o uso indireto dos recursos naturais'], a:3, why:'Proteção Integral: só uso indireto, como pesquisa e educação ambiental.'},
+    {type:'mc', q:'Em uma Reserva Extrativista, famílias coletam frutos e látex respeitando as regras. Isso mostra que o Uso Sustentável busca:', opts:['Conciliar a renda das comunidades com a conservação da natureza','Expulsar todos os moradores tradicionais','Substituir florestas por monoculturas','Liberar exploração sem fiscalização'], a:0, why:'Uso Sustentável = conservação + uso responsável que gera renda.'},
+    {type:'match', q:'Ligue cada ideia ao seu significado.', pairs:[['Mata ciliar','vegetação das margens do rio'],['Erosão','desgaste e transporte do solo'],['Assoreamento','sedimentos acumulados no leito'],['Proteção Integral','só uso indireto']], why:'Mata ciliar protege; erosão desgasta; assoreamento acumula; proteção integral só permite uso indireto.'},
+    {type:'mc', q:'Quem sou eu? "Fico na beira do rio, seguro a terra com minhas raízes e evito que ela caia na água."', opts:['assoreamento','mata ciliar','lençol freático','pastagem'], a:1, why:'Mata ciliar: a vegetação das margens.'},
+    {type:'mc', q:'Complete: "Retirada da mata ciliar → ______ → sedimentos no rio → ______."', opts:['ilha de calor / enchente','erosão / assoreamento','pecuária / agricultura','poluição / fumaça'], a:1, why:'A cadeia: erosão leva o solo; assoreamento é o acúmulo no rio.'},
+    {type:'vf', q:'Pesquisa e educação ambiental são exemplos de uso indireto dos recursos naturais.', a:true, why:'Verdadeiro. É o que a Proteção Integral permite, como regra.'},
+    {type:'mc', q:'Quem cria e protege as Unidades de Conservação?', opts:['as indústrias','o poder público','os shoppings','os agricultores sozinhos'], a:1, why:'São criadas e protegidas pelo poder público (governo).'},
+    {type:'mc', q:'Complete: "Uso Sustentável ______ a conservação da natureza com o uso ______ dos recursos."', opts:['proíbe / livre','concilia / responsável','troca / industrial','impede / urbano'], a:1, why:'Concilia conservação com uso responsável.'}
+   ]},
+  {id:'g3', nome:'A Cidade', emoji:'🏙️', cor:'#8b5cf6', sub:'Poluição das águas e do ar, ilha de calor, impermeabilização e alagamentos',
+   cards:[
+    {t:'11. Poluição das águas na cidade', txt:'O <span class="hl">crescimento urbano sem planejamento</span> pode levar ao lançamento de <b>esgoto sem tratamento</b> e <b>lixo doméstico</b> nos rios.', dica:'Rio da cidade sofre com <b>esgoto + lixo</b>. A solução vem depois: tratar o esgoto e dar destino certo ao lixo.', pq:['Por que "sem planejamento" é a chave?','Porque a cidade cresceu mais rápido do que a rede de esgoto e a coleta de lixo. Sem planejar, o esgoto vai para o rio mais perto.']},
+    {t:'12. Poluição do ar', txt:'<b>Automóveis</b> e <b>indústrias</b> emitem poluentes que prejudicam a qualidade do ar e podem aumentar <span class="hl">doenças respiratórias e alergias</span>.', dica:'Ar sujo = <b>carros + fábricas</b> → <b>tosse, asma, alergia</b>. Poluição atmosférica = poluição do ar.', pq:['Por que a poluição do ar afeta a saúde?','Porque a gente respira os poluentes: eles irritam o nariz, a garganta e o pulmão, e pioram doenças como asma e bronquite.']},
+    {t:'13. Ilha de calor urbana', txt:'A substituição de áreas verdes por <b>asfalto, concreto e prédios</b> faz a temperatura da cidade ficar <span class="hl">maior que a das áreas rurais vizinhas</span>. Esse fenômeno é a <b>ilha de calor</b>. A <b>arborização</b> ajuda a amenizar.', dica:'Cidade = uma "ilha" quente no meio do campo mais fresco. Remédio: <b>plantar árvores</b>.', pq:['Por que o asfalto esquenta a cidade?','Porque asfalto e concreto absorvem o calor do sol e devolvem à noite, e não têm a sombra nem a umidade que as árvores dão.']},
+    {t:'14. Impermeabilização, enchentes e alagamentos', txt:'Asfalto e concreto <span class="hl">dificultam a infiltração da água no solo</span>: isso é a <b>impermeabilização</b>. Quando chove muito, a água <b>escoa pela superfície</b>. <b>Bueiros entupidos pelo lixo</b> agravam enchentes e alagamentos.', dica:'Impermeável = a água <b>não entra</b>. Chuva + chão impermeável + bueiro entupido = <b>alagamento</b>.', pq:['Por que o lixo piora a enchente?','Porque o bueiro é a saída da água da chuva. Entupido de lixo, a água não tem para onde ir e sobe nas ruas.']},
+    {t:'15. Resposta curta que a prova pede: impactos na cidade', txt:'Se a questão pedir <b>dois impactos socioambientais no espaço urbano</b>, responda: <span class="hl">acúmulo de lixo</span> e <span class="hl">poluição atmosférica</span>. Também valem: poluição dos rios e ilha de calor.', dica:'Cidade = <b>lixo + ar poluído</b>. Campo = desmata + contamina. Não troque os dois!', pq:['Por que a prova separa campo e cidade?','Porque os problemas são diferentes: no campo vêm da produção na terra; na cidade vêm da concentração de gente, carros e construções.']}
+   ],
+   flash:[
+    ['O que polui os rios nas cidades?','Esgoto sem tratamento e lixo doméstico, por causa do crescimento sem planejamento.'],
+    ['Quem emite os poluentes do ar nas cidades?','Automóveis e indústrias.'],
+    ['O que a poluição do ar pode causar nas pessoas?','Doenças respiratórias e alergias.'],
+    ['O que é ilha de calor?','Aumento da temperatura na cidade em relação às áreas rurais vizinhas, por causa de asfalto, concreto e poucas árvores.'],
+    ['O que ajuda a amenizar a ilha de calor?','A arborização (plantar árvores).'],
+    ['O que é impermeabilização?','Asfalto e concreto dificultando a infiltração da água no solo.'],
+    ['O que agrava enchentes e alagamentos?','Solo impermeabilizado e bueiros entupidos pelo lixo.'],
+    ['Dois impactos na cidade (resposta curta)?','Acúmulo de lixo e poluição atmosférica.']
+   ],
+   quiz:[
+    {type:'mc', q:'Um rio urbano recebe esgoto sem tratamento e lixo doméstico. Qual problema ocorre?', opts:['Aumento da mata ciliar','Melhoria da qualidade da água','Diminuição da poluição','Poluição das águas'], a:3, why:'Esgoto e lixo poluem os rios.'},
+    {type:'mc', q:'Uma cidade com muito asfalto, concreto e poucas árvores fica mais quente que o campo vizinho. Esse fenômeno é:', opts:['Assoreamento','Rotação de culturas','Ilha de calor','Erosão laminar'], a:2, why:'Ilha de calor: menos verde, mais superfícies construídas, mais calor.'},
+    {type:'mc', q:'Os poluentes emitidos por automóveis e indústrias podem causar:', opts:['Melhora da qualidade do ar','Redução de todas as temperaturas urbanas','Aumento de doenças respiratórias e alergias','Desaparecimento da fumaça'], a:2, why:'Poluição do ar afeta a saúde: doenças respiratórias e alergias.'},
+    {type:'mc', q:'Durante uma chuva intensa, qual combinação agrava os alagamentos?', opts:['Calçadas permeáveis e parques','Solo impermeabilizado e bueiros entupidos pelo lixo','Arborização e coleta seletiva','Preservação das margens dos rios'], a:1, why:'Menos infiltração + saída da água entupida = alagamento.'},
+    {type:'vf', q:'Impermeabilização é quando o asfalto e o concreto deixam a água entrar facilmente no solo.', a:false, why:'Falso. Impermeabilização é o contrário: a água não consegue infiltrar.'},
+    {type:'vf', q:'A arborização ajuda a amenizar a ilha de calor.', a:true, why:'Verdadeiro. Árvores dão sombra e frescor.'},
+    {type:'match', q:'Ligue cada problema à sua causa.', pairs:[['Poluição dos rios','esgoto e lixo'],['Poluição do ar','carros e indústrias'],['Ilha de calor','asfalto, concreto e poucas árvores'],['Alagamento','solo impermeável e bueiro entupido']], why:'Cada problema urbano tem sua causa principal.'},
+    {type:'mc', q:'Quem sou eu? "Sou a cidade mais quente que o campo em volta, por causa do asfalto e do concreto."', opts:['assoreamento','ilha de calor','mata ciliar','extrativismo'], a:1, why:'Ilha de calor urbana.'},
+    {type:'mc', q:'Complete: "Asfalto e concreto dificultam a ______ da água no solo: isso é ______."', opts:['evaporação / erosão','infiltração / impermeabilização','poluição / assoreamento','plantação / agricultura'], a:1, why:'Água não infiltra = impermeabilização.'},
+    {type:'mc', q:'Dois impactos socioambientais das atividades no espaço urbano são:', opts:['acúmulo de lixo e poluição atmosférica','desmatamento e queimadas','compactação do solo e perda de nutrientes','agrotóxicos e pastagens'], a:0, why:'Cidade = lixo + poluição do ar. As outras opções são do campo.'},
+    {type:'mc', q:'O lançamento de esgoto sem tratamento nos rios está ligado a:', opts:['crescimento urbano sem planejamento','excesso de árvores','pecuária','proteção integral'], a:0, why:'A cidade cresce mais rápido que a rede de esgoto quando não há planejamento.'},
+    {type:'vf', q:'Poluição atmosférica é o mesmo que poluição do ar.', a:true, why:'Verdadeiro. Atmosfera = o ar que envolve a Terra.'}
+   ]},
+  {id:'g4', nome:'Riscos e Soluções', emoji:'🌳', cor:'#ff9f43', sub:'Deslizamentos, desigualdade social e o que resolve os problemas da cidade',
+   cards:[
+    {t:'16. Deslizamentos e desigualdade social', txt:'Três fatores juntos favorecem os <span class="hl">deslizamentos de terra</span>:', lista:['<b>chuvas intensas</b> encharcam o solo;','a <b>retirada da vegetação das encostas</b> deixa o terreno vulnerável;','a <b>falta de moradias acessíveis</b> leva famílias a ocupar <b>áreas de risco</b> (desigualdade social).'], dica:'Deslizamento = <b>chuva + encosta pelada + gente morando onde não devia</b>. Os três juntos: natural, ambiental e social.', pq:['Por que a desigualdade social entra num assunto de geografia?','Porque quem não tem dinheiro para uma casa segura acaba morando no morro desmatado. O problema não é só a chuva: é também onde as pessoas conseguem morar.']},
+    {t:'17. Soluções para os problemas urbanos', txt:'O que ajuda a reduzir os impactos na cidade:', lista:['ampliar <b>parques e praças arborizadas</b> e preservar áreas verdes;','usar <b>calçadas permeáveis</b> (que deixam a água entrar);','destinar corretamente o <b>lixo</b>;','<b>tratar o esgoto</b>;','<b>planejar a ocupação urbana</b>.'], dica:'Cinco soluções: <b>verde, calçada permeável, lixo, esgoto, planejamento</b>. Cada problema tem a sua: calor → árvores; alagamento → calçada permeável e bueiro limpo; rio sujo → esgoto tratado.', pq:['Por que calçada permeável ajuda contra enchente?','Porque ela deixa a água da chuva infiltrar no solo em vez de escorrer toda para a rua e para o bueiro.']},
+    {t:'18. Campo x cidade: o resumo da prova', txt:'<b>Campo</b>: desmatamento, queimadas, gado em pasto mal manejado, agrotóxicos → <span class="hl">desmatamento e contaminação do solo e da água</span>.<br><b>Cidade</b>: esgoto e lixo nos rios, carros e indústrias, asfalto e concreto → <span class="hl">acúmulo de lixo e poluição atmosférica</span>.', lista:['Questões socioambientais = <b>sociedade + natureza</b>.'], dica:'Na prova, para cada tema diga <b>uma causa, uma consequência e uma solução</b>. Exemplo: asfalto (causa) → alagamento (consequência) → calçada permeável (solução).', pq:['Por que estudar os dois espaços juntos?','Porque campo e cidade estão ligados: a comida da cidade vem do campo, e o lixo e a poluição da cidade chegam aos rios que passam pelo campo.']}
+   ],
+   flash:[
+    ['Quais três fatores favorecem deslizamentos?','Chuvas intensas, retirada da vegetação das encostas e famílias morando em áreas de risco por falta de moradia acessível.'],
+    ['Por que famílias ocupam áreas de risco?','Por falta de moradias acessíveis (desigualdade social).'],
+    ['Cite três soluções para os problemas urbanos.','Parques e praças arborizadas, calçadas permeáveis, destinar o lixo, tratar o esgoto, planejar a ocupação urbana.'],
+    ['Qual solução ajuda contra a ilha de calor?','Arborização: parques, praças e áreas verdes.'],
+    ['Qual solução ajuda contra alagamentos?','Calçadas permeáveis, áreas verdes e bueiros limpos.'],
+    ['Como reduzir a poluição do ar e dos rios ao mesmo tempo?','Reduzir emissões de poluentes e tratar o esgoto.'],
+    ['O que significa "socioambiental"?','Sociedade + natureza: problemas que envolvem as pessoas e o ambiente.']
+   ],
+   quiz:[
+    {type:'mc', q:'Famílias vivem em encostas desmatadas por falta de moradias acessíveis. Após chuvas fortes, ocorre um deslizamento. Quais fatores contribuíram?', opts:['Poucas chuvas e vegetação preservada','Construções em áreas planas e seguras','Chuvas intensas, retirada de vegetação e desigualdade no acesso à moradia','Planejamento urbano adequado e fiscalização'], a:2, why:'Fator natural (chuva), ambiental (encosta desmatada) e social (moradia em área de risco).'},
+    {type:'mc', q:'Qual medida ajuda a diminuir os impactos de eventos climáticos nas cidades?', opts:['Cobrir todos os córregos com concreto','Ampliar parques, praças arborizadas e calçadas permeáveis','Eliminar árvores das ruas','Incentivar apenas veículos a combustíveis fósseis'], a:1, why:'Áreas verdes e superfícies permeáveis reduzem calor e alagamentos.'},
+    {type:'mc', q:'Uma cidade quer reduzir a poluição do ar e dos rios. Qual ação é adequada?', opts:['Reduzir emissões de poluentes e tratar o esgoto','Jogar resíduos nos córregos','Retirar todas as árvores','Aumentar o lançamento de esgoto doméstico'], a:0, why:'Menos emissões cuidam do ar; esgoto tratado cuida dos rios.'},
+    {type:'vf', q:'A falta de moradias acessíveis pode levar famílias a ocupar áreas de risco.', a:true, why:'Verdadeiro. É o fator social dos deslizamentos.'},
+    {type:'vf', q:'Cobrir os córregos com concreto é uma boa solução contra enchentes.', a:false, why:'Falso. Mais concreto = mais impermeabilização. A solução é o contrário: áreas verdes e calçadas permeáveis.'},
+    {type:'match', q:'Ligue cada problema à sua solução.', pairs:[['Ilha de calor','parques e praças arborizadas'],['Alagamentos','calçadas permeáveis e bueiros limpos'],['Rios poluídos','tratar o esgoto'],['Ocupação de áreas de risco','planejamento urbano e moradia']], why:'Cada problema tem a solução que ataca a sua causa.'},
+    {type:'mc', q:'Quem sou eu? "Deixo a água da chuva entrar no chão em vez de escorrer para a rua."', opts:['asfalto','calçada permeável','bueiro entupido','concreto'], a:1, why:'Calçada permeável: a água infiltra.'},
+    {type:'mc', q:'Complete: "Chuvas intensas + encostas ______ + moradia em área de ______ → deslizamentos."', opts:['arborizadas / lazer','desmatadas / risco','planas / segurança','molhadas / parque'], a:1, why:'Encostas desmatadas e moradia em área de risco.'},
+    {type:'mc', q:'Qual destes NÃO é uma solução para os problemas urbanos?', opts:['tratar o esgoto','ampliar parques','planejar a ocupação urbana','entupir os bueiros'], a:3, why:'Bueiro entupido causa alagamento; as outras três são soluções.'},
+    {type:'mc', q:'Campo e cidade: qual dupla está certa?', opts:['Campo: lixo e fumaça / Cidade: desmatamento','Campo: desmatamento e contaminação / Cidade: lixo e poluição do ar','Campo: ilha de calor / Cidade: agrotóxicos','Campo: enchentes / Cidade: queimadas'], a:1, why:'Campo = desmata + contamina; cidade = lixo + ar poluído.'},
+    {type:'vf', q:'Questões socioambientais envolvem a sociedade e a natureza ao mesmo tempo.', a:true, why:'Verdadeiro. Sócio (sociedade) + ambiental (natureza).'}
+   ]}
+  ],
+  boss:{
+   objetivas:[
+    {type:'mc', q:'1. Em uma propriedade rural, são desenvolvidas atividades econômicas típicas do campo. Quais são elas?', opts:['Comércio bancário, metrô e turismo urbano','Agricultura, pecuária e extrativismo','Construção de prédios e bolsas de valores','Shopping centers e transporte metropolitano'], a:1, why:'Atividades ligadas ao campo e aos recursos naturais.'},
+    {type:'mc', q:'2. Qual é o principal objetivo das Unidades de Conservação?', opts:['Preservar a biodiversidade, os recursos naturais e os ecossistemas','Transformar florestas em áreas industriais','Liberar o desmatamento para abrir estradas','Substituir a vegetação nativa por pastagens'], a:0, why:'As UCs são áreas protegidas para conservar a natureza.'},
+    {type:'mc', q:'3. Um rio urbano recebe esgoto sem tratamento e lixo doméstico. Qual problema ocorre?', opts:['Aumento da mata ciliar','Melhoria da qualidade da água','Diminuição da poluição','Poluição das águas'], a:3, why:'Esgoto e lixo prejudicam a qualidade dos rios.'},
+    {type:'mc', q:'4. Uma cidade possui muito asfalto, concreto e poucas árvores. Sua temperatura é maior que a das áreas rurais vizinhas. Esse fenômeno é:', opts:['Assoreamento','Rotação de culturas','Ilha de calor','Erosão laminar'], a:2, why:'Menos áreas verdes e mais superfícies construídas favorecem o calor urbano.'},
+    {type:'mc', q:'5. O uso excessivo de agrotóxicos e fertilizantes químicos pode provocar:', opts:['Purificação dos rios','Contaminação do solo, dos lençóis freáticos e dos alimentos','Desaparecimento da erosão','Proteção automática das nascentes'], a:1, why:'O excesso contamina o ambiente e os alimentos.'},
+    {type:'mc', q:'6. Sobre as Unidades de Conservação de Proteção Integral, assinale a alternativa correta.', opts:['Permitem livre exploração comercial de madeira','Têm como objetivo ampliar áreas urbanas','Permitem mineração sem fiscalização','Como regra, permitem apenas o uso indireto dos recursos naturais'], a:3, why:'Pesquisa e educação ambiental são exemplos de uso indireto.'},
+    {type:'mc', q:'7. Queimadas e criação intensiva de gado em pastagens mal manejadas podem causar:', opts:['Compactação do solo, perda de nutrientes e erosão','Aumento da proteção das nascentes','Recuperação automática da fertilidade','Eliminação dos riscos de erosão'], a:0, why:'Essas práticas degradam o solo.'},
+    {type:'mc', q:'8. Os poluentes emitidos por automóveis e indústrias podem causar:', opts:['Melhora da qualidade do ar','Redução de todas as temperaturas urbanas','Aumento de doenças respiratórias e alergias','Desaparecimento da fumaça'], a:2, why:'A poluição atmosférica afeta a saúde.'},
+    {type:'mc', q:'9. Durante uma chuva intensa, qual combinação agrava os alagamentos nas cidades?', opts:['Calçadas permeáveis e parques','Solo impermeabilizado e bueiros entupidos pelo lixo','Arborização e coleta seletiva','Preservação das margens dos rios'], a:1, why:'Menos infiltração e drenagem obstruída acumulam água.'},
+    {type:'mc', q:'10. Após a retirada da vegetação das margens de um rio, a chuva carrega terra para seu leito. O rio fica mais raso. Esse processo é:', opts:['Ilha de calor','Inversão térmica','Chuva ácida','Assoreamento'], a:3, why:'Assoreamento é o acúmulo de sedimentos no leito do rio.'},
+    {type:'mc', q:'11. Em uma Reserva Extrativista, famílias coletam frutos e látex respeitando as regras ambientais. Esse exemplo mostra que o Uso Sustentável busca:', opts:['Conciliar a renda das comunidades com a conservação da natureza','Expulsar todos os moradores tradicionais','Substituir florestas por monoculturas','Liberar exploração sem fiscalização'], a:0, why:'O uso responsável permite sustento e conservação.'},
+    {type:'mc', q:'12. Famílias vivem em encostas desmatadas por falta de moradias acessíveis. Após chuvas fortes, ocorre um deslizamento. Quais fatores contribuíram?', opts:['Poucas chuvas e vegetação preservada','Construções em áreas planas e seguras','Chuvas intensas, retirada de vegetação e desigualdade no acesso à moradia','Planejamento urbano adequado e fiscalização'], a:2, why:'Fatores naturais, ambientais e sociais.'},
+    {type:'mc', q:'13. Qual medida ajuda a diminuir os impactos de eventos climáticos nas cidades?', opts:['Cobrir todos os córregos com concreto','Ampliar parques, praças arborizadas e calçadas permeáveis','Eliminar árvores das ruas','Incentivar apenas veículos movidos a combustíveis fósseis'], a:1, why:'Áreas verdes e superfícies permeáveis reduzem impactos.'},
+    {type:'mc', q:'14. Qual alternativa explica corretamente a função da mata ciliar?', opts:['Aumenta o lançamento de esgoto nos rios','Substitui o tratamento de água','Impede qualquer chuva de atingir o rio','Protege as margens e reduz a chegada de sedimentos ao leito'], a:3, why:'A vegetação protege o solo das margens.'},
+    {type:'mc', q:'15. Uma cidade quer reduzir a poluição atmosférica e a poluição dos rios. Qual ação é adequada?', opts:['Reduzir emissões de poluentes e tratar o esgoto','Jogar resíduos nos córregos','Retirar todas as árvores','Aumentar o lançamento de esgoto doméstico'], a:0, why:'Combate os dois tipos de poluição.'}
+   ],
+   abertas:[
+    {q:'16. Cite dois impactos socioambientais causados pelas atividades econômicas no espaço rural.', modelo:'Desmatamento e contaminação do solo e da água. Também valem: erosão, compactação do solo e perda de nutrientes.', pontos:['desmatamento','contaminação do solo e da água (ou erosão / compactação / perda de nutrientes)']},
+    {q:'17. Cite dois impactos socioambientais causados pelas atividades econômicas no espaço urbano.', modelo:'Acúmulo de lixo e poluição atmosférica. Também valem: poluição dos rios e ilha de calor.', pontos:['acúmulo de lixo','poluição atmosférica (ou poluição dos rios / ilha de calor)']},
+    {q:'18. Explique como a retirada da mata ciliar pode causar o assoreamento dos rios.', modelo:'Sem a vegetação, o solo da margem fica exposto. A chuva transporta terra até o rio; os sedimentos se acumulam no leito, tornando-o mais raso.', pontos:['solo exposto sem a mata','chuva carrega terra para o rio (erosão)','sedimentos se acumulam no leito e o rio fica raso']},
+    {q:'19. Qual é a diferença entre Unidades de Conservação de Proteção Integral e de Uso Sustentável?', modelo:'Proteção Integral: como regra, apenas uso indireto dos recursos (pesquisa, educação ambiental). Uso Sustentável: concilia conservação e utilização responsável dos recursos naturais.', pontos:['Proteção Integral = só uso indireto','Uso Sustentável = conservação + uso responsável']},
+    {q:'20. Explique por que as chuvas intensas podem provocar alagamentos na cidade e cite uma medida para reduzir esse problema.', modelo:'O solo impermeabilizado (asfalto e concreto) dificulta a infiltração e o lixo pode entupir os bueiros, então a água acumula. Medida: calçadas permeáveis, ampliação de áreas verdes ou limpeza dos bueiros.', pontos:['solo impermeabilizado: a água não infiltra','bueiros entupidos pelo lixo','uma medida: calçada permeável, área verde ou bueiro limpo']}
+   ]
+  },
+  video:null,
+  palavras:'agricultura, pecuária, extrativismo, desmatamento, compactação, erosão, agrotóxicos, lençol freático, mata ciliar, assoreamento, Unidade de Conservação, Proteção Integral, Uso Sustentável, Reserva Extrativista, poluição, ilha de calor, impermeabilização, alagamento, deslizamento, calçada permeável',
+  jantar:['Quais são as três atividades do campo e qual delas não planta nada?','Explique a cadeia: tirar a mata ciliar leva a quê, e depois a quê?','Qual a diferença entre Proteção Integral e Uso Sustentável?','Por que a cidade é mais quente que o campo em volta?','Por que a chuva alaga a cidade e o que resolveria?'],
+  mapa:{centro:'🌍 QUESTÕES SOCIOAMBIENTAIS', sub:'rurais e urbanas · sociedade + natureza', ramos:[
+   {cor:'#1f8a5a', t:'🌾 Campo', itens:['Agricultura • pecuária • extrativismo','Desmatamento → solo desprotegido','Queimadas e pasto mal manejado → compactação, perda de nutrientes, erosão','Agrotóxicos em excesso → contaminação do solo, lençóis freáticos e alimentos']},
+   {cor:'#1d8fb0', t:'🏞️ Água e solo', itens:['Mata ciliar protege as margens','Retirada da mata → erosão → sedimentos → assoreamento (rio raso)']},
+   {cor:'#6d3fd6', t:'🌳 Conservação', itens:['UCs: áreas protegidas pelo poder público','Proteção Integral: só uso indireto (pesquisa, educação)','Uso Sustentável: conservação + renda responsável (Reservas Extrativistas)']},
+   {cor:'#b03a55', t:'🏙️ Cidade e calor', itens:['Esgoto e lixo → rios poluídos','Carros e indústrias → ar poluído → doenças respiratórias','Asfalto + concreto + poucas árvores → ilha de calor']},
+   {cor:'#c96a12', t:'🌧️ Riscos urbanos', itens:['Solo impermeável + bueiros entupidos → alagamentos','Chuva + encosta desmatada + moradia em área de risco → deslizamentos']},
+   {cor:'#2a7f62', t:'✅ Soluções', itens:['Parques, praças arborizadas, calçadas permeáveis','Lixo no lugar certo, esgoto tratado, planejamento urbano']}
+  ]},
+  recall:{terms:['agricultura','pecuária','extrativismo','desmatamento','erosão','compactação do solo','agrotóxicos / contaminação','mata ciliar','assoreamento','Unidades de Conservação','Proteção Integral','Uso Sustentável','poluição do ar / das águas','ilha de calor','impermeabilização / alagamentos','deslizamentos'],
+   keys:[['agricultura','plant'],['pecuaria','pecuária','gado','animais'],['extrativismo','extrativ'],['desmatamento','desmat'],['erosao','erosão'],['compacta'],['agrotoxico','agrotóxico','fertilizante','contamina'],['mata ciliar','ciliar'],['assoreamento','assorea'],['unidade de conservacao','unidades de conservação','unidade de conservação',' uc'],['protecao integral','proteção integral','integral'],['uso sustentavel','uso sustentável','sustentavel','sustentável','extrativista'],['poluicao','poluição','esgoto','fumaca','fumaça'],['ilha de calor','calor'],['impermeab','alagamento','enchente','bueiro'],['deslizamento','desliza','encosta']]},
+  story:[
+   {bg:'day', sky:'sun', actors:[{e:'🧒',x:'30%',y:'60%',a:'inL'},{e:'🎒',x:'52%',y:'44%',a:'float',small:1},{e:'🚌',x:'74%',y:'64%',a:'inR',big:1}], bubble:{t:'Hoje a viagem é no presente!',x:'6%',y:'10%'}, label:'Do campo à cidade',
+    txt:'Helena, hoje não vamos ao passado: vamos viajar <b>do campo até a cidade</b> para ver como a gente mexe com a natureza. Isso é o que a Geografia chama de <b>questões socioambientais</b>: <b>sociedade + natureza</b>.'},
+   {bg:'day', sky:'sun', actors:[{e:'🌾',x:'22%',y:'68%',a:'pop'},{e:'🐄',x:'48%',y:'66%',a:'walk'},{e:'🌰',x:'74%',y:'60%',a:'pop'},{e:'🌳',x:'82%',y:'40%',a:'pop'}], label:'Agricultura · pecuária · extrativismo',
+    txt:'Primeira parada: o campo. Aqui existem três atividades: a <b>agricultura</b> (plantar alimentos), a <b>pecuária</b> (criar animais) e o <b>extrativismo</b> (retirar da natureza frutos, sementes e látex). Lembre: <b>A-P-E</b>.'},
+   {bg:'dusk', actors:[{e:'🪓',x:'26%',y:'50%',a:'shake2'},{e:'🔥',x:'56%',y:'46%',a:'float',big:1},{e:'🟫',x:'44%',y:'74%',a:'pop'}], bubble:{t:'Sem as plantas, o solo fica pelado...',x:'4%',y:'8%'}, label:'Desmatamento',
+    txt:'Mas olha o que aconteceu ali: <b>desmatamento</b>. A vegetação foi removida e o <b>solo ficou desprotegido</b>. Com <b>queimadas</b> e gado demais no pasto mal cuidado, o solo fica <b>compactado</b>, perde <b>nutrientes</b> e sofre <b>erosão</b>.'},
+   {bg:'day', sky:'sun', actors:[{e:'🧪',x:'26%',y:'44%',a:'float'},{e:'🍅',x:'50%',y:'66%',a:'pop'},{e:'💧',x:'72%',y:'72%',a:'float',small:1},{e:'⚠️',x:'76%',y:'34%',a:'pop',small:1}], label:'Agrotóxicos em excesso',
+    txt:'Nesta fazenda usaram <b>agrotóxicos e fertilizantes demais</b>. O excesso <b>contamina o solo</b>, a água que fica debaixo da terra (os <b>lençóis freáticos</b>) e até os <b>alimentos</b>. Resposta curta da prova: no campo, os impactos são <b>desmatamento e contaminação do solo e da água</b>.'},
+   {bg:'day', sky:'sun', actors:[{e:'🌳',x:'22%',y:'48%',a:'pop'},{e:'🌳',x:'36%',y:'52%',a:'pop',small:1},{e:'🏞️',x:'62%',y:'60%',a:'pop',big:1},{e:'🐟',x:'70%',y:'72%',a:'float',small:1}], bubble:{t:'Eu protejo o rio!',x:'4%',y:'8%'}, label:'Mata ciliar',
+    txt:'Chegamos a um rio bonito. As árvores da margem são a <b>mata ciliar</b>: como os cílios protegem o olho, ela <b>protege o rio</b>, segurando a terra e evitando que resíduos caiam na água.'},
+   {bg:'dusk', actors:[{e:'🌧️',x:'30%',y:'24%',a:'float'},{e:'🟫',x:'34%',y:'64%',a:'pop'},{e:'➡️',x:'52%',y:'62%',a:'pop',small:1},{e:'🏜️',x:'74%',y:'62%',a:'pop',big:1}], label:'Erosão → assoreamento',
+    txt:'Mais adiante tiraram a mata ciliar. A chuva bateu no solo pelado e arrastou a terra: isso é <b>erosão</b> (desgaste e transporte do solo). A terra foi parar no fundo do rio e se acumulou: isso é <b>assoreamento</b>. O rio ficou <b>raso</b>.'},
+   {bg:'day', sky:'sun', actors:[{e:'🏞️',x:'50%',y:'50%',a:'pop',big:1},{e:'🔬',x:'26%',y:'70%',a:'float',small:1},{e:'📚',x:'74%',y:'70%',a:'float',small:1},{e:'🚧',x:'14%',y:'44%',a:'pop',small:1}], label:'UC de Proteção Integral',
+    txt:'Esta área é uma <b>Unidade de Conservação</b>: um pedaço de natureza que o <b>poder público</b> protege para preservar a biodiversidade. Esta é de <b>Proteção Integral</b>: como regra, só <b>uso indireto</b>, como <b>pesquisa e educação ambiental</b>. Quase intocada.'},
+   {bg:'day', sky:'sun', actors:[{e:'👩‍🌾',x:'34%',y:'60%',a:'walk'},{e:'🧺',x:'52%',y:'70%',a:'pop',small:1},{e:'🌰',x:'66%',y:'50%',a:'float',small:1},{e:'🌳',x:'80%',y:'44%',a:'pop'}], bubble:{t:'Colho castanha e látex sem derrubar nada!',x:'4%',y:'6%'}, label:'Uso Sustentável',
+    txt:'Já esta é de <b>Uso Sustentável</b>: aqui vive a dona Lúcia, numa <b>Reserva Extrativista</b>. A comunidade coleta frutos, sementes e látex e ganha renda <b>sem destruir a floresta</b>. Uso Sustentável <b>concilia conservação com uso responsável</b>.'},
+   {bg:'night', sky:'moon', actors:[{e:'🏙️',x:'50%',y:'44%',a:'pop',big:1},{e:'🚗',x:'26%',y:'72%',a:'walk'},{e:'🏭',x:'78%',y:'60%',a:'pop'},{e:'💨',x:'72%',y:'36%',a:'float',small:1}], label:'Chegamos à cidade',
+    txt:'O ônibus chega à <b>cidade</b>. Ela cresceu <b>sem planejamento</b>: o <b>esgoto sem tratamento</b> e o <b>lixo</b> vão parar nos rios, e os <b>carros e indústrias</b> soltam poluentes no ar, que causam <b>doenças respiratórias e alergias</b>.'},
+   {bg:'dusk', actors:[{e:'🏙️',x:'46%',y:'50%',a:'pop',big:1},{e:'☀️',x:'78%',y:'22%',a:'float'},{e:'🌡️',x:'22%',y:'40%',a:'pop'},{e:'🥵',x:'24%',y:'72%',a:'pop',small:1}], bubble:{t:'Que calor! Cadê as árvores?',x:'50%',y:'70%'}, label:'Ilha de calor',
+    txt:'Sentiu o calor? Onde era verde, agora é <b>asfalto, concreto e prédios</b>. Por isso a cidade fica <b>mais quente que o campo em volta</b>: é a <b>ilha de calor</b>. O remédio é plantar: a <b>arborização</b> ameniza.'},
+   {bg:'night', sky:'moon', actors:[{e:'🌧️',x:'30%',y:'22%',a:'float'},{e:'🛣️',x:'40%',y:'60%',a:'pop'},{e:'🗑️',x:'64%',y:'68%',a:'shake2'},{e:'🌊',x:'76%',y:'52%',a:'pop',big:1}], label:'Impermeabilização → alagamento',
+    txt:'Começou a chover forte. O asfalto e o concreto não deixam a água entrar no solo: é a <b>impermeabilização</b>. A água <b>escoa pela superfície</b>, encontra o <b>bueiro entupido de lixo</b> e pronto: <b>alagamento</b>.'},
+   {bg:'night', sky:'moon', actors:[{e:'⛰️',x:'60%',y:'46%',a:'pop',big:1},{e:'🏚️',x:'68%',y:'70%',a:'shake2'},{e:'🌧️',x:'30%',y:'26%',a:'float'},{e:'👨‍👩‍👧',x:'26%',y:'70%',a:'inL',small:1}], label:'Deslizamentos',
+    txt:'No morro, a chuva <b>encharcou</b> o solo. A <b>encosta estava desmatada</b> e famílias moravam ali porque não havia <b>moradia acessível</b>. Chuva + encosta pelada + gente em <b>área de risco</b>: <b>deslizamento</b>. Isso é a <b>desigualdade social</b> dentro da Geografia.'},
+   {bg:'day', sky:'sun', actors:[{e:'🌳',x:'22%',y:'52%',a:'pop'},{e:'🏞️',x:'46%',y:'60%',a:'pop'},{e:'♻️',x:'66%',y:'44%',a:'float',small:1},{e:'🚰',x:'80%',y:'66%',a:'pop',small:1}], bubble:{t:'Tem solução, sim!',x:'4%',y:'8%'}, label:'Soluções',
+    txt:'Mas tem jeito! <b>Parques e praças arborizadas</b> contra o calor, <b>calçadas permeáveis</b> contra o alagamento, <b>lixo no lugar certo</b>, <b>esgoto tratado</b> e <b>planejamento da ocupação urbana</b>. Para cada problema, uma solução.'},
+   {bg:'day', sky:'sun', actors:[{e:'🌾',x:'24%',y:'62%',a:'pop'},{e:'🔁',x:'50%',y:'48%',a:'float',small:1},{e:'🏙️',x:'76%',y:'60%',a:'pop'}], label:'Campo x cidade',
+    txt:'Resumo da prova: <b>campo</b> = desmatamento e contaminação do solo e da água; <b>cidade</b> = acúmulo de lixo e poluição atmosférica. Para cada tema, saiba dizer <b>uma causa, uma consequência e uma solução</b>.'},
+   {bg:'night', sky:'moon', actors:[{e:'🧒',x:'50%',y:'56%',a:'pop',big:1},{e:'🏆',x:'22%',y:'36%',a:'float'},{e:'🌍',x:'78%',y:'32%',a:'float',small:1},{e:'⭐',x:'16%',y:'72%',a:'float',small:1}], label:'Viagem concluída!',
+    txt:'Você viu tudo: as três atividades do campo, desmatamento, erosão e assoreamento, mata ciliar, as Unidades de Conservação, a cidade com poluição, ilha de calor, alagamentos e deslizamentos, e as soluções. Agora é com você, Helena: vá conquistar o Mundo 1!'}
+  ]
 }];
 
 /* HISTÓRIA ANIMADA — "A viagem da Helena à Idade Média". Uma cena por ideia da matéria. */
@@ -453,14 +674,14 @@ const DEFAULT_REWARDS=[
 const BADGES=[
   ['primeira','Primeira missão','🎯', s=>Object.values(s.mundos).some(m=>m.done)],
   ['tres','3 estrelas','⭐', s=>Object.values(s.mundos).some(m=>m.stars===3)],
-  ['mundos','Todos os mundos','🗺️', s=>MATERIAS[0].mundos.every(m=>s.mundos[m.id]&&s.mundos[m.id].done)],
-  ['boss','Prova final vencida','🏆', s=>(s.boss.best||0)>=70],
-  ['perfeito','Nota 100 na prova final','💯', s=>(s.boss.best||0)>=100],
-  ['flash','Relâmpago: 10+ em 60s','⚡', s=>(s.flashRecord||0)>=10],
+  ['mundos','Todos os mundos','🗺️', s=>M.mundos.every(m=>s.mundos[m.id]&&s.mundos[m.id].done)],
+  ['boss','Prova final vencida','🏆', s=>(R().boss.best||0)>=70],
+  ['perfeito','Nota 100 na prova final','💯', s=>(R().boss.best||0)>=100],
+  ['flash','Relâmpago: 10+ em 60s','⚡', s=>(R().flashRecord||0)>=10],
   ['bau','Baú limpo','🧹', s=>s.bauLimpo],
   ['cavaleira','Virou Cavaleira','⚔️', s=>s.xp>=400],
-  ['viajante','Viajante do tempo','🎬', s=>s.historiaVista],
-  ['elefante','Memória de elefante','🐘', s=>(s.recallBest||0)>=12],
+  ['viajante','Viajante do tempo','🎬', s=>R().historiaVista],
+  ['elefante','Memória de elefante','🐘', s=>(R().recallBest||0)>=12],
   ['espacada','5 cartões na caixa 4','🔁', s=>Object.values(s.leitner||{}).filter(x=>x.box>=4).length>=5]
 ];
 /* Repetição espaçada (caixas de Leitner): intervalo cresce a cada "sabia" */
@@ -470,8 +691,6 @@ function leitnerUp(key){S.leitner=S.leitner||{};const it=S.leitner[key]||{box:1}
 function leitnerDown(key){S.leitner=S.leitner||{};S.leitner[key]={box:1,due:Date.now()+2*60e3};save()}
 function dueCards(){const L=S.leitner||{};return allFlash().filter(c=>L[c.key]&&L[c.key].due<=Date.now())}
 function nextDueIn(){const L=S.leitner||{};const t=Object.values(L).map(x=>x.due).filter(d=>d>Date.now()).sort((a,b)=>a-b)[0];if(!t)return null;const m=Math.round((t-Date.now())/60e3);return m<60?`${m} min`:m<1440?`${Math.round(m/60)} h`:`${Math.round(m/1440)} dia(s)`}
-const RECALL_TERMS=['feudalismo','Idade Média','feudo','agricultura','senhor feudal','servos','Igreja Católica','suserano','vassalo','clero regular','clero secular','clero, nobreza e camponeses','vilões','servos da gleba','corveia','banalidade'];
-const RECALL_KEYS=[['feudalismo'],['idade media','idade média'],['feudo'],['agricultura','plant'],['senhor feudal','senhor'],['servo'],['igreja'],['suseran'],['vassal'],['regular','monge','freira'],['secular','padre','bispo'],['estamento','clero','nobreza','campon'],['vil'],['gleba'],['corveia'],['banalidade']];
 
 /* ---------- estado ---------- */
 const KEY='helenaEstuda.v1';
@@ -483,7 +702,14 @@ function today(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth
 (function streak(){const t=today();if(S.lastDay===t)return;const y=new Date();y.setDate(y.getDate()-1);const ys=y.getFullYear()+'-'+String(y.getMonth()+1).padStart(2,'0')+'-'+String(y.getDate()).padStart(2,'0');S.streak=(S.lastDay===ys)?S.streak+1:1;S.lastDay=t;save()})();
 setInterval(()=>{if(document.visibilityState==='visible'){S.segundos++;if(S.segundos%15===0)save()}},1000);
 
-const M=MATERIAS[0];
+/* reino (matéria/prova) ativo: a prova mais próxima, ou a que a Helena escolheu na tela inicial */
+MATERIAS[0].story=STORY;
+let M=MATERIAS[0];
+function reinoAuto(){const t=today();const h=new Date().getHours();const fut=MATERIAS.filter(m=>m.prova>t||(m.prova===t&&h<13)).sort((a,b)=>a.prova.localeCompare(b.prova));return fut[0]||MATERIAS.slice().sort((a,b)=>b.prova.localeCompare(a.prova))[0]}
+function setReino(id){M=MATERIAS.find(m=>m.id===id)||reinoAuto();S.reino=M.id;save()}
+M=MATERIAS.find(m=>m.id===S.reino)||reinoAuto();
+function R(){S.r=S.r||{};if(!S.r[M.id]){S.r[M.id]={boss:{best:0,tentativas:0},historiaVista:false,recallBest:0,mistaBest:0,flashRecord:0,plano:{}};if(M.id==='hist-feudalismo'&&S['boss']){Object.assign(S.r[M.id],{boss:S['boss'],historiaVista:!!S['historiaVista'],recallBest:S['recallBest']||0,mistaBest:S['mistaBest']||0,flashRecord:S['flashRecord']||0,plano:S['plano']||{}})}save()}return S.r[M.id]}
+function fmtData(iso){const [y,m,d]=iso.split('-');return d+'/'+m}
 const allQuiz=()=>M.mundos.flatMap(m=>m.quiz.map((q,i)=>({...q,id:m.id+'-'+i,mundo:m.id})));
 function rankOf(xp){let r=RANKS[0],next=null;for(let i=0;i<RANKS.length;i++){if(xp>=RANKS[i][0])r=RANKS[i];else{next=RANKS[i];break}}return{r,next}}
 function unlocked(idx){if(idx===0)return true;const prev=M.mundos[idx-1];return !!(S.mundos[prev.id]&&S.mundos[prev.id].done)}
@@ -526,8 +752,9 @@ const VIEWS={};
 VIEWS.home=()=>{const d=daysToExam();const exam=d===0?'A prova é HOJE!':d===1?'A prova é AMANHÃ!':d<0?'Prova já passou. Continue treinando!':`Faltam ${d} dias para a prova`;
  const tip=d<=1?'Hoje: missões + flashcards antes de dormir. Amanhã cedo: a Prova Final em 15 min. Dormir bem vale mais que virar a noite.':'Faça uma missão por dia e repasse o Baú de Revisão.';
  return `<div class="stack">
+  ${MATERIAS.length>1?`<div><div class="eyebrow" style="color:var(--muted);margin-bottom:8px">Qual prova?</div><div class="row" style="gap:8px">${MATERIAS.map(m=>`<button class="btn sm ${m.id===M.id?'':'ghost'}" data-reino="${m.id}" style="flex:1;min-width:0;padding:10px 8px;font-size:15px">${m.emoji} ${esc(m.materia)}<br><span style="font-size:12px;font-weight:600;opacity:.8">${esc(m.titulo)} · ${fmtData(m.prova)}</span></button>`).join('')}</div></div>`:''}
   <div class="exam"><div class="big">${M.emoji}</div><div class="grow"><div class="eyebrow" style="color:#d9ccff">${esc(M.materia)} · 6º ano</div><div class="count">${esc(M.titulo)}: ${exam}</div><div class="tiny" style="color:#e9e2ff;margin-top:4px">${tip}</div></div></div>
-  <button class="world" style="background:linear-gradient(135deg,#ff5d73,#8b5cf6);color:#fff" data-go="assistir"><div class="ico" style="background:rgba(255,255,255,.22)">🎬</div><div class="grow"><div class="t">${S.historiaVista?'Rever a história animada':'Assista primeiro: a história animada'}</div><div class="s" style="color:#ffe9ee">A viagem da Helena à Idade Média: vídeo ilustrado e narrado, 4 minutos, toda a matéria. ${S.historiaVista?'':'🪙 +15 ao terminar'}</div></div></button>
+  <button class="world" style="background:linear-gradient(135deg,#ff5d73,#8b5cf6);color:#fff" data-go="${M.video?'assistir':'historia'}"><div class="ico" style="background:rgba(255,255,255,.22)">🎬</div><div class="grow"><div class="t">${R().historiaVista?'Rever a história animada':'Assista primeiro: a história animada'}</div><div class="s" style="color:#ffe9ee">${M.video?'A viagem da Helena à Idade Média: vídeo ilustrado e narrado, 4 minutos, toda a matéria.':'A viagem da Helena do campo à cidade: 15 cenas com narração, toda a matéria.'} ${R().historiaVista?'':'🪙 +15 ao terminar'}</div></div></button>
   ${installGuide()}
   <div><div class="eyebrow" style="color:var(--muted);margin-bottom:8px">Mapa das missões</div>
   <div class="worlds">
@@ -538,18 +765,18 @@ VIEWS.home=()=>{const d=daysToExam();const exam=d===0?'A prova é HOJE!':d===1?'
      ${un?'':'<div class="lock">🔒</div>'}</button>`}).join('')}
    <button class="world boss ${allDone()?'':'locked'}" ${allDone()?'data-go="boss"':'disabled'}>
      <div class="ico" style="background:var(--gold);color:#1b1240">🐉</div>
-     <div class="grow"><div class="t">Chefão: Prova Final</div><div class="s">20 questões no formato da prova de verdade. ${S.boss.best?`Melhor nota: ${S.boss.best}%`:'Libere vencendo os 4 mundos.'}</div></div>
+     <div class="grow"><div class="t">Chefão: Prova Final</div><div class="s">20 questões no formato da prova de verdade. ${R().boss.best?`Melhor nota: ${R().boss.best}%`:'Libere vencendo os 4 mundos.'}</div></div>
      ${allDone()?'':'<div class="lock">🔒</div>'}</button>
   </div></div>
   <div class="eyebrow" style="color:var(--muted)">Treinos de memória</div>
   <div class="grid2">
    ${(()=>{const d=dueCards().length;const nx=nextDueIn();return `<button class="tile" data-go="flashdue" style="${d?'border-color:var(--gold);background:#3b2a6f':''}"><div class="ico">🔁</div><div class="t">Revisão espaçada${d?` (${d})`:''}</div><div class="s">${d?`${d} cartões vencidos: revise agora`:nx?`Nada vence agora. Próximo em ${nx}`:'Marque flashcards para começar'}</div></button>`})()}
-   <button class="tile" data-go="recall"><div class="ico">🧠</div><div class="t">Lembrança livre</div><div class="s">90 s: escreva tudo que lembra. Melhor: ${S.recallBest||0}/16</div></button>
+   <button class="tile" data-go="recall"><div class="ico">🧠</div><div class="t">Lembrança livre</div><div class="s">90 s: escreva tudo que lembra. Melhor: ${R().recallBest||0}/${M.recall.terms.length}</div></button>
    <button class="tile" data-go="flashall"><div class="ico">🃏</div><div class="t">Flashcards gerais</div><div class="s">Todas as perguntas rápidas</div></button>
-   <button class="tile" data-go="relampago"><div class="ico">⚡</div><div class="t">Desafio relâmpago</div><div class="s">60 segundos. Recorde: ${S.flashRecord}</div></button>
-   ${M.mundos.filter(m=>S.mundos[m.id]&&S.mundos[m.id].done).length>=2?`<button class="tile" data-go="quiz" data-ctx='{"mode":"mista"}'><div class="ico">🎲</div><div class="t">Missão mista</div><div class="s">12 questões misturando os mundos. Melhor: ${S.mistaBest||0}%</div></button>`:`<button class="tile" disabled style="opacity:.5"><div class="ico">🎲</div><div class="t">Missão mista</div><div class="s">Libera com 2 mundos vencidos</div></button>`}
+   <button class="tile" data-go="relampago"><div class="ico">⚡</div><div class="t">Desafio relâmpago</div><div class="s">60 segundos. Recorde: ${R().flashRecord}</div></button>
+   ${M.mundos.filter(m=>S.mundos[m.id]&&S.mundos[m.id].done).length>=2?`<button class="tile" data-go="quiz" data-ctx='{"mode":"mista"}'><div class="ico">🎲</div><div class="t">Missão mista</div><div class="s">12 questões misturando os mundos. Melhor: ${R().mistaBest||0}%</div></button>`:`<button class="tile" disabled style="opacity:.5"><div class="ico">🎲</div><div class="t">Missão mista</div><div class="s">Libera com 2 mundos vencidos</div></button>`}
    <button class="tile" data-go="mapa"><div class="ico">🗺️</div><div class="t">Mapa mental</div><div class="s">Com modo teste: diga, depois confira</div></button>
-   <button class="tile" data-go="resumo"><div class="ico">📜</div><div class="t">Resumo ultra-rápido</div><div class="s">13 linhas para decorar</div></button>
+   <button class="tile" data-go="resumo"><div class="ico">📜</div><div class="t">Resumo ultra-rápido</div><div class="s">${M.resumo.length} linhas para decorar</div></button>
   </div>
   <div class="card dark"><div class="eyebrow">Conquistas</div><div class="badges" style="margin-top:8px">${BADGES.map(([id,n,ico])=>`<span class="badge ${S.badges.includes(id)?'':'off'}">${ico} ${n}</span>`).join('')}</div></div>
  </div>`};
@@ -558,17 +785,18 @@ VIEWS.home=()=>{const d=daysToExam();const exam=d===0?'A prova é HOJE!':d===1?'
 function isStandalone(){return matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}
 function installGuide(){if(S.instalarOk||isStandalone())return '';const ios=/iPhone|iPad|iPod/i.test(navigator.userAgent);const steps=ios?['Toque no botão <b>Compartilhar</b> do Safari (quadrado com seta).','Escolha <b>Adicionar à Tela de Início</b>.','Toque em <b>Adicionar</b>. Pronto: o ícone 🏰 aparece junto dos outros apps.']:['Toque nos <b>três pontinhos</b> (⋮) no canto do Chrome.','Escolha <b>Adicionar à tela inicial</b> (ou <b>Instalar app</b>).','Toque em <b>Adicionar</b>. Pronto: o ícone 🏰 aparece junto dos outros apps.'];
  return `<div class="card dark" id="installCard"><div class="eyebrow">📲 Virar app no celular</div><ol style="margin:8px 0 0;padding-left:20px;font-size:14px;line-height:1.5">${steps.map(s=>`<li>${s}</li>`).join('')}</ol><button class="btn ghost sm" style="margin-top:10px" id="installDone">Já fiz, esconder</button></div>`}
-VIEWS.home_bind=()=>{const b=document.getElementById('installDone');if(b)b.onclick=()=>{S.instalarOk=true;save();render()}};
+VIEWS.home_bind=()=>{const b=document.getElementById('installDone');if(b)b.onclick=()=>{S.instalarOk=true;save();render()};
+ document.querySelectorAll('[data-reino]').forEach(x=>x.onclick=()=>{setReino(x.dataset.reino);beep('ok');render()})};
 
 /* "Assista primeiro": vídeo ilustrado (publicado junto com o app ou embutido no arquivo);
    se o vídeo não abrir, cai sozinho na história animada, que funciona sem vídeo */
-const VIDEO_SRC=()=>window.__VIDEO_DATA||'viagem.mp4';
+const VIDEO_SRC=()=>(M.video==='viagem.mp4'&&window.__VIDEO_DATA)?window.__VIDEO_DATA:(M.video||'sem-video.mp4');
 VIEWS.assistir=()=>`<button class="back" data-go="home">← Início</button>
  <div class="stack"><div class="card" style="padding:0;overflow:hidden"><video id="vid" controls playsinline preload="auto" style="width:100%;display:block;background:#000;aspect-ratio:16/9" src="${VIDEO_SRC()}"></video></div>
  <div class="card"><div class="eyebrow">A viagem da Helena à Idade Média</div><p style="margin-top:6px">Toque no ▶ para assistir: 15 cenas ilustradas e narradas, toda a matéria em 4 minutos. Ao terminar, você ganha 🪙 +15 e a conquista Viajante do tempo.</p><p style="margin-top:6px">Depois de assistir, faça a <b>lembrança livre</b>: é a melhor forma de guardar o que viu.</p>
  <div class="row" style="margin-top:12px"><button class="btn sky grow" data-go="historia">Versão interativa</button><button class="btn grow" data-go="recall">Lembrança livre</button></div></div></div>`;
 VIEWS.assistir_bind=()=>{const v=document.getElementById('vid');if(!v)return;
- v.onended=()=>{if(!S.historiaVista){S.historiaVista=true;gainCoins(15);save();checkBadges();confetti();beep('win');toast('🎬 Viajante do tempo! 🪙 +15')}};
+ v.onended=()=>{if(!R().historiaVista){R().historiaVista=true;gainCoins(15);save();checkBadges();confetti();beep('win');toast('🎬 Viajante do tempo! 🪙 +15')}};
  v.onerror=()=>{if(view!=='assistir')return;toast('Sem o vídeo aqui. Abrindo a história animada.');go('historia')}};
 VIEWS.videoview=VIEWS.assistir;VIEWS.videoview_bind=VIEWS.assistir_bind;
 
@@ -580,11 +808,11 @@ if('speechSynthesis' in window){try{speechSynthesis.onvoiceschanged=()=>{}}catch
 function narrate(html,onend){const text=html.replace(/<[^>]+>/g,'');const est=Math.max(5000,text.length*62);let fired=false;const done=()=>{if(fired)return;fired=true;onend&&onend()};
  if(S.narr&&'speechSynthesis' in window){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='pt-BR';u.rate=0.95;u.pitch=1.05;const v=pickVoice();if(v)u.voice=v;u.onend=()=>setTimeout(done,900);u.onerror=()=>setTimeout(done,est);storyUtter=u;speechSynthesis.speak(u);storyTimer=setTimeout(done,est+6000);return}catch(e){}}
  storyTimer=setTimeout(done,est)}
-VIEWS.historia=()=>{ctx.i=ctx.i||0;ctx.playing=ctx.playing===undefined?true:ctx.playing;const sc=STORY[ctx.i];if(!sc)return storyEnd();
+VIEWS.historia=()=>{ctx.i=ctx.i||0;ctx.playing=ctx.playing===undefined?true:ctx.playing;const sc=M.story[ctx.i];if(!sc)return storyEnd();
  const sky=sc.sky==='sun'?'<div class="sun"></div><div class="cloud">☁️</div><div class="cloud c2">☁️</div>':sc.sky==='moon'?'<div class="moon"></div>':'';
  return `<button class="back" data-go="home">← Sair da história</button>
  <div class="stack">
-  <div class="qhead"><span class="qnum">Cena ${ctx.i+1}/${STORY.length}</span><div class="qbar"><i style="width:${(ctx.i+1)/STORY.length*100}%"></i></div></div>
+  <div class="qhead"><span class="qnum">Cena ${ctx.i+1}/${M.story.length}</span><div class="qbar"><i style="width:${(ctx.i+1)/M.story.length*100}%"></i></div></div>
   <div class="stage ${sc.bg}" id="stage" role="img" aria-label="${esc(sc.label)}">${sky}
    ${sc.actors.map((a,k)=>`<span class="actor ${a.a||''} ${a.big?'big':''} ${a.small?'small':''}" style="left:${a.x};top:${a.y};animation-delay:${a.a==='float'||a.a==='walk'?'0s':(k*.18)+'s'}">${a.e}</span>`).join('')}
    ${sc.bubble?`<div class="bubble" style="left:${sc.bubble.x};top:${sc.bubble.y}">${esc(sc.bubble.t)}</div>`:''}
@@ -599,7 +827,7 @@ VIEWS.historia=()=>{ctx.i=ctx.i||0;ctx.playing=ctx.playing===undefined?true:ctx.
   <div class="row" style="justify-content:center"><button class="btn ghost sm" id="stNarr">🔊 Narração: ${S.narr?'ligada':'desligada'}</button></div>
   <p class="tiny" style="text-align:center">${'speechSynthesis' in window?'A voz é do próprio celular. Se não ouvir nada, aumente o volume ou toque em Continuar.':'Este navegador não tem voz: leia o texto de cada cena.'}</p>
  </div>`};
-VIEWS.historia_bind=()=>{const sc=STORY[ctx.i];if(!sc)return;const next=()=>{stopStory();ctx.i++;render()};
+VIEWS.historia_bind=()=>{const sc=M.story[ctx.i];if(!sc)return;const next=()=>{stopStory();ctx.i++;render()};
  const p=document.getElementById('stPrev'),n=document.getElementById('stNext'),pl=document.getElementById('stPlay'),nr=document.getElementById('stNarr');
  if(!pl)return;
  p.onclick=()=>{stopStory();ctx.i=Math.max(0,ctx.i-1);render()};n.onclick=next;
@@ -607,9 +835,9 @@ VIEWS.historia_bind=()=>{const sc=STORY[ctx.i];if(!sc)return;const next=()=>{sto
  nr.onclick=()=>{S.narr=!S.narr;save();stopStory();render()};
  document.getElementById('stage').onclick=next;
  if(ctx.playing)narrate(sc.txt,()=>{if(view==='historia'&&ctx.playing)next()})};
-function storyEnd(){stopStory();let bonus=0;if(!S.historiaVista){S.historiaVista=true;bonus=15;gainCoins(15);save();checkBadges();confetti();beep('win')}
+function storyEnd(){stopStory();let bonus=0;if(!R().historiaVista){R().historiaVista=true;bonus=15;gainCoins(15);save();checkBadges();confetti();beep('win')}
  return `<div class="card result"><div class="big">🎬</div><h2 class="h-lg">Fim da viagem!</h2><p class="muted" style="margin-top:6px">Você viu toda a matéria em 15 cenas.</p>${bonus?`<div class="gain"><span class="pill">🪙 +${bonus}</span><span class="pill">🎬 Viajante do tempo</span></div>`:''}
-  <div class="stack" style="margin-top:16px"><button class="btn green full" data-go="mundo" data-ctx='{"id":"m1"}'>Começar o Mundo 1 🌾</button><button class="btn full" data-go="historia">Assistir de novo</button><button class="btn ghost full" data-go="home">Voltar ao mapa</button></div></div>`}
+  <div class="stack" style="margin-top:16px"><button class="btn green full" data-go="mundo" data-ctx='${JSON.stringify({id:M.mundos[0].id})}'>Começar o Mundo 1 ${M.mundos[0].emoji}</button><button class="btn full" data-go="historia">Assistir de novo</button><button class="btn ghost full" data-go="home">Voltar ao mapa</button></div></div>`}
 
 VIEWS.mundo=()=>{const m=M.mundos.find(x=>x.id===ctx.id);const i=M.mundos.indexOf(m);const st=S.mundos[m.id]||{};return `
  <button class="back" data-go="home">← Mapa</button>
@@ -662,17 +890,17 @@ VIEWS.flash_bind=VIEWS.flashall_bind=VIEWS.flashdue_bind=()=>{const f=document.g
 
 /* lembrança livre: escrever tudo o que lembra, depois conferir */
 VIEWS.recall=()=>{ctx.fase=ctx.fase||'intro';
- if(ctx.fase==='intro')return `<button class="back" data-go="home">← Início</button><div class="card"><div class="eyebrow">Lembrança livre</div><h2 class="h-xl">🧠 Esvazie a memória</h2><p style="margin-top:8px">Em <b>90 segundos</b>, escreva (ou fale em voz alta e anote só palavras-chave) <b>tudo</b> o que você lembra sobre Feudalismo, sem olhar nada. Depois confira a lista de 16 ideias e marque o que lembrou.</p><p class="muted" style="margin-top:6px">Por que isso funciona: puxar da memória sem ajuda é o que mais fortalece a lembrança. Errar e conferir vale mais do que reler.</p><p class="muted" style="margin-top:6px">Melhor marca: <b>${S.recallBest||0}/16</b></p><button class="btn full" style="margin-top:14px" id="recallStart">Começar os 90 segundos</button></div>`;
+ if(ctx.fase==='intro')return `<button class="back" data-go="home">← Início</button><div class="card"><div class="eyebrow">Lembrança livre</div><h2 class="h-xl">🧠 Esvazie a memória</h2><p style="margin-top:8px">Em <b>90 segundos</b>, escreva (ou fale em voz alta e anote só palavras-chave) <b>tudo</b> o que você lembra sobre ${esc(M.titulo)}, sem olhar nada. Depois confira a lista de ${M.recall.terms.length} ideias e marque o que lembrou.</p><p class="muted" style="margin-top:6px">Por que isso funciona: puxar da memória sem ajuda é o que mais fortalece a lembrança. Errar e conferir vale mais do que reler.</p><p class="muted" style="margin-top:6px">Melhor marca: <b>${R().recallBest||0}/${M.recall.terms.length}</b></p><button class="btn full" style="margin-top:14px" id="recallStart">Começar os 90 segundos</button></div>`;
  if(ctx.fase==='escrevendo')return `<div class="stack"><div class="timer" id="timer">${ctx.left}s</div><div class="card"><div class="eyebrow">Escreva tudo o que lembra</div><textarea id="recallText" style="min-height:220px" placeholder="feudo, Idade Média, senhor feudal, ...">${esc(ctx.text||'')}</textarea><button class="btn green full" style="margin-top:10px" id="recallDone">Terminei</button></div></div>`;
- const txt=(ctx.text||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');ctx.marks=ctx.marks||RECALL_KEYS.map(ks=>ks.some(k=>txt.includes(k.normalize('NFD').replace(/[̀-ͯ]/g,''))));
+ const txt=(ctx.text||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');ctx.marks=ctx.marks||M.recall.keys.map(ks=>ks.some(k=>txt.includes(k.normalize('NFD').replace(/[̀-ͯ]/g,''))));
  const n=ctx.marks.filter(Boolean).length;
  return `<div class="stack"><div class="card"><div class="eyebrow">Confira</div><h2 class="h-lg">Marque o que você lembrou</h2><p class="muted" style="margin-top:4px">As que já estão marcadas apareceram no seu texto. Marque também o que lembrou de cabeça. Seja justa.</p></div>
-  ${RECALL_TERMS.map((t,i)=>`<button class="check ${ctx.marks[i]?'on':''}" data-mark="${i}"><span class="box">${ctx.marks[i]?'✓':''}</span><span class="grow"><span class="t">${esc(t)}</span></span></button>`).join('')}
-  <div class="card result"><p class="pct" id="recallScore">${n}/16</p><button class="btn full" id="recallFinish">Registrar resultado</button></div></div>`};
+  ${M.recall.terms.map((t,i)=>`<button class="check ${ctx.marks[i]?'on':''}" data-mark="${i}"><span class="box">${ctx.marks[i]?'✓':''}</span><span class="grow"><span class="t">${esc(t)}</span></span></button>`).join('')}
+  <div class="card result"><p class="pct" id="recallScore">${n}/${M.recall.terms.length}</p><button class="btn full" id="recallFinish">Registrar resultado</button></div></div>`};
 VIEWS.recall_bind=()=>{const s=document.getElementById('recallStart');if(s){s.onclick=()=>{ctx.fase='escrevendo';ctx.left=90;render();timerId=setInterval(()=>{ctx.left--;const t=document.getElementById('timer');const ta=document.getElementById('recallText');if(ta)ctx.text=ta.value;if(t){t.textContent=ctx.left+'s';if(ctx.left<=10)t.classList.add('low')}if(ctx.left<=0){stopTimer();ctx.fase='conferir';render()}},1000)};return}
  const d=document.getElementById('recallDone');if(d){d.onclick=()=>{ctx.text=document.getElementById('recallText').value;stopTimer();ctx.fase='conferir';render()};document.getElementById('recallText').focus();return}
  document.querySelectorAll('[data-mark]').forEach(b=>b.onclick=()=>{const i=+b.dataset.mark;ctx.marks[i]=!ctx.marks[i];render()});
- const f=document.getElementById('recallFinish');if(f)f.onclick=()=>{if(ctx.closed)return;ctx.closed=true;const n=ctx.marks.filter(Boolean).length;gainXP(n*3);S.recallBest=Math.max(S.recallBest||0,n);const bonus=n>=12?15:n>=8?8:3;gainCoins(bonus);save();checkBadges();if(n>=12){confetti();beep('win')}toast(`+${n*3} XP · 🪙 +${bonus}`);const faltou=RECALL_TERMS.filter((t,i)=>!ctx.marks[i]);document.getElementById('app').innerHTML=`<div class="card result"><div class="big">${n>=12?'🐘':n>=8?'💪':'📖'}</div><h2 class="h-lg">${n}/16 ideias lembradas</h2><p class="muted" style="margin-top:6px">${faltou.length?'Ficaram de fora: <b>'+esc(faltou.join(', '))+'</b>. Leia esses cartões e repita a lembrança livre daqui a 1 hora.':'Tudo lembrado! Repita amanhã cedo para confirmar.'}</p><div class="stack" style="margin-top:16px"><button class="btn full" data-go="recall">Fazer de novo</button><button class="btn ghost full" data-go="home">Voltar ao mapa</button></div></div>`}};
+ const f=document.getElementById('recallFinish');if(f)f.onclick=()=>{if(ctx.closed)return;ctx.closed=true;const n=ctx.marks.filter(Boolean).length;gainXP(n*3);R().recallBest=Math.max(R().recallBest||0,n);const bonus=n>=12?15:n>=8?8:3;gainCoins(bonus);save();checkBadges();if(n>=12){confetti();beep('win')}toast(`+${n*3} XP · 🪙 +${bonus}`);const faltou=M.recall.terms.filter((t,i)=>!ctx.marks[i]);document.getElementById('app').innerHTML=`<div class="card result"><div class="big">${n>=12?'🐘':n>=8?'💪':'📖'}</div><h2 class="h-lg">${n}/${M.recall.terms.length} ideias lembradas</h2><p class="muted" style="margin-top:6px">${faltou.length?'Ficaram de fora: <b>'+esc(faltou.join(', '))+'</b>. Leia esses cartões e repita a lembrança livre daqui a 1 hora.':'Tudo lembrado! Repita amanhã cedo para confirmar.'}</p><div class="stack" style="margin-top:16px"><button class="btn full" data-go="recall">Fazer de novo</button><button class="btn ghost full" data-go="home">Voltar ao mapa</button></div></div>`}};
 
 /* quiz engine (missões, chefão, baú, relâmpago) */
 function buildQuiz(){if(ctx.mode==='mundo'){const m=M.mundos.find(x=>x.id===ctx.id);return shuffle(m.quiz.map((q,i)=>({...q,id:m.id+'-'+i,mundo:m.id})))}
@@ -716,9 +944,9 @@ VIEWS.quiz_bind=()=>{const q=ctx.qs&&ctx.qs[ctx.i];if(!q)return;const card=docum
 function quizEnd(){stopTimer();const n=ctx.qs.length;const pct=n?Math.round(ctx.ok/n*100):0;let extra='',coinsBonus=0,msg='';
  if(ctx.mode==='mundo'&&!ctx.closed){ctx.closed=true;const st=S.mundos[ctx.id]||{best:0,stars:0,done:false};const stars=pct>=90?3:pct>=70?2:pct>=50?1:0;const passed=pct>=70;const first=passed&&!st.done;st.best=Math.max(st.best,pct);st.stars=Math.max(st.stars,stars);st.done=st.done||passed;S.mundos[ctx.id]=st;if(passed){coinsBonus=first?25:10;if(stars===3)coinsBonus+=5;gainCoins(coinsBonus);confetti();beep('win')}save();checkBadges();
   msg=passed?(first?'Mundo conquistado! O próximo foi liberado.':'Mundo revisado com sucesso!'):'Quase! Precisa de 70% para liberar o próximo. Releia a apostila e tente de novo: cada tentativa dá XP.'}
- if(ctx.mode==='boss'&&!ctx.closed){ctx.closed=true;S.boss.tentativas++;const first=pct>=70&&S.boss.best<70;S.boss.best=Math.max(S.boss.best,pct);if(pct>=70){coinsBonus=first?60:20;gainCoins(coinsBonus);confetti();beep('win')}save();checkBadges();msg=pct>=90?'Nota de Rainha! Você está pronta para a prova.':pct>=70?'Chefão vencido! Repasse o Baú e tente a nota 100.':'O dragão ainda está de pé. Veja os erros no Baú e volte: você consegue.'}
- if(ctx.mode==='relampago'&&!ctx.closed){ctx.closed=true;if(ctx.ok>S.flashRecord){S.flashRecord=ctx.ok;coinsBonus=15;gainCoins(15);confetti();beep('win');msg='Novo recorde! 🪙+15'}else msg=`Recorde atual: ${S.flashRecord}. Tente bater!`;save();checkBadges()}
- if(ctx.mode==='mista'&&!ctx.closed){ctx.closed=true;S.mistaBest=Math.max(S.mistaBest||0,pct);if(pct>=70){coinsBonus=10;gainCoins(10);beep('win')}save();msg=pct>=70?'Misturar os mundos é o treino mais parecido com a prova. Mandou bem!':'Misturado fica mais difícil, e é por isso que funciona. Revise o Baú e tente de novo.'}
+ if(ctx.mode==='boss'&&!ctx.closed){ctx.closed=true;R().boss.tentativas++;const first=pct>=70&&R().boss.best<70;R().boss.best=Math.max(R().boss.best,pct);if(pct>=70){coinsBonus=first?60:20;gainCoins(coinsBonus);confetti();beep('win')}save();checkBadges();msg=pct>=90?'Nota de Rainha! Você está pronta para a prova.':pct>=70?'Chefão vencido! Repasse o Baú e tente a nota 100.':'O dragão ainda está de pé. Veja os erros no Baú e volte: você consegue.'}
+ if(ctx.mode==='relampago'&&!ctx.closed){ctx.closed=true;if(ctx.ok>R().flashRecord){R().flashRecord=ctx.ok;coinsBonus=15;gainCoins(15);confetti();beep('win');msg='Novo recorde! 🪙+15'}else msg=`Recorde atual: ${R().flashRecord}. Tente bater!`;save();checkBadges()}
+ if(ctx.mode==='mista'&&!ctx.closed){ctx.closed=true;R().mistaBest=Math.max(R().mistaBest||0,pct);if(pct>=70){coinsBonus=10;gainCoins(10);beep('win')}save();msg=pct>=70?'Misturar os mundos é o treino mais parecido com a prova. Mandou bem!':'Misturado fica mais difícil, e é por isso que funciona. Revise o Baú e tente de novo.'}
  if(ctx.mode==='bau'&&!ctx.closed){ctx.closed=true;if(Object.keys(S.erros).length===0){S.bauLimpo=true;coinsBonus=20;gainCoins(20);confetti();beep('win');msg='Baú limpo! Nenhum erro pendente. 🪙+20'}else msg=`Ainda restam ${Object.keys(S.erros).length} questões no Baú. Acerte cada uma duas vezes para sumir.`;save();checkBadges()}
  const stars=ctx.mode==='mundo'?(pct>=90?3:pct>=70?2:pct>=50?1:0):null;
  return `<div class="card result"><div class="big">${pct>=70?'🏆':pct>=50?'💪':'📖'}</div><h2 class="h-lg">${ctx.mode==='relampago'?'Tempo esgotado!':'Resultado'}</h2>
@@ -741,11 +969,11 @@ VIEWS.boss=()=>{if(!allDone())return VIEWS.home();return `
  <button class="back" data-go="home">← Mapa</button>
  <div class="card" style="border:3px solid var(--gold)"><div class="eyebrow">Chefão</div><h2 class="h-xl">🐉 A Prova Final</h2>
   <p style="margin-top:8px">É a prova de treino no formato da prova de verdade: <b>10 de múltipla escolha, 5 de verdadeiro ou falso e 5 para responder</b>. Nas 5 últimas você escreve (ou pensa) a resposta, confere com a resposta esperada e se corrige com honestidade.</p>
-  <ul style="margin:10px 0 0;padding-left:20px"><li>Vença com <b>70%</b> ou mais: <b>🪙 +60</b> na primeira vez.</li><li>Nota 100: conquista 💯.</li><li>Tentativas até agora: ${S.boss.tentativas}. Melhor nota: ${S.boss.best}%.</li></ul>
+  <ul style="margin:10px 0 0;padding-left:20px"><li>Vença com <b>70%</b> ou mais: <b>🪙 +60</b> na primeira vez.</li><li>Nota 100: conquista 💯.</li><li>Tentativas até agora: ${R().boss.tentativas}. Melhor nota: ${R().boss.best}%.</li></ul>
   <button class="btn full" style="margin-top:16px" data-go="quiz" data-ctx='{"mode":"boss"}'>Começar a Prova Final</button></div>`};
 VIEWS.relampago=()=>`
  <button class="back" data-go="home">← Mapa</button>
- <div class="card"><div class="eyebrow">Desafio</div><h2 class="h-xl">⚡ Relâmpago</h2><p style="margin-top:8px">60 segundos. Quantas você acerta? Perguntas de todos os mundos, embaralhadas. Cada acerto vale 5 XP; novo recorde vale 🪙+15.</p><p class="muted" style="margin-top:6px">Recorde atual: <b>${S.flashRecord}</b></p>
+ <div class="card"><div class="eyebrow">Desafio</div><h2 class="h-xl">⚡ Relâmpago</h2><p style="margin-top:8px">60 segundos. Quantas você acerta? Perguntas de todos os mundos, embaralhadas. Cada acerto vale 5 XP; novo recorde vale 🪙+15.</p><p class="muted" style="margin-top:6px">Recorde atual: <b>${R().flashRecord}</b></p>
   <button class="btn full" style="margin-top:16px" data-go="quiz" data-ctx='{"mode":"relampago"}'>Valendo!</button></div>`;
 VIEWS.bau=()=>{const n=Object.keys(S.erros).length;const all=allQuiz();const list=all.filter(q=>S.erros[q.id]);return `
  <div class="stack">
@@ -770,10 +998,10 @@ VIEWS.plano=()=>{const d=daysToExam();const itens=d<=1?[
  return `<div class="stack">
   <div class="card"><div class="eyebrow">Plano de estudo</div><h2 class="h-xl">📅 ${d===0?'Prova hoje':d===1?'Prova amanhã':d<0?'Prova já foi':`Faltam ${d} dias`}</h2>
    <p style="margin-top:8px">Marque cada etapa feita. Cada etapa concluída vale <b>🪙 +5</b>.</p></div>
-  ${itens.map(([id,t,s])=>`<button class="check ${S.plano[id]?'on':''}" data-plan="${id}"><span class="box">${S.plano[id]?'✓':''}</span><span class="grow"><span class="t">${t}</span><br><span class="s">${s}</span></span></button>`).join('')}
+  ${itens.map(([id,t,s])=>`<button class="check ${R().plano[id]?'on':''}" data-plan="${id}"><span class="box">${R().plano[id]?'✓':''}</span><span class="grow"><span class="t">${t}</span><br><span class="s">${s}</span></span></button>`).join('')}
   <div class="card dark"><div class="eyebrow">Por que assim?</div><p style="font-size:14px;margin-top:6px">Estudar em blocos curtos, <b>responder perguntas</b> em vez de só reler, <b>revisar espaçado</b> (um pouco depois, não logo em seguida), <b>misturar os assuntos</b>, <b>explicar o porquê</b> e <b>dormir</b> são o que a ciência da aprendizagem mostra que mais faz a nota subir.</p></div>
  </div>`};
-VIEWS.plano_bind=()=>{document.querySelectorAll('[data-plan]').forEach(b=>b.onclick=()=>{const id=b.dataset.plan;if(S.plano[id]){S.plano[id]=false}else{S.plano[id]=true;gainCoins(5);beep('ok');toast('🪙 +5 por cumprir o plano!')}save();render()})};
+VIEWS.plano_bind=()=>{document.querySelectorAll('[data-plan]').forEach(b=>b.onclick=()=>{const id=b.dataset.plan;if(R().plano[id]){R().plano[id]=false}else{R().plano[id]=true;gainCoins(5);beep('ok');toast('🪙 +5 por cumprir o plano!')}save();render()})};
 VIEWS.tesouro=()=>`<div class="stack">
   <div class="card"><div class="eyebrow">Tesouro</div><h2 class="h-xl">💎 ${S.moedas} moedas</h2><p style="margin-top:8px">Moedas se ganham acertando questões, vencendo missões, cumprindo o plano e batendo recordes. Troque por prêmios combinados com a família. Quando resgatar, mostre esta tela para o responsável.</p></div>
   ${S.recompensas.map((r,i)=>`<div class="reward ${r.resgatada?'got':''}"><div class="grow"><input id="rw${i}" value="${esc(r.nome)}" aria-label="Nome do prêmio" ${r.resgatada?'disabled':''}><div class="tiny" style="color:var(--card-muted)">${r.resgatada?'✅ Resgatado em '+r.quando:'Toque no texto para o responsável ajustar o prêmio'}</div></div><div class="cost">🪙 ${r.custo}</div><button class="btn sm ${S.moedas>=r.custo&&!r.resgatada?'green':''}" data-redeem="${i}" ${S.moedas>=r.custo&&!r.resgatada?'':'disabled'}>${r.resgatada?'Feito':'Resgatar'}</button></div>`).join('')}
@@ -788,31 +1016,28 @@ VIEWS.tesouro_bind=()=>{S.recompensas.forEach((r,i)=>{const inp=document.getElem
 VIEWS.pai=()=>{const rows=M.mundos.map(m=>{const s=S.stats[m.id]||{c:0,t:0};const st=S.mundos[m.id]||{};return {m,s,st,pct:s.t?Math.round(s.c/s.t*100):null}});const weakest=rows.filter(r=>r.pct!==null).sort((a,b)=>a.pct-b.pct)[0];const min=Math.round(S.segundos/60);const errs=allQuiz().filter(q=>S.erros[q.id]);
  return `<div class="stack">
   <div class="card"><div class="eyebrow">Relatório para o responsável</div><h2 class="h-xl">📊 Como a ${esc(S.nome)} está</h2>
-   <div class="row" style="margin-top:10px;gap:8px"><span class="badge">⏱ ${min} min estudados</span><span class="badge">✨ ${S.xp} XP</span><span class="badge">🔥 ${S.streak} dia(s) seguidos</span><span class="badge">🐉 Prova Final: ${S.boss.best?S.boss.best+'%':'não feita'}</span></div></div>
+   <div class="row" style="margin-top:10px;gap:8px"><span class="badge">⏱ ${min} min estudados</span><span class="badge">✨ ${S.xp} XP</span><span class="badge">🔥 ${S.streak} dia(s) seguidos</span><span class="badge">🐉 Prova Final: ${R().boss.best?R().boss.best+'%':'não feita'}</span></div></div>
   <div class="card"><div class="eyebrow">Acertos por mundo</div><table style="margin-top:8px"><thead><tr><th>Mundo</th><th>Acertos</th><th style="width:36%">Taxa</th></tr></thead><tbody>
    ${rows.map(r=>`<tr><td><b>${r.m.emoji} ${esc(r.m.nome)}</b><br><span class="tiny" style="color:var(--card-muted)">${r.st.done?'concluído '+'⭐'.repeat(r.st.stars):'não concluído'}</span></td><td>${r.s.c}/${r.s.t}</td><td>${r.pct===null?'<span class="tiny">sem dados</span>':`<div class="bar"><i style="width:${r.pct}%"></i></div><span class="tiny" style="color:var(--card-muted)">${r.pct}%</span>`}</td></tr>`).join('')}
   </tbody></table></div>
   <div class="card"><div class="eyebrow">Onde ajudar</div>${weakest?`<p style="margin-top:6px">O ponto mais fraco até agora é <b>${esc(weakest.m.nome)}</b> (${weakest.pct}% de acerto). Sugestão: peça para ela explicar em voz alta: <i>${esc(weakest.m.sub)}</i>.</p>`:'<p style="margin-top:6px">Ainda sem dados. Depois da primeira missão, aqui aparece o ponto mais fraco e o que perguntar para ela.</p>'}
    ${errs.length?`<p style="margin-top:10px;font-weight:800">Questões que ela ainda erra (${errs.length}):</p><ul style="margin:6px 0 0;padding-left:18px;font-size:14px">${errs.slice(0,8).map(q=>`<li>${esc(q.q)}</li>`).join('')}${errs.length>8?`<li>... e mais ${errs.length-8}</li>`:''}</ul>`:''}</div>
   <div class="card dark"><div class="eyebrow">Técnicas de memorização que o app usa</div><table style="margin-top:8px;font-size:13px"><tr><td><b>Lembrar ativamente</b></td><td>flashcards, missões, lembrança livre</td></tr><tr><td><b>Repetição espaçada</b></td><td>caixas de Leitner: 10 min → 1 h → 1 dia → 4 dias → 10 dias</td></tr><tr><td><b>Intercalar assuntos</b></td><td>missão mista, relâmpago, prova final</td></tr><tr><td><b>Explicar o porquê</b></td><td>botão "por quê?" em cada cartão</td></tr><tr><td><b>Mnemônicos</b></td><td>dica para decorar em cada cartão</td></tr><tr><td><b>Dupla codificação</b></td><td>história animada + mapa mental</td></tr><tr><td><b>Corrigir o erro na hora</b></td><td>explicação em toda questão; Baú de Revisão</td></tr><tr><td><b>Ensinar alguém</b></td><td>plano: explicar em voz alta no jantar</td></tr><tr><td><b>Sono e pausas</b></td><td>plano de estudo</td></tr></table>
-   <p class="tiny" style="margin-top:8px">Lembrança livre: melhor marca ${S.recallBest||0}/16. Cartões na fila espaçada: ${Object.keys(S.leitner||{}).length}, vencidos agora: ${dueCards().length}.</p></div>
-  <div class="card dark"><div class="eyebrow">Perguntas para fazer a ela no jantar</div><ol style="margin:8px 0 0;padding-left:20px;font-size:14px;line-height:1.5"><li>Quais são os três estamentos e o que cada um fazia?</li><li>Qual a diferença entre corveia e banalidade?</li><li>Quem era o suserano e quem era o vassalo?</li><li>Por que o servo não era escravo, mas também não era livre?</li><li>Qual a diferença entre clero regular e clero secular?</li></ol></div>
+   <p class="tiny" style="margin-top:8px">Lembrança livre: melhor marca ${R().recallBest||0}/${M.recall.terms.length}. Cartões na fila espaçada: ${Object.keys(S.leitner||{}).length}, vencidos agora: ${dueCards().length}.</p></div>
+  <div class="card dark"><div class="eyebrow">Perguntas para fazer a ela no jantar (${esc(M.materia)})</div><ol style="margin:8px 0 0;padding-left:20px;font-size:14px;line-height:1.5">${M.jantar.map(q=>`<li>${esc(q)}</li>`).join('')}</ol></div>
   <div class="card dark"><div class="eyebrow">Ajustes</div><div class="row" style="margin-top:8px"><button class="btn ghost sm" id="resetAll">Zerar todo o progresso</button></div><p class="tiny" style="margin-top:6px">O progresso fica salvo neste celular/navegador. Se trocar de aparelho, começa do zero.</p></div>
  </div>`};
 VIEWS.pai_bind=()=>{const b=document.getElementById('resetAll');let armed=false;b.onclick=()=>{if(!armed){armed=true;b.textContent='Tem certeza? Toque de novo para zerar';b.classList.add('ruby');return}S=fresh();save();go('home');toast('Progresso zerado.')}};
 VIEWS.mapa=()=>`<button class="back" data-go="home">← Mapa</button>
  <div class="card dark" style="margin-bottom:12px"><div class="row"><div class="grow"><b>Modo teste</b><div class="tiny">Esconde as ideias. Diga em voz alta o que vem em cada ramo e toque para conferir.</div></div><button class="btn sm ${ctx.teste?'green':'ghost'}" id="mapaTeste">${ctx.teste?'Ligado':'Ligar'}</button></div></div>
  <div class="mind ${ctx.teste?'teste':''}">
-  <div class="center">🏰 FEUDALISMO<br><span style="font-size:14px;font-weight:600">organização da sociedade na Idade Média · vida no campo, nos feudos</span></div>
-  <div class="branch" style="background:#1f8a5a"><h3>🌾 O feudo e a economia</h3><ul><li>Feudo = grande propriedade de terra</li><li>Agricultura (principal) + pecuária</li><li>Produção para o próprio consumo</li><li>Senhor feudal: nobre dono da terra, cobra impostos</li><li>Servos: trabalham a terra, não são escravos, não são livres</li></ul></div>
-  <div class="branch" style="background:#6d3fd6"><h3>⛪ Igreja e nobres</h3><ul><li>Igreja Católica: religião, cultura, educação, costumes, vida social</li><li>Clero regular: monges e freiras, mosteiros, regras</li><li>Clero secular: padres e bispos, junto ao povo</li><li>Suserano concede a terra · Vassalo recebe e jura fidelidade (entre nobres)</li></ul></div>
-  <div class="branch" style="background:#1d8fb0"><h3>👥 Três estamentos</h3><ul><li>Clero: rezar</li><li>Nobreza (reis, senhores, guerreiros): guerrear e administrar</li><li>Camponeses (servos, vilões): trabalhar</li><li>Vilões = livres · Servos da gleba = presos à terra</li></ul></div>
-  <div class="branch" style="background:#c96a12"><h3>⚙️ Obrigações dos servos</h3><ul><li>Corveia = trabalho obrigatório nas terras do senhor (dias da semana)</li><li>Banalidade = taxa para usar moinho, forno, prensa, arado</li></ul></div>
+  <div class="center">${esc(M.mapa.centro)}<br><span style="font-size:14px;font-weight:600">${esc(M.mapa.sub)}</span></div>
+  ${M.mapa.ramos.map(r=>`<div class="branch" style="background:${r.cor}"><h3>${esc(r.t)}</h3><ul>${r.itens.map(i=>`<li>${esc(i)}</li>`).join('')}</ul></div>`).join('')}
  </div>`;
 VIEWS.mapa_bind=()=>{document.getElementById('mapaTeste').onclick=()=>{ctx.teste=!ctx.teste;render()};document.querySelectorAll('.mind.teste li').forEach(li=>li.onclick=()=>{li.classList.add('show');gainXP(1)})};
 VIEWS.resumo=()=>`<button class="back" data-go="home">← Mapa</button>
- <div class="card"><div class="eyebrow">Resumo ultra-rápido</div><h2 class="h-lg">📜 13 linhas para decorar</h2><table style="margin-top:10px">${M.resumo.map(([k,v])=>`<tr><td style="font-weight:800;width:42%">${esc(k)}</td><td>${esc(v)}</td></tr>`).join('')}</table>
-  <div class="dica" style="margin-top:14px"><b>Palavras que precisam estar na ponta da língua:</b> feudalismo, senhor feudal, servo, Igreja Católica, suserania e vassalagem, clero, nobreza, camponeses, corveia, banalidade, vilões, servos da gleba.</div>
+ <div class="card"><div class="eyebrow">Resumo ultra-rápido · ${esc(M.materia)}</div><h2 class="h-lg">📜 ${M.resumo.length} linhas para decorar</h2><table style="margin-top:10px">${M.resumo.map(([k,v])=>`<tr><td style="font-weight:800;width:42%">${esc(k)}</td><td>${esc(v)}</td></tr>`).join('')}</table>
+  <div class="dica" style="margin-top:14px"><b>Palavras que precisam estar na ponta da língua:</b> ${esc(M.palavras)}.</div>
   <button class="btn full" style="margin-top:14px" data-go="flashall">Testar com flashcards 🃏</button></div>`;
 
 /* código de acesso (guardado embaralhado; o celular lembra depois da primeira vez) */
