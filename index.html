@@ -628,6 +628,166 @@ const MATERIAS = [{
    {bg:'night', sky:'moon', actors:[{e:'🧒',x:'50%',y:'56%',a:'pop',big:1},{e:'🏆',x:'22%',y:'36%',a:'float'},{e:'🌍',x:'78%',y:'32%',a:'float',small:1},{e:'⭐',x:'16%',y:'72%',a:'float',small:1}], label:'Viagem concluída!',
     txt:'Você viu tudo: as três atividades do campo, desmatamento, erosão e assoreamento, mata ciliar, as Unidades de Conservação, a cidade com poluição, ilha de calor, alagamentos e deslizamentos, e as soluções. Agora é com você, Helena: vá conquistar o Mundo 1!'}
   ]
+},
+/* ===================== ARTE — Renascimento, valorização dos artistas e dança renascentista =====================
+   Fonte: revisão escolar (duas fotos do caderno) organizada em material de estudo em 30/11/2026. */
+{
+  id:'arte-renascimento', materia:'Arte', titulo:'Renascimento e dança', prova:'2026-12-01', emoji:'🎨',
+  resumo:[
+    ['Renascimento','movimento cultural e artístico que valorizou beleza, criatividade e reconhecimento dos artistas'],['Inspiração','cultura grega e romana (greco-romana)'],
+    ['Antes do Renascimento','artistas anônimos, trabalho coletivo, oficinas, obras por encomenda'],['Com o Renascimento','reconhecimento individual, criatividade, prestígio social, valor estético e artístico'],
+    ['Proporção','relação adequada entre os tamanhos das partes'],['Equilíbrio','distribuição equilibrada dos elementos'],['Harmonia','combinação agradável entre as partes'],['Simetria','correspondência entre os lados'],
+    ['Danças populares','do povo, pela tradição, festas, movimentos espontâneos'],['Danças de corte','da nobreza, palácios e festas reais, movimentos ensaiados, técnica, prestígio'],
+    ['Mestres da dança','ensinavam, criavam, registravam e orientavam as danças'],['Pavana','dança de corte elegante e solene: ritmo lento, passos organizados, movimentos suaves, em pares, cerimônias da nobreza']
+  ],
+  mundos:[
+  {id:'a1', nome:'Os Artistas', emoji:'🖌️', cor:'#ff5d73', sub:'O que foi o Renascimento e como os artistas passaram a ser reconhecidos',
+   cards:[
+    {t:'1. O que foi o Renascimento?', txt:'O Renascimento foi um <span class="hl">movimento cultural e artístico</span> que valorizou a <b>beleza</b>, a <b>criatividade</b> e o <b>reconhecimento individual dos artistas</b>, recuperando elementos da <b>cultura grega e romana</b>.', dica:'<b>Re-nascimento</b> = a cultura grega e romana "nasceu de novo". Três palavras: <b>beleza, criatividade, reconhecimento</b>.', pq:['Por que o nome é "Renascimento"?','Porque os artistas foram buscar de novo as ideias da Grécia e de Roma antigas, que estavam esquecidas. Era como se aquela cultura renascesse.']},
+    {t:'2. Antes do Renascimento', txt:'Antes, os artistas eram <span class="hl">frequentemente anônimos</span>: ninguém sabia quem tinha feito a obra. O trabalho era <b>coletivo</b>, feito em <b>oficinas</b>, e as obras eram produzidas <b>por encomenda</b>.', dica:'Antes = <b>anônimo, coletivo, oficina, encomenda</b>. O artista era só um trabalhador sem nome.', pq:['Por que os artistas eram anônimos?','Porque a obra era vista como trabalho da oficina, feita em grupo para quem encomendava. O nome de quem pintou não importava.']},
+    {t:'3. Com o Renascimento', txt:'A grande mudança foi a <span class="hl">maneira como os artistas eram reconhecidos</span>: passaram a ter <b>reconhecimento individual</b>, <b>valorização da criatividade</b>, <b>prestígio social</b> e <b>valorização estética e artística</b> das obras.', lista:['anônimos → <b>reconhecimento individual</b>','trabalho coletivo → <b>valorização da criatividade</b>','oficinas → <b>prestígio social</b>','obras por encomenda → <b>valorização estética e artística</b>'], dica:'Depois = <b>reconhecido, criativo, prestigiado, valorizado</b>. A prova adora essa tabela "antes x depois".', pq:['O que muda na vida do artista com o reconhecimento?','Ele passa a assinar a obra, a ser procurado pelo seu talento e a ter prestígio na sociedade: vira uma pessoa importante, não um trabalhador sem nome.']}
+   ],
+   flash:[
+    ['O que foi o Renascimento?','Movimento cultural e artístico que valorizou a beleza, a criatividade e o reconhecimento individual dos artistas.'],
+    ['De onde o Renascimento recuperou elementos?','Da cultura grega e romana.'],
+    ['Como eram os artistas antes do Renascimento?','Frequentemente anônimos, com trabalho coletivo, em oficinas, obras por encomenda.'],
+    ['O que mudou com o Renascimento?','Reconhecimento individual, valorização da criatividade, prestígio social e valorização estética e artística.'],
+    ['Qual foi a principal mudança do período?','A maneira como os artistas eram reconhecidos pela sociedade.'],
+    ['Antes do Renascimento, onde os artistas trabalhavam?','Em oficinas, de forma coletiva.']
+   ],
+   quiz:[
+    {type:'mc', q:'O Renascimento foi um movimento cultural e artístico que valorizou:', opts:['a guerra e a conquista','a beleza, a criatividade e o reconhecimento individual dos artistas','o trabalho anônimo nas oficinas','a produção apenas por encomenda'], a:1, why:'Beleza, criatividade e reconhecimento individual dos artistas.'},
+    {type:'mc', q:'O Renascimento recuperou elementos de qual cultura?', opts:['egípcia e chinesa','grega e romana','medieval e árabe','indígena e africana'], a:1, why:'Cultura grega e romana (greco-romana).'},
+    {type:'vf', q:'Antes do Renascimento, os artistas eram frequentemente anônimos.', a:true, why:'Verdadeiro. Ninguém sabia quem tinha feito a obra.'},
+    {type:'mc', q:'Antes do Renascimento, o trabalho dos artistas era:', opts:['individual e assinado','coletivo, em oficinas','feito só por nobres','reconhecido com prestígio'], a:1, why:'Trabalho coletivo, em oficinas, por encomenda.'},
+    {type:'mc', q:'Com o Renascimento, os artistas passaram a ter:', opts:['reconhecimento individual e prestígio social','menos liberdade para criar','obrigação de permanecer anônimos','trabalho apenas coletivo'], a:0, why:'Reconhecimento individual, criatividade valorizada, prestígio social.'},
+    {type:'vf', q:'Com o Renascimento, as obras passaram a ser valorizadas pelo seu valor estético e artístico.', a:true, why:'Verdadeiro. Antes eram vistas como produto de encomenda.'},
+    {type:'match', q:'Ligue "antes" e "depois" do Renascimento.', pairs:[['Artistas anônimos','reconhecimento individual'],['Trabalho coletivo','valorização da criatividade'],['Trabalho em oficinas','prestígio social'],['Obras por encomenda','valorização estética e artística']], why:'Cada item do "antes" tem o seu par no "depois".'},
+    {type:'mc', q:'Qual foi uma das principais mudanças do Renascimento?', opts:['a maneira como os artistas eram reconhecidos pela sociedade','o fim da pintura','a proibição da dança','o abandono da beleza'], a:0, why:'A principal mudança foi o reconhecimento dos artistas.'},
+    {type:'mc', q:'Complete: "Antes do Renascimento, as obras eram produzidas por ______; depois, passaram a ter valorização ______."', opts:['nobres / militar','encomenda / estética e artística','reis / religiosa','crianças / comercial'], a:1, why:'Por encomenda → valorização estética e artística.'},
+    {type:'mc', q:'Quem sou eu? "Pinto numa oficina com outros, ninguém sabe meu nome e só faço o que encomendam."', opts:['artista do Renascimento','artista antes do Renascimento','mestre da dança','nobre da corte'], a:1, why:'Anônimo, coletivo, oficina, encomenda = antes do Renascimento.'},
+    {type:'vf', q:'O Renascimento desvalorizou a criatividade dos artistas.', a:false, why:'Falso. Valorizou a criatividade.'}
+   ]},
+  {id:'a2', nome:'O Ideal de Beleza', emoji:'🏛️', cor:'#ffc53d', sub:'Proporção, equilíbrio, harmonia e simetria',
+   cards:[
+    {t:'4. A inspiração greco-romana', txt:'Os artistas buscavam inspiração na <span class="hl">cultura greco-romana</span> (Grécia e Roma antigas) e valorizavam <b>quatro características</b> fundamentais de beleza.', dica:'As quatro: <b>P</b>roporção, <b>E</b>quilíbrio, <b>H</b>armonia, <b>S</b>imetria. Frase para lembrar: "<b>P</b>intar <b>É</b> <b>H</b>armonizar <b>S</b>empre".', pq:['Por que buscar inspiração em gregos e romanos?','Porque as obras deles eram vistas como o modelo de beleza perfeita: corpos proporcionais, templos equilibrados e simétricos.']},
+    {t:'5. Proporção e equilíbrio', txt:'<b>Proporção</b>: <span class="hl">relação adequada entre os tamanhos das partes</span> de uma obra (nada grande demais nem pequeno demais).<br><b>Equilíbrio</b>: <span class="hl">distribuição equilibrada dos elementos</span> (nada pesado só de um lado).', dica:'Proporção fala de <b>tamanho</b>; equilíbrio fala de <b>distribuição</b>.', pq:['Qual a diferença entre proporção e equilíbrio?','Proporção é sobre o tamanho de cada parte em relação às outras (uma cabeça do tamanho certo para o corpo). Equilíbrio é sobre onde as coisas ficam na obra, para não pesar de um lado só.']},
+    {t:'6. Harmonia e simetria', txt:'<b>Harmonia</b>: <span class="hl">combinação agradável entre as partes</span> (tudo combina).<br><b>Simetria</b>: <span class="hl">correspondência entre os lados</span> de uma composição (um lado espelha o outro).', dica:'Harmonia = <b>combina</b>; simetria = <b>espelho</b>. Dobre uma folha ao meio: se os lados coincidem, é simetria.', pq:['Por que a simetria era tão valorizada?','Porque os templos gregos e romanos eram simétricos, e os artistas do Renascimento consideravam isso o sinal da ordem e da perfeição.']}
+   ],
+   flash:[
+    ['Quais são as quatro características do ideal de beleza renascentista?','Proporção, equilíbrio, harmonia e simetria.'],
+    ['O que é proporção?','Relação adequada entre os tamanhos das partes de uma obra.'],
+    ['O que é equilíbrio?','Distribuição equilibrada dos elementos.'],
+    ['O que é harmonia?','Combinação agradável entre as partes.'],
+    ['O que é simetria?','Correspondência entre os lados de uma composição.'],
+    ['Em que cultura os artistas buscavam inspiração?','Na cultura greco-romana.']
+   ],
+   quiz:[
+    {type:'mc', q:'Quais são as quatro características do ideal de beleza renascentista?', opts:['força, velocidade, cor e brilho','proporção, equilíbrio, harmonia e simetria','sombra, luz, tinta e tela','ritmo, passo, par e palácio'], a:1, why:'Proporção, equilíbrio, harmonia e simetria.'},
+    {type:'mc', q:'Relação adequada entre os tamanhos das partes de uma obra é:', opts:['simetria','harmonia','proporção','equilíbrio'], a:2, why:'Proporção = tamanhos das partes.'},
+    {type:'mc', q:'Distribuição equilibrada dos elementos é:', opts:['equilíbrio','proporção','simetria','pavana'], a:0, why:'Equilíbrio = distribuição dos elementos.'},
+    {type:'mc', q:'Combinação agradável entre as partes é:', opts:['simetria','harmonia','proporção','encomenda'], a:1, why:'Harmonia = combinação agradável.'},
+    {type:'mc', q:'Correspondência entre os lados de uma composição é:', opts:['harmonia','equilíbrio','simetria','proporção'], a:2, why:'Simetria = um lado corresponde ao outro.'},
+    {type:'vf', q:'Os artistas do Renascimento buscavam inspiração na cultura greco-romana.', a:true, why:'Verdadeiro.'},
+    {type:'match', q:'Ligue cada característica ao seu significado.', pairs:[['Proporção','tamanhos das partes'],['Equilíbrio','distribuição dos elementos'],['Harmonia','combinação agradável'],['Simetria','correspondência entre os lados']], why:'As quatro definições do ideal de beleza.'},
+    {type:'mc', q:'Quem sou eu? "Se você dobrar a obra ao meio, um lado corresponde ao outro."', opts:['proporção','simetria','harmonia','ritmo'], a:1, why:'Simetria.'},
+    {type:'mc', q:'Complete: "Harmonia é a combinação ______ entre as partes."', opts:['agradável','grande','rápida','lenta'], a:0, why:'Combinação agradável.'},
+    {type:'vf', q:'Proporção e equilíbrio são a mesma coisa.', a:false, why:'Falso. Proporção é sobre tamanhos; equilíbrio é sobre distribuição.'}
+   ]},
+  {id:'a3', nome:'A Dança', emoji:'💃', cor:'#8b5cf6', sub:'Danças populares, danças de corte, mestres da dança e a pavana',
+   cards:[
+    {t:'7. Danças populares', txt:'Praticadas pelo <span class="hl">povo</span> e transmitidas pela <b>tradição</b>. Aconteciam em <b>festas e celebrações</b>, com movimentos <b>espontâneos</b>.', dica:'Popular = <b>povo, tradição, festa, espontâneo</b> (cada um dança do seu jeito).', pq:['Por que os movimentos eram espontâneos?','Porque ninguém ensinava passo por passo: as pessoas aprendiam vendo os mais velhos nas festas e dançavam como sentiam.']},
+    {t:'8. Danças de corte', txt:'Praticadas pela <span class="hl">nobreza</span>, em <b>palácios e festas reais</b>. Tinham movimentos <b>ensaiados e organizados</b>, exigiam <b>técnica</b> e davam <b>prestígio</b>.', dica:'Corte = <b>nobreza, palácio, ensaiado, técnica, prestígio</b>. O contrário da popular.', pq:['Por que a dança de corte dava prestígio?','Porque dançar bem, com os passos certos, mostrava que a pessoa era educada e pertencia à nobreza. Era quase uma prova de posição social.']},
+    {t:'9. Os mestres da dança', txt:'Profissionais responsáveis por <span class="hl">ensinar, criar, registrar e orientar</span> as danças. Ajudavam a organizar os movimentos e os passos dos dançarinos.', dica:'Mestre da dança faz 4 coisas: <b>ensina, cria, registra, orienta</b>.', pq:['Por que era preciso um mestre?','Porque as danças de corte tinham passos complicados e ensaiados; alguém precisava criar, anotar e ensinar esses passos aos nobres.']},
+    {t:'10. A pavana', txt:'A pavana era uma <span class="hl">dança de corte elegante e solene</span>, praticada pela nobreza em cerimônias. Características:', lista:['ritmo <b>lento e cadenciado</b>;','passos <b>organizados</b>;','movimentos <b>suaves</b>;','dançada <b>em pares</b>;','presente em <b>cerimônias da nobreza</b>.'], dica:'<b>Pavana = pares + palácio + passos lentos.</b> Se a questão falar em dança lenta e solene da nobreza, é pavana.', pq:['Por que a pavana era lenta?','Porque era uma dança de cerimônia: servia para os nobres desfilarem com elegância, mostrando as roupas e a postura, não para pular.']}
+   ],
+   flash:[
+    ['Quem praticava as danças populares e como eram?','O povo, pela tradição, em festas, com movimentos espontâneos.'],
+    ['Quem praticava as danças de corte e como eram?','A nobreza, em palácios e festas reais, com movimentos ensaiados, técnica e prestígio.'],
+    ['O que faziam os mestres da dança?','Ensinavam, criavam, registravam e orientavam as danças.'],
+    ['O que era a pavana?','Uma dança de corte elegante e solene, praticada pela nobreza em cerimônias.'],
+    ['Cite três características da pavana.','Ritmo lento e cadenciado, passos organizados, movimentos suaves, dançada em pares, em cerimônias.'],
+    ['Dica para lembrar a pavana?','Pares + palácio + passos lentos.'],
+    ['Quais eram os dois tipos de dança do Renascimento?','Danças populares e danças de corte.']
+   ],
+   quiz:[
+    {type:'mc', q:'As danças populares do Renascimento eram:', opts:['praticadas pela nobreza em palácios','praticadas pelo povo, em festas, com movimentos espontâneos','ensaiadas por mestres da dança','dançadas só em cerimônias'], a:1, why:'Povo, tradição, festas, espontâneas.'},
+    {type:'mc', q:'As danças de corte eram praticadas:', opts:['pelo povo nas ruas','pela nobreza, em palácios e festas reais','só por crianças','por camponeses nas colheitas'], a:1, why:'Nobreza, palácios e festas reais.'},
+    {type:'vf', q:'As danças de corte tinham movimentos espontâneos, sem ensaio.', a:false, why:'Falso. Eram ensaiadas e organizadas, exigiam técnica.'},
+    {type:'mc', q:'Os mestres da dança eram responsáveis por:', opts:['cobrar impostos','ensinar, criar, registrar e orientar as danças','pintar os palácios','construir os teatros'], a:1, why:'Ensinar, criar, registrar e orientar.'},
+    {type:'mc', q:'A pavana era:', opts:['uma dança popular rápida','uma dança de corte elegante e solene','uma pintura famosa','uma oficina de artistas'], a:1, why:'Dança de corte, elegante e solene, da nobreza.'},
+    {type:'mc', q:'Qual destas NÃO é característica da pavana?', opts:['ritmo lento e cadenciado','dançada em pares','movimentos suaves','movimentos rápidos e espontâneos'], a:3, why:'A pavana é lenta, suave e organizada.'},
+    {type:'vf', q:'A pavana era dançada em pares, em cerimônias da nobreza.', a:true, why:'Verdadeiro.'},
+    {type:'match', q:'Ligue cada ideia ao seu grupo.', pairs:[['Danças populares','povo, festas, espontâneas'],['Danças de corte','nobreza, palácios, ensaiadas'],['Mestres da dança','ensinam, criam, registram, orientam'],['Pavana','lenta, solene, em pares']], why:'Cada tipo de dança com as suas marcas.'},
+    {type:'mc', q:'Quem sou eu? "Sou lenta, elegante, dançada em pares nas cerimônias da nobreza."', opts:['dança popular','pavana','oficina','simetria'], a:1, why:'Pavana.'},
+    {type:'mc', q:'Complete: "Pavana = ______ + palácio + passos ______."', opts:['povo / rápidos','pares / lentos','pinturas / largos','festas / soltos'], a:1, why:'Pares + palácio + passos lentos.'},
+    {type:'vf', q:'As danças populares eram transmitidas pela tradição.', a:true, why:'Verdadeiro. Passavam de geração em geração nas festas.'},
+    {type:'mc', q:'As danças de corte davam à nobreza:', opts:['prestígio','castigo','trabalho na oficina','anonimato'], a:0, why:'Exigiam técnica e proporcionavam prestígio.'}
+   ]}
+  ],
+  boss:{
+   objetivas:[
+    {type:'mc', q:'1. O Renascimento foi um movimento cultural e artístico que valorizou:', opts:['a beleza, a criatividade e o reconhecimento individual dos artistas','o anonimato dos artistas','apenas as danças populares','a destruição da arte antiga'], a:0, why:'Beleza, criatividade e reconhecimento individual.'},
+    {type:'mc', q:'2. O Renascimento recuperou elementos da cultura:', opts:['egípcia','grega e romana','chinesa','medieval'], a:1, why:'Greco-romana.'},
+    {type:'mc', q:'3. Antes do Renascimento, os artistas eram:', opts:['reconhecidos individualmente','frequentemente anônimos, trabalhando em oficinas','nobres com prestígio social','mestres da dança'], a:1, why:'Anônimos, trabalho coletivo em oficinas, por encomenda.'},
+    {type:'mc', q:'4. Com o Renascimento, os artistas passaram a ter:', opts:['menos criatividade','reconhecimento individual e prestígio social','obrigação de trabalhar em grupo','trabalho só por encomenda'], a:1, why:'Reconhecimento, criatividade, prestígio, valor estético.'},
+    {type:'mc', q:'5. A relação adequada entre os tamanhos das partes de uma obra chama-se:', opts:['harmonia','simetria','proporção','equilíbrio'], a:2, why:'Proporção.'},
+    {type:'mc', q:'6. A correspondência entre os lados de uma composição chama-se:', opts:['simetria','proporção','harmonia','ritmo'], a:0, why:'Simetria.'},
+    {type:'mc', q:'7. As danças de corte eram praticadas:', opts:['pelo povo, com movimentos espontâneos','pela nobreza, em palácios, com movimentos ensaiados','por camponeses nas festas','sem nenhuma técnica'], a:1, why:'Nobreza, palácios, ensaiadas, técnica, prestígio.'},
+    {type:'mc', q:'8. A pavana era uma dança:', opts:['popular e rápida','de corte, elegante e solene, dançada em pares','sem ritmo definido','praticada só pelo povo'], a:1, why:'Dança de corte, lenta, solene, em pares.'},
+    {type:'vf', q:'9. Equilíbrio é a distribuição equilibrada dos elementos de uma obra.', a:true, why:'Verdadeiro.'},
+    {type:'vf', q:'10. Os mestres da dança apenas assistiam às danças, sem ensinar.', a:false, why:'Falso. Ensinavam, criavam, registravam e orientavam.'},
+    {type:'vf', q:'11. As danças populares eram transmitidas pela tradição e aconteciam em festas.', a:true, why:'Verdadeiro.'},
+    {type:'vf', q:'12. Harmonia é a combinação agradável entre as partes de uma obra.', a:true, why:'Verdadeiro.'}
+   ],
+   abertas:[
+    {q:'13. Explique como o Renascimento mudou a forma de reconhecer os artistas.', modelo:'Antes, os artistas eram frequentemente anônimos, trabalhavam de forma coletiva em oficinas e produziam obras por encomenda. Com o Renascimento, passaram a ter reconhecimento individual, valorização da criatividade, prestígio social e valorização estética e artística das obras.', pontos:['antes: anônimos, coletivo, oficinas, encomenda','depois: reconhecimento individual, criatividade, prestígio, valor estético']},
+    {q:'14. Cite e explique as quatro características do ideal de beleza renascentista.', modelo:'Proporção: relação adequada entre os tamanhos das partes. Equilíbrio: distribuição equilibrada dos elementos. Harmonia: combinação agradável entre as partes. Simetria: correspondência entre os lados.', pontos:['proporção = tamanhos','equilíbrio = distribuição','harmonia = combinação agradável','simetria = lados correspondentes']},
+    {q:'15. Qual a diferença entre danças populares e danças de corte? Cite as características da pavana.', modelo:'Populares: do povo, pela tradição, em festas, com movimentos espontâneos. De corte: da nobreza, em palácios e festas reais, com movimentos ensaiados, técnica e prestígio. Pavana: dança de corte elegante e solene, de ritmo lento e cadenciado, passos organizados, movimentos suaves, dançada em pares nas cerimônias da nobreza.', pontos:['populares = povo, festas, espontâneas','de corte = nobreza, palácios, ensaiadas','pavana = lenta, solene, pares, cerimônias']}
+   ]
+  },
+  video:null,
+  palavras:'Renascimento, cultura greco-romana, reconhecimento individual, anônimos, oficinas, encomenda, prestígio social, proporção, equilíbrio, harmonia, simetria, danças populares, danças de corte, mestres da dança, pavana',
+  jantar:['O que o Renascimento valorizou e de que cultura ele recuperou ideias?','Como era o artista antes e como ficou depois do Renascimento?','Quais são as quatro características do ideal de beleza e o que significa cada uma?','Qual a diferença entre dança popular e dança de corte?','O que é a pavana? Fale três características.'],
+  mapa:{centro:'🎨 RENASCIMENTO', sub:'artistas, beleza e dança · inspiração na Grécia e em Roma', ramos:[
+   {cor:'#b03a55', t:'🖌️ Os artistas', itens:['Movimento cultural e artístico: beleza, criatividade, reconhecimento individual','Antes: anônimos, trabalho coletivo, oficinas, encomenda','Depois: reconhecimento individual, criatividade, prestígio social, valor estético e artístico']},
+   {cor:'#b7820a', t:'🏛️ Ideal de beleza (greco-romano)', itens:['Proporção: tamanhos das partes','Equilíbrio: distribuição dos elementos','Harmonia: combinação agradável','Simetria: correspondência entre os lados']},
+   {cor:'#6d3fd6', t:'💃 A dança', itens:['Populares: povo, tradição, festas, espontâneas','De corte: nobreza, palácios, ensaiadas, técnica, prestígio','Mestres da dança: ensinam, criam, registram, orientam','Pavana: de corte, elegante e solene, lenta, passos organizados, suave, em pares, cerimônias']}
+  ]},
+  recall:{terms:['Renascimento','cultura grega e romana','artistas anônimos (antes)','trabalho coletivo / oficinas','obras por encomenda','reconhecimento individual','prestígio social','proporção','equilíbrio','harmonia','simetria','danças populares','danças de corte','mestres da dança','pavana','pares + palácio + passos lentos'],
+   keys:[['renascimento','renascen'],['grega','romana','greco','grecia','grécia','roma'],['anonimo','anônimo','anonim'],['coletivo','oficina'],['encomenda'],['reconhecimento','reconhec'],['prestigio','prestígio'],['proporcao','proporção','propor'],['equilibrio','equilíbrio','equilib'],['harmonia','harmon'],['simetria','simetr'],['popular'],['corte','nobreza','palacio','palácio'],['mestre'],['pavana'],['pares','lento','lenta']]},
+  story:[
+   {bg:'night', sky:'moon', actors:[{e:'🧒',x:'30%',y:'60%',a:'inL'},{e:'⏳',x:'66%',y:'46%',a:'float',big:1},{e:'🎨',x:'82%',y:'70%',a:'pop',small:1}], bubble:{t:'Hoje é aula de Arte... no passado!',x:'4%',y:'8%'}, label:'Viagem ao Renascimento',
+    txt:'Helena, pegue a mochila: hoje vamos a uma cidade cheia de pintores e dançarinos, uns 500 anos atrás. É a época do <b>Renascimento</b>, um <b>movimento cultural e artístico</b> que valorizou a <b>beleza</b>, a <b>criatividade</b> e o <b>reconhecimento dos artistas</b>.'},
+   {bg:'day', sky:'sun', actors:[{e:'🏛️',x:'60%',y:'44%',a:'pop',big:1},{e:'🗿',x:'26%',y:'62%',a:'inL'},{e:'📜',x:'80%',y:'70%',a:'float',small:1}], label:'Inspiração greco-romana',
+    txt:'Olha os templos e as estátuas! Os artistas do Renascimento foram buscar inspiração na <b>cultura grega e romana</b>, que estava esquecida. Por isso o nome: a cultura antiga <b>nasceu de novo</b>.'},
+   {bg:'dusk', actors:[{e:'🏚️',x:'60%',y:'46%',a:'pop',big:1},{e:'👨‍🎨',x:'28%',y:'62%',a:'inL'},{e:'👩‍🎨',x:'44%',y:'68%',a:'pop',small:1},{e:'❓',x:'34%',y:'30%',a:'float',small:1}], bubble:{t:'Quem pintou isso? Ninguém sabe...',x:'50%',y:'8%'}, label:'Antes: artistas anônimos',
+    txt:'Primeiro, uma oficina de antes do Renascimento. Vários artistas trabalham juntos, <b>em oficinas</b>, de forma <b>coletiva</b>, fazendo obras <b>por encomenda</b>. E ninguém assina nada: os artistas eram <b>frequentemente anônimos</b>.'},
+   {bg:'day', sky:'sun', actors:[{e:'👨‍🎨',x:'36%',y:'58%',a:'pop',big:1},{e:'🖼️',x:'70%',y:'44%',a:'inR'},{e:'👏',x:'20%',y:'36%',a:'float',small:1},{e:'⭐',x:'80%',y:'72%',a:'float',small:1}], bubble:{t:'Essa obra é minha, e tem meu nome!',x:'4%',y:'8%'}, label:'Depois: reconhecimento individual',
+    txt:'Agora, no Renascimento, tudo muda. O artista é <b>reconhecido individualmente</b>, sua <b>criatividade é valorizada</b>, ele ganha <b>prestígio social</b>, e as obras passam a ter <b>valor estético e artístico</b>. Essa foi a principal mudança do período.'},
+   {bg:'day', sky:'sun', actors:[{e:'🗿',x:'50%',y:'50%',a:'pop',big:1},{e:'📏',x:'22%',y:'40%',a:'float',small:1},{e:'📐',x:'78%',y:'40%',a:'float',small:1}], label:'Proporção',
+    txt:'Olha esta estátua. A cabeça tem o tamanho certo para o corpo, o braço tem o tamanho certo para o ombro. Isso é <b>proporção</b>: a <b>relação adequada entre os tamanhos das partes</b> de uma obra.'},
+   {bg:'day', sky:'sun', actors:[{e:'⚖️',x:'50%',y:'46%',a:'float',big:1},{e:'🖼️',x:'22%',y:'66%',a:'pop'},{e:'🖼️',x:'78%',y:'66%',a:'pop'}], label:'Equilíbrio',
+    txt:'Neste quadro, nada pesa só de um lado: os elementos estão bem distribuídos. Isso é <b>equilíbrio</b>: a <b>distribuição equilibrada dos elementos</b>.'},
+   {bg:'dusk', actors:[{e:'🎼',x:'30%',y:'40%',a:'float'},{e:'🎨',x:'52%',y:'60%',a:'pop',big:1},{e:'🌈',x:'76%',y:'36%',a:'float',small:1}], label:'Harmonia',
+    txt:'As cores combinam, as formas combinam, tudo parece ter sido feito para ficar junto. Isso é <b>harmonia</b>: a <b>combinação agradável entre as partes</b>.'},
+   {bg:'day', sky:'sun', actors:[{e:'🏛️',x:'50%',y:'46%',a:'pop',big:1},{e:'🪞',x:'22%',y:'66%',a:'float',small:1},{e:'🪞',x:'78%',y:'66%',a:'float',small:1}], bubble:{t:'Um lado é o espelho do outro!',x:'4%',y:'8%'}, label:'Simetria',
+    txt:'E este templo: se você dobrasse ao meio, um lado cairia exatamente sobre o outro. Isso é <b>simetria</b>: a <b>correspondência entre os lados</b> de uma composição. Pronto: <b>proporção, equilíbrio, harmonia e simetria</b> são o ideal de beleza renascentista.'},
+   {bg:'day', sky:'sun', actors:[{e:'🎉',x:'22%',y:'36%',a:'float',small:1},{e:'💃',x:'40%',y:'62%',a:'walk'},{e:'🕺',x:'60%',y:'62%',a:'walk'},{e:'🪗',x:'80%',y:'50%',a:'pop'}], bubble:{t:'Na festa, cada um dança do seu jeito!',x:'4%',y:'8%'}, label:'Danças populares',
+    txt:'Agora, a dança! Na praça tem festa. São as <b>danças populares</b>: praticadas pelo <b>povo</b>, transmitidas pela <b>tradição</b>, em <b>festas e celebrações</b>, com movimentos <b>espontâneos</b>.'},
+   {bg:'hall', actors:[{e:'🏰',x:'70%',y:'36%',a:'pop'},{e:'🤴',x:'36%',y:'62%',a:'inL'},{e:'👸',x:'56%',y:'62%',a:'inR'},{e:'👑',x:'20%',y:'36%',a:'float',small:1}], bubble:{t:'Cada passo foi ensaiado.',x:'4%',y:'8%'}, label:'Danças de corte',
+    txt:'No palácio é diferente. São as <b>danças de corte</b>: praticadas pela <b>nobreza</b>, em <b>palácios e festas reais</b>, com movimentos <b>ensaiados e organizados</b>. Exigiam <b>técnica</b> e davam <b>prestígio</b> a quem dançava bem.'},
+   {bg:'hall', actors:[{e:'🧑‍🏫',x:'32%',y:'58%',a:'inL'},{e:'📖',x:'50%',y:'40%',a:'float',small:1},{e:'🤴',x:'68%',y:'64%',a:'pop'},{e:'👸',x:'84%',y:'64%',a:'pop'}], bubble:{t:'Passo, passo, reverência!',x:'4%',y:'8%'}, label:'Mestres da dança',
+    txt:'Quem ensina esses passos? O <b>mestre da dança</b>: um profissional que <b>ensinava, criava, registrava e orientava</b> as danças, ajudando a organizar os movimentos e os passos dos dançarinos.'},
+   {bg:'hall', actors:[{e:'🤴',x:'40%',y:'60%',a:'walk'},{e:'👸',x:'60%',y:'60%',a:'walk'},{e:'🎻',x:'20%',y:'40%',a:'float',small:1},{e:'🕯️',x:'82%',y:'40%',a:'float',small:1}], label:'A pavana',
+    txt:'Começa a música lenta: é a <b>pavana</b>, a dança de corte <b>elegante e solene</b> das cerimônias da nobreza. <b>Ritmo lento e cadenciado</b>, <b>passos organizados</b>, <b>movimentos suaves</b>, <b>dançada em pares</b>. Lembre: <b>pares + palácio + passos lentos</b>.'},
+   {bg:'day', sky:'sun', actors:[{e:'💃',x:'26%',y:'60%',a:'pop'},{e:'🔁',x:'50%',y:'46%',a:'float',small:1},{e:'🤴',x:'74%',y:'60%',a:'pop'}], label:'Popular x corte',
+    txt:'Compare: dança <b>popular</b> é do povo, nas festas, espontânea. Dança <b>de corte</b> é da nobreza, no palácio, ensaiada, com técnica e prestígio. E a <b>pavana</b> é a mais famosa das danças de corte.'},
+   {bg:'dusk', actors:[{e:'🖌️',x:'24%',y:'56%',a:'pop'},{e:'🏛️',x:'50%',y:'50%',a:'pop'},{e:'💃',x:'76%',y:'56%',a:'pop'}], label:'Resumo da prova',
+    txt:'Resumo: <b>Renascimento</b> = beleza, criatividade e reconhecimento dos artistas, com inspiração <b>greco-romana</b>. Artista: de <b>anônimo</b> a <b>reconhecido</b>. Beleza: <b>proporção, equilíbrio, harmonia, simetria</b>. Dança: <b>popular</b> x <b>de corte</b>, <b>mestres da dança</b> e a <b>pavana</b>.'},
+   {bg:'night', sky:'moon', actors:[{e:'🧒',x:'50%',y:'56%',a:'pop',big:1},{e:'🏆',x:'22%',y:'36%',a:'float'},{e:'🎨',x:'78%',y:'32%',a:'float',small:1},{e:'⭐',x:'16%',y:'72%',a:'float',small:1}], label:'Viagem concluída!',
+    txt:'Viagem concluída! Você viu os artistas ganhando nome, o ideal de beleza dos gregos e romanos e as danças do povo e da nobreza. Agora é com você, Helena: vá conquistar o Mundo 1!'}
+  ]
 }];
 
 /* HISTÓRIA ANIMADA — "A viagem da Helena à Idade Média". Uma cena por ideia da matéria. */
@@ -986,7 +1146,7 @@ VIEWS.plano=()=>{const d=daysToExam();const itens=d<=1?[
   ['p0','Primeiro: assistir à história animada','Vídeo ilustrado de 4 minutos. Dá uma visão geral antes de treinar.'],
   ['p1','Agora: Mundo 1 e Mundo 2','Ler + flashcards + missão. Uns 20 minutos.'],
   ['p2','Pausa de 10 minutos','Levanta, bebe água, alonga. O cérebro guarda melhor com pausas.'],
-  ['p3','Depois: Mundo 3 e Mundo 4','Mais 20 minutos. Libere o Chefão.'],
+  ['p3',M.mundos.length>3?'Depois: Mundo 3 e Mundo 4':'Depois: Mundo 3','Mais 20 minutos. Libere o Chefão.'],
   ['p7','Lembrança livre (90 s) + Revisão espaçada','5 minutos. Puxar da memória sem olhar é o que mais fixa.'],
   ['p8','Prova Final (Chefão) + Missão mista','20 minutos. Treino no formato da prova, com os assuntos misturados.'],
   ['p4','Antes de dormir: Revisão espaçada + Baú','10 minutos. Dormir cedo faz a memória fixar o que estudou.'],
