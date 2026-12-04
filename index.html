@@ -788,6 +788,204 @@ const MATERIAS = [{
    {bg:'night', sky:'moon', actors:[{e:'🧒',x:'50%',y:'56%',a:'pop',big:1},{e:'🏆',x:'22%',y:'36%',a:'float'},{e:'🎨',x:'78%',y:'32%',a:'float',small:1},{e:'⭐',x:'16%',y:'72%',a:'float',small:1}], label:'Viagem concluída!',
     txt:'Viagem concluída! Você viu os artistas ganhando nome, o ideal de beleza dos gregos e romanos e as danças do povo e da nobreza. Agora é com você, Helena: vá conquistar o Mundo 1!'}
   ]
+},
+/* ===================== CIÊNCIAS — Matéria, misturas, transformações e equações =====================
+   Fonte: revisão escolar (foto) organizada em material de estudo em 03/12/2026 (resumo + avaliação de 14 questões). */
+{
+  id:'cie-materia', materia:'Ciências', titulo:'Matéria e transformações', prova:'2026-12-04', emoji:'🧪',
+  resumo:[
+    ['Matéria','tudo o que tem massa e ocupa espaço (ar, água, pedra, nosso corpo); a luz não é matéria'],['Átomos','pequenas unidades que constituem a matéria'],['Moléculas','união de átomos (H₂O: 2 hidrogênios + 1 oxigênio)'],
+    ['Substância pura','uma única substância (água, ouro, sal de cozinha)'],['Mistura','duas ou mais substâncias'],['Mistura homogênea','uma única fase (água + açúcar dissolvido, água + sal dissolvido)'],
+    ['Mistura heterogênea','duas ou mais fases (água e óleo, água e areia, salada de frutas)'],['Água mineral','é mistura (tem sais dissolvidos)'],
+    ['Transformação física','não forma novas substâncias (gelo derretendo, água congelando, papel cortado, chocolate derretendo)'],['Transformação química','forma novas substâncias (queimar madeira, enferrujar prego, cozinhar ovo, assar bolo)'],
+    ['Indícios de reação','cor, gás ou calor podem indicar, mas sozinhos não provam'],['Equação química','representa uma reação: reagentes → produtos'],
+    ['Reagentes','substâncias iniciais, antes da seta'],['Produtos','substâncias formadas, depois da seta'],['Exemplo','2H₂ + O₂ → 2H₂O (reagentes: H₂ e O₂; produto: H₂O)']
+  ],
+  mundos:[
+  {id:'c1', nome:'A Matéria', emoji:'⚛️', cor:'#4cc9f0', sub:'O que é matéria, átomos e moléculas',
+   cards:[
+    {t:'1. O que é matéria?', txt:'Matéria é <span class="hl">tudo aquilo que tem massa e ocupa espaço</span>. A água, o ar, uma pedra e o nosso corpo são exemplos. <b>A luz do Sol não é matéria</b> (não tem massa nem ocupa espaço).', dica:'Duas perguntas: <b>tem massa? ocupa espaço?</b> Se sim para as duas, é matéria. Até o ar é matéria; a luz, não.', pq:['Por que o ar é matéria se a gente não vê?','Porque ele tem massa (um balão cheio pesa mais que vazio) e ocupa espaço (é ele que enche o balão). Ver não é o critério; massa e espaço são.']},
+    {t:'2. Átomos', txt:'Átomos são <span class="hl">pequenas unidades que constituem a matéria</span>. Toda matéria é feita de átomos: a pedra, a água, o ar e você.', dica:'Átomo = <b>tijolinho</b> da matéria. Tudo o que é matéria é construído com eles.', pq:['Por que não enxergamos os átomos?','Porque são pequenos demais: numa gota de água há mais átomos do que grãos de areia numa praia.']},
+    {t:'3. Moléculas', txt:'Moléculas são <span class="hl">formadas pela união de átomos</span>. A água (H₂O), por exemplo, tem moléculas com <b>dois átomos de hidrogênio</b> e <b>um de oxigênio</b>.', dica:'Molécula = átomos <b>de mãos dadas</b>. H₂O: o 2 pequeno diz que são <b>2 hidrogênios</b>; o O sem número é <b>1 oxigênio</b>.', pq:['Por que o "2" fica pequeno e embaixo em H₂O?','Porque esse número conta quantos átomos daquele tipo existem na molécula. H₂O = 2 de hidrogênio e 1 de oxigênio.']}
+   ],
+   flash:[
+    ['O que é matéria?','Tudo aquilo que tem massa e ocupa espaço.'],
+    ['A luz do Sol é matéria?','Não. Não tem massa nem ocupa espaço.'],
+    ['Cite três exemplos de matéria.','Água, ar, pedra (e o nosso corpo).'],
+    ['O que são átomos?','Pequenas unidades que constituem a matéria.'],
+    ['O que são moléculas?','Uniões de átomos.'],
+    ['Quantos átomos tem a molécula de água (H₂O)?','Dois de hidrogênio e um de oxigênio.']
+   ],
+   quiz:[
+    {type:'mc', q:'Qual alternativa define matéria?', opts:['Tudo que tem massa e ocupa espaço','Somente os objetos sólidos','A luz emitida pelo Sol','Apenas aquilo que conseguimos enxergar'], a:0, why:'Matéria = tem massa e ocupa espaço.'},
+    {type:'vf', q:'A luz do Sol é matéria.', a:false, why:'Falso. A luz não tem massa nem ocupa espaço.'},
+    {type:'vf', q:'O ar é matéria.', a:true, why:'Verdadeiro. O ar tem massa e ocupa espaço.'},
+    {type:'mc', q:'Átomos são:', opts:['pequenas unidades que constituem a matéria','tipos de luz','misturas heterogêneas','só os sólidos'], a:0, why:'Átomos são as pequenas unidades que formam a matéria.'},
+    {type:'mc', q:'Moléculas são formadas:', opts:['pela união de átomos','pela luz do Sol','só pela água','por misturas de areia'], a:0, why:'Molécula = união de átomos.'},
+    {type:'mc', q:'A molécula de água (H₂O) tem:', opts:['2 átomos de oxigênio e 1 de hidrogênio','2 átomos de hidrogênio e 1 de oxigênio','3 átomos de hidrogênio','1 átomo de cada'], a:1, why:'H₂O: 2 hidrogênios e 1 oxigênio.'},
+    {type:'match', q:'Ligue cada palavra ao seu significado.', pairs:[['Matéria','tem massa e ocupa espaço'],['Átomo','pequena unidade da matéria'],['Molécula','união de átomos'],['H₂O','2 hidrogênios + 1 oxigênio']], why:'Matéria é feita de átomos; átomos unidos formam moléculas.'},
+    {type:'mc', q:'Quem sou eu? "Tenho massa e ocupo espaço, mas ninguém me vê: encho um balão."', opts:['a luz','o ar','o calor','o som'], a:1, why:'O ar é matéria: tem massa e ocupa espaço.'},
+    {type:'mc', q:'Complete: "Matéria é tudo aquilo que tem ______ e ocupa ______."', opts:['cor / tempo','massa / espaço','luz / calor','forma / cheiro'], a:1, why:'Massa e espaço.'},
+    {type:'vf', q:'Uma pedra e o nosso corpo são exemplos de matéria.', a:true, why:'Verdadeiro.'}
+   ]},
+  {id:'c2', nome:'Substâncias e Misturas', emoji:'🥤', cor:'#8b5cf6', sub:'Substância pura, mistura homogênea e heterogênea',
+   cards:[
+    {t:'4. Substância pura', txt:'É um material formado por <span class="hl">uma única substância</span>. Exemplos da revisão: <b>água</b>, <b>ouro</b> e <b>sal de cozinha</b> (cloreto de sódio, NaCl).', lista:['<b>Atenção:</b> <b>água salgada</b>, <b>água mineral</b> (tem sais dissolvidos) e <b>sopa de legumes</b> são <b>misturas</b>, não substâncias puras.'], dica:'Pura = <b>uma coisa só</b>. Na folha da professora: água, ouro e sal de cozinha são puras; água salgada e água mineral são misturas.', pq:['Por que a água mineral não é substância pura?','Porque além da água ela tem sais dissolvidos. Água pura é só H₂O; com sais, já são duas ou mais substâncias: mistura.']},
+    {t:'5. Mistura homogênea', txt:'Mistura é a <b>combinação de duas ou mais substâncias</b>. A mistura <span class="hl">homogênea</span> tem aspecto uniforme e <b>uma única fase visível</b>. Exemplos: <b>água com açúcar totalmente dissolvido</b> e <b>água com sal dissolvido</b>.', dica:'<b>Homo = igual</b>: parece uma coisa só, mas tem mais de uma substância. <b>Uma fase</b>.', pq:['Por que a água com açúcar parece pura?','Porque o açúcar se dissolveu: ficou espalhado entre as moléculas de água e não dá para ver. Mas continua lá: são duas substâncias, uma fase.']},
+    {t:'6. Mistura heterogênea', txt:'A mistura <span class="hl">heterogênea</span> apresenta <b>duas ou mais fases</b> distinguíveis. Exemplos: <b>água e óleo</b>, <b>água e areia</b>, <b>salada de frutas</b>.', dica:'<b>Hetero = diferente</b>: dá para ver as partes separadas. <b>Duas ou mais fases</b>. Para lembrar: matéria → substância pura ou mistura; misturas → homogêneas ou heterogêneas.', pq:['Por que água e óleo formam duas fases?','Porque o óleo não se dissolve na água: ele fica por cima, separado. Cada parte visível é uma fase.']}
+   ],
+   flash:[
+    ['O que é substância pura?','Material formado por uma única substância (água, ouro, sal de cozinha).'],
+    ['Água mineral é substância pura?','Não. Tem sais dissolvidos: é mistura.'],
+    ['O que é mistura?','Combinação de duas ou mais substâncias.'],
+    ['O que é mistura homogênea?','Mistura com uma única fase visível (água + açúcar dissolvido).'],
+    ['O que é mistura heterogênea?','Mistura com duas ou mais fases (água e óleo, água e areia, salada de frutas).'],
+    ['Dê um exemplo de mistura homogênea e um de heterogênea.','Homogênea: água com sal dissolvido. Heterogênea: água e óleo.']
+   ],
+   quiz:[
+    {type:'mc', q:'Qual alternativa apresenta uma substância pura?', opts:['Água mineral','Água com açúcar','Ouro puro','Salada de frutas'], a:2, why:'Ouro puro é uma única substância. Água mineral tem sais: mistura.'},
+    {type:'mc', q:'Qual é uma mistura homogênea?', opts:['Água e areia','Água com sal totalmente dissolvido','Água e óleo','Salada de frutas'], a:1, why:'Sal dissolvido: uma única fase.'},
+    {type:'mc', q:'Qual é uma mistura heterogênea?', opts:['Água e açúcar totalmente dissolvido','Água pura','Ouro puro','Água e óleo'], a:3, why:'Água e óleo: duas fases.'},
+    {type:'vf', q:'A água mineral é uma substância pura.', a:false, why:'Falso. Ela contém sais dissolvidos: é uma mistura.'},
+    {type:'vf', q:'Uma mistura homogênea tem uma única fase visível.', a:true, why:'Verdadeiro.'},
+    {type:'mc', q:'Mistura é:', opts:['uma única substância','a combinação de duas ou mais substâncias','só líquidos','só sólidos'], a:1, why:'Duas ou mais substâncias.'},
+    {type:'match', q:'Ligue cada exemplo ao seu tipo.', pairs:[['Ouro puro','substância pura'],['Água com açúcar dissolvido','mistura homogênea'],['Água e óleo','mistura heterogênea'],['Água mineral','mistura (tem sais)']], why:'Pura = uma substância; homogênea = uma fase; heterogênea = várias fases.'},
+    {type:'mc', q:'Quem sou eu? "Pareço uma coisa só, mas tenho mais de uma substância."', opts:['substância pura','mistura homogênea','mistura heterogênea','átomo'], a:1, why:'Mistura homogênea: uma fase, várias substâncias.'},
+    {type:'mc', q:'Complete: "Mistura heterogênea apresenta ______ fases."', opts:['nenhuma','uma','duas ou mais','sempre três'], a:2, why:'Duas ou mais fases distinguíveis.'},
+    {type:'mc', q:'Salada de frutas é:', opts:['substância pura','mistura homogênea','mistura heterogênea','uma molécula'], a:2, why:'Dá para ver as partes: heterogênea.'},
+    {type:'vf', q:'Cloreto de sódio puro (NaCl) é uma substância pura.', a:true, why:'Verdadeiro.'},
+    {type:'mc', q:'Qual das alternativas apresenta uma substância pura?', opts:['Água salgada','Água mineral','Sal de cozinha','Sopa de legumes'], a:2, why:'Sal de cozinha (NaCl) é uma única substância; as outras são misturas.'},
+    {type:'vf', q:'Água salgada é uma substância pura.', a:false, why:'Falso. Água + sal = mistura.'}
+   ]},
+  {id:'c3', nome:'Transformações', emoji:'🔥', cor:'#ff9f43', sub:'Transformação física x transformação química',
+   cards:[
+    {t:'7. Transformação física', txt:'A matéria muda de forma, tamanho ou estado físico, mas <span class="hl">não forma novas substâncias</span>. Exemplos: <b>gelo derretendo</b>, <b>água congelando</b>, <b>papel sendo cortado</b>, <b>chocolate derretendo</b>.', lista:['O gelo e a água líquida continuam sendo <b>H₂O</b>; apenas o estado físico mudou.'], dica:'Física = <b>mesma substância</b>, só mudou de cara. Derreter, congelar, cortar, amassar: continua a mesma coisa.', pq:['Por que o gelo derretendo é transformação física?','Porque antes era H₂O sólido e depois é H₂O líquido. Não apareceu substância nova: a água só mudou de estado.']},
+    {t:'8. Transformação química', txt:'É uma <span class="hl">reação em que novas substâncias são formadas</span>. Exemplos: <b>queimar madeira</b>, <b>enferrujar um prego</b>, <b>cozinhar um ovo</b>, <b>assar um bolo</b>.', lista:['Mudança de cor, liberação de gás ou calor <b>podem ser indícios</b>, mas <b>não são, sozinhos, prova</b> de reação química.'], dica:'Química = <b>virou outra coisa</b>. O prego enferrujado não é mais ferro: é ferrugem. Não dá para "desenferrujar" só esfriando.', pq:['Por que cozinhar um ovo é transformação química?','Porque a clara líquida vira sólida e branca e não volta mais a ser clara crua: formaram-se substâncias novas. Esfriar o ovo não desfaz.']},
+    {t:'9. Regra de ouro', txt:'<span class="hl">Física = mesma substância; química = novas substâncias.</span> O segredo é descobrir se <b>surgiram novas substâncias</b>.', lista:['Física: gelo derretendo, água congelando, papel cortado, chocolate derretendo.','Química: madeira queimando, prego enferrujando, ovo cozinhando, bolo assando.'], dica:'Pergunte: <b>dá para voltar atrás só mudando a temperatura ou juntando os pedaços?</b> Se dá, é física. Se virou outra coisa, é química.', pq:['Mudança de cor sempre é reação química?','Não. É só um indício. Um sorvete colorido derretendo muda de forma, não de substância. Só é química quando surgem substâncias novas.']}
+   ],
+   flash:[
+    ['O que é transformação física?','A matéria muda de forma, tamanho ou estado, mas não forma novas substâncias.'],
+    ['O que é transformação química?','Reação em que novas substâncias são formadas.'],
+    ['Cite dois exemplos de transformação física.','Gelo derretendo, água congelando, papel cortado, chocolate derretendo.'],
+    ['Cite dois exemplos de transformação química.','Queimar madeira, enferrujar prego, cozinhar ovo, assar bolo.'],
+    ['Por que o gelo derretendo é física?','Porque continua sendo H₂O; só mudou o estado físico.'],
+    ['Mudança de cor, gás ou calor provam reação química?','Não sozinhos. Podem ser indícios.'],
+    ['Qual a regra de ouro?','Física = mesma substância; química = novas substâncias.']
+   ],
+   quiz:[
+    {type:'mc', q:'Qual situação é uma transformação física?', opts:['Queimar uma folha','Enferrujar um prego','Derreter chocolate','Cozinhar um ovo'], a:2, why:'Chocolate derretido continua chocolate: só mudou de estado.'},
+    {type:'mc', q:'Qual situação é uma transformação química?', opts:['Cortar papel','Assar um bolo','Congelar água','Derreter gelo'], a:1, why:'Assar o bolo forma substâncias novas.'},
+    {type:'mc', q:'O que distingue uma transformação química de uma física?', opts:['Toda transformação física altera a cor','Toda transformação química é causada pelo calor','Toda transformação física produz gás','A transformação química forma novas substâncias'], a:3, why:'Química = novas substâncias.'},
+    {type:'vf', q:'Gelo derretendo é transformação química.', a:false, why:'Falso. É física: continua H₂O.'},
+    {type:'vf', q:'Prego enferrujando é transformação química.', a:true, why:'Verdadeiro. Forma ferrugem, uma substância nova.'},
+    {type:'vf', q:'Ovo cozinhando é transformação física.', a:false, why:'Falso. É química: formam-se substâncias novas.'},
+    {type:'vf', q:'Papel sendo cortado é transformação física.', a:true, why:'Verdadeiro. Continua papel.'},
+    {type:'vf', q:'Madeira queimando é transformação química.', a:true, why:'Verdadeiro. Vira cinzas, fumaça e gases.'},
+    {type:'vf', q:'Água congelando é transformação química.', a:false, why:'Falso. É física: continua H₂O.'},
+    {type:'match', q:'Ligue cada situação ao tipo de transformação ou à ideia certa.', pairs:[['Gelo derretendo','física: continua H₂O'],['Prego enferrujando','química: forma ferrugem'],['Mudança de cor','só um indício'],['Novas substâncias','marca da transformação química']], why:'Física mantém a substância; química forma novas; cor é só indício.'},
+    {type:'mc', q:'Por que a água continua sendo a mesma substância quando o gelo derrete?', opts:['porque virou outra substância','porque só mudou o estado físico: continua H₂O','porque o gelo não é matéria','porque perdeu os átomos'], a:1, why:'Só o estado físico mudou.'},
+    {type:'mc', q:'Complete a regra de ouro: "Física = ______ substância; química = ______ substâncias."', opts:['nova / mesma','mesma / novas','pura / misturadas','sólida / líquidas'], a:1, why:'Física = mesma; química = novas.'}
+   ]},
+  {id:'c4', nome:'Equações Químicas', emoji:'➡️', cor:'#2ec27e', sub:'Reagentes, produtos e a seta',
+   cards:[
+    {t:'10. O que é uma equação química?', txt:'A equação química <span class="hl">representa uma reação química</span>. Os <b>reagentes</b> são as <b>substâncias iniciais</b>; os <b>produtos</b> são as <b>substâncias formadas</b>.', dica:'<b>Reagentes</b> = o que <b>entra</b> (antes da seta). <b>Produtos</b> = o que <b>sai</b> (depois da seta). A <b>seta</b> é a transformação.', pq:['Por que se usa uma seta e não um sinal de igual?','Porque a seta mostra que houve transformação: os reagentes viraram produtos. Não é "igual", é "transforma-se em".']},
+    {t:'11. Lendo a equação 2H₂ + O₂ → 2H₂O', txt:'<b>Antes da seta:</b> hidrogênio (H₂) e oxigênio (O₂) são os <span class="hl">reagentes</span>.<br><b>Depois da seta:</b> água (H₂O) é o <span class="hl">produto</span>.<br>A seta indica a transformação dos reagentes em produtos.', dica:'Leia assim: "hidrogênio <b>mais</b> oxigênio <b>produz</b> água". O <b>+</b> separa os reagentes; a <b>→</b> separa reagentes de produtos.', pq:['Por que tem um 2 na frente de H₂ e de H₂O?','Porque são as quantidades de cada molécula na reação: duas moléculas de hidrogênio reagem com uma de oxigênio e formam duas de água. O número na frente conta moléculas; o número pequeno conta átomos.']},
+    {t:'12. Outro exemplo: CH₄ + 2O₂ → CO₂ + 2H₂O', txt:'Nesta reação (queima do gás metano), os <span class="hl">reagentes</span> são <b>CH₄ e O₂</b> (antes da seta) e os <span class="hl">produtos</span> são <b>CO₂ e H₂O</b> (depois da seta). Como surgem substâncias novas, é uma <b>transformação química</b>: uma <b>reação química</b>.', dica:'Toda equação segue a mesma regra: <b>esquerda = reagentes, direita = produtos</b>. Não importa quais letras apareçam.', pq:['Por que queimar gás é uma reação química?','Porque o metano e o oxigênio desaparecem e surgem gás carbônico e água: substâncias novas. Por isso se representa com uma equação química.']}
+   ],
+   flash:[
+    ['O que uma equação química representa?','Uma reação química.'],
+    ['O que são reagentes?','As substâncias iniciais, antes da seta.'],
+    ['O que são produtos?','As substâncias formadas, depois da seta.'],
+    ['Em 2H₂ + O₂ → 2H₂O, quais são os reagentes?','H₂ e O₂.'],
+    ['Em 2H₂ + O₂ → 2H₂O, qual é o produto?','H₂O (água).'],
+    ['O que indica a seta?','A transformação dos reagentes em produtos.'],
+    ['Uma transformação química é uma ______ química.','Reação.']
+   ],
+   quiz:[
+    {type:'mc', q:'Na equação CH₄ + 2O₂ → CO₂ + 2H₂O, quais são os reagentes?', opts:['CH₄ e O₂','CO₂ e H₂O','CH₄ e H₂O','O₂ e CO₂'], a:0, why:'Reagentes ficam antes da seta: CH₄ e O₂.'},
+    {type:'mc', q:'Em 2H₂ + O₂ → 2H₂O, qual é o produto?', opts:['H₂','O₂','H₂O','CO₂'], a:2, why:'Depois da seta: água (H₂O).'},
+    {type:'mc', q:'Complete: "As substâncias iniciais são os ______."', opts:['produtos','reagentes','átomos','gases'], a:1, why:'Reagentes = iniciais.'},
+    {type:'mc', q:'Complete: "As substâncias formadas são os ______."', opts:['reagentes','produtos','sais','líquidos'], a:1, why:'Produtos = formadas.'},
+    {type:'mc', q:'Complete: "Uma transformação química é uma ______ química."', opts:['mistura','reação','fase','molécula'], a:1, why:'Reação química.'},
+    {type:'vf', q:'Os produtos ficam antes da seta na equação química.', a:false, why:'Falso. Antes da seta ficam os reagentes; depois, os produtos.'},
+    {type:'vf', q:'A seta indica a transformação dos reagentes em produtos.', a:true, why:'Verdadeiro.'},
+    {type:'match', q:'Ligue cada parte da equação ao seu papel.', pairs:[['Antes da seta','reagentes'],['Depois da seta','produtos'],['A seta','transformação'],['Equação química','representa uma reação']], why:'Esquerda reagentes, direita produtos, seta = transforma.'},
+    {type:'mc', q:'Quem sou eu? "Sou a substância que se forma na reação e apareço depois da seta."', opts:['reagente','produto','átomo','mistura'], a:1, why:'Produto.'},
+    {type:'mc', q:'Em 2H₂ + O₂ → 2H₂O, quais são os reagentes?', opts:['H₂ e O₂','H₂O','O₂ e H₂O','CO₂'], a:0, why:'Hidrogênio e oxigênio, antes da seta.'},
+    {type:'vf', q:'Uma equação química representa uma transformação física.', a:false, why:'Falso. Representa uma reação química.'},
+    {type:'mc', q:'Observe CH₄ + 2O₂ → CO₂ + 2H₂O. Os reagentes são:', opts:['CO₂ e 2H₂O','CH₄ e 2O₂','CO₂ e O₂','CH₄ e H₂O'], a:1, why:'Reagentes ficam antes da seta: CH₄ e 2O₂.'}
+   ]}
+  ],
+  boss:{
+   objetivas:[
+    {type:'mc', q:'1. O que é matéria?', opts:['É tudo o que tem massa e ocupa espaço','É apenas o ar que respiramos','É a luz do Sol','É a água do mar'], a:0, why:'Matéria = tem massa e ocupa espaço.'},
+    {type:'mc', q:'2. Qual das alternativas apresenta uma substância pura?', opts:['Água salgada','Água mineral','Sal de cozinha','Sopa de legumes'], a:2, why:'Sal de cozinha (NaCl) é uma única substância; as outras são misturas.'},
+    {type:'mc', q:'3. Qual é um exemplo de mistura homogênea?', opts:['Água e areia','Água com açúcar','Salada de frutas','Água com óleo'], a:1, why:'Água com açúcar dissolvido: uma fase.'},
+    {type:'mc', q:'4. Qual das situações representa uma transformação física?', opts:['Queimar papel','Derreter chocolate','Enferrujar um prego','Cozinhar um ovo'], a:1, why:'Derreter chocolate: continua chocolate.'},
+    {type:'mc', q:'5. Qual das situações é uma transformação química?', opts:['Cortar papel','Congelar água','Assar um bolo','Misturar água e vinagre'], a:2, why:'Assar o bolo forma novas substâncias. Misturar água e vinagre é só uma mistura.'},
+    {type:'mc', q:'6. Observe a equação CH₄ + 2O₂ → CO₂ + 2H₂O. Os reagentes são:', opts:['CO₂ e 2H₂O','CH₄ e 2O₂','CO₂ e O₂','CH₄ e H₂O'], a:1, why:'Reagentes ficam antes da seta.'},
+    {type:'mc', q:'7a. Complete: "Na equação química, as substâncias iniciais são os ______."', opts:['produtos','reagentes','reação','átomos'], a:1, why:'Reagentes.'},
+    {type:'mc', q:'7b. Complete: "As novas substâncias são os ______."', opts:['reagentes','produtos','reação','sais'], a:1, why:'Produtos.'},
+    {type:'mc', q:'7c. Complete: "Uma transformação química é chamada de ______."', opts:['mistura','fase','reação','molécula'], a:2, why:'Reação (química).'},
+    {type:'mc', q:'8. Qual é a principal diferença entre uma transformação física e uma química?', opts:['Na física, há mudança de temperatura; na química, formação de novas substâncias','Na física, há formação de novas substâncias; na química, não há mudança de temperatura','Na física, não há mudança de cor; na química, há','Na física, há mistura; na química, não'], a:0, why:'O que marca a química é a formação de novas substâncias.'},
+    {type:'mc', q:'9a. Gelo derretendo é que tipo de transformação?', opts:['física','química','mistura homogênea','substância pura'], a:0, why:'Física: continua H₂O.'},
+    {type:'mc', q:'9b. Prego enferrujando é que tipo de transformação?', opts:['física','química','mistura homogênea','substância pura'], a:1, why:'Química: forma ferrugem.'},
+    {type:'mc', q:'9c. Ovo fritando é que tipo de transformação?', opts:['física','química','mistura homogênea','substância pura'], a:1, why:'Química: formam-se substâncias novas.'},
+    {type:'mc', q:'Extra 1. Qual é uma mistura heterogênea?', opts:['Água e açúcar totalmente dissolvido','Água pura','Ouro puro','Água e óleo'], a:3, why:'Duas fases.'},
+    {type:'mc', q:'Extra 2. Observe 2H₂ + O₂ → 2H₂O. Quais são os reagentes?', opts:['H₂ e O₂','H₂O','O₂ e H₂O','CO₂ e H₂O'], a:0, why:'H₂ e O₂.'},
+    {type:'mc', q:'Extra 3. Observe 2H₂ + O₂ → 2H₂O. Qual é o produto?', opts:['H₂','O₂','H₂O','CH₄'], a:2, why:'Água (H₂O).'},
+    {type:'vf', q:'Extra 4. Madeira queimando é transformação QUÍMICA.', a:true, why:'Verdadeiro: vira cinzas, fumaça e gases.'},
+    {type:'vf', q:'Extra 5. Água congelando é transformação QUÍMICA.', a:false, why:'Falso. É física: continua H₂O.'}
+   ],
+   abertas:[
+    {q:'10a. Por que o gelo derrete, mas a água continua sendo a mesma substância?', modelo:'Porque derreter é uma transformação física: o gelo (H₂O sólido) vira água líquida (H₂O). Não se formam novas substâncias; apenas o estado físico mudou.', pontos:['transformação física','continua H₂O','só mudou o estado físico']},
+    {q:'10b. Cite uma situação do cotidiano que envolva uma transformação química e explique.', modelo:'Exemplo: enferrujar um prego (ou queimar madeira, fritar um ovo, assar um bolo). É química porque forma novas substâncias: o ferro vira ferrugem, que é outra substância, e não volta a ser ferro.', pontos:['um exemplo do cotidiano','forma novas substâncias']},
+    {q:'Extra. Explique a diferença entre mistura homogênea e heterogênea e dê um exemplo de cada.', modelo:'Homogênea: aspecto uniforme, uma única fase (água com açúcar). Heterogênea: não uniforme, duas ou mais fases (água e óleo).', pontos:['homogênea = uma fase / uniforme','heterogênea = duas ou mais fases / não uniforme','um exemplo de cada']}
+   ]
+  },
+  video:null,
+  palavras:'matéria, massa, ocupa espaço, átomos, moléculas, H₂O, substância pura, mistura, homogênea (uma fase), heterogênea (duas ou mais fases), transformação física, transformação química, novas substâncias, equação química, reagentes, produtos, seta',
+  jantar:['O que é matéria? O ar é matéria? E a luz?','Qual a diferença entre átomo e molécula? Quantos átomos tem a água?','Água mineral é substância pura? Por quê?','Dê um exemplo de mistura homogênea e um de heterogênea.','Gelo derretendo é física ou química? E prego enferrujando? Por quê?','Na equação 2H₂ + O₂ → 2H₂O, quem são os reagentes e quem é o produto?'],
+  mapa:{centro:'🧪 CIÊNCIAS', sub:'matéria · misturas · transformações · equações', ramos:[
+   {cor:'#1d8fb0', t:'⚛️ Matéria', itens:['Tem massa e ocupa espaço (ar, água, pedras); a luz não','Constituída por átomos','Moléculas: união de átomos (H₂O = 2 H + 1 O)']},
+   {cor:'#6d3fd6', t:'🥤 Substâncias e misturas', itens:['Pura: uma substância (ouro puro, água pura, NaCl)','Mistura: duas ou mais substâncias','Homogênea: uma fase (água + açúcar dissolvido)','Heterogênea: várias fases (água + óleo, salada de frutas)','Água mineral = mistura (sais)']},
+   {cor:'#c96a12', t:'🔥 Transformações', itens:['Física: não forma novas substâncias (gelo derretendo, papel cortado)','Química: forma novas substâncias (ferro enferrujando, bolo assando)','Cor, gás e calor: só indícios','Regra de ouro: física = mesma substância; química = novas']},
+   {cor:'#1f8a5a', t:'➡️ Equação química', itens:['Representa uma reação','Reagentes (iniciais) → Produtos (formados)','2H₂ + O₂ → 2H₂O','A seta separa os dois lados']}
+  ]},
+  recall:{terms:['matéria (massa + espaço)','a luz não é matéria','átomos','moléculas / H₂O','substância pura','mistura','homogênea (uma fase)','heterogênea (duas ou mais fases)','água mineral é mistura','transformação física','transformação química','novas substâncias','indícios (cor, gás, calor)','equação química','reagentes','produtos'],
+   keys:[['materia','matéria','massa','ocupa espaco','ocupa espaço'],['luz'],['atomo','átomo'],['molecula','molécula','h2o','h₂o'],['pura'],['mistura'],['homogenea','homogênea','uma fase','unica fase','única fase'],['heterogenea','heterogênea','duas fases','mais fases','varias fases','várias fases'],['mineral'],['fisica','física'],['quimica','química'],['nova','novas'],['cor','gas','gás','calor','indicio','indício'],['equacao','equação'],['reagente'],['produto']]},
+  story:[
+   {bg:'night', sky:'moon', actors:[{e:'🧒',x:'30%',y:'60%',a:'inL'},{e:'⏳',x:'64%',y:'46%',a:'float',big:1},{e:'🧪',x:'84%',y:'70%',a:'pop',small:1}], bubble:{t:'Hoje a viagem é para dentro das coisas!',x:'4%',y:'8%'}, label:'A viagem da matéria',
+    txt:'Helena, hoje a viagem não é no tempo: é <b>para dentro das coisas</b>. Vamos descobrir do que tudo é feito, o que é mistura, o que muda de verdade e como se escreve uma reação. Isso é a Ciência da <b>matéria</b>.'},
+   {bg:'day', sky:'sun', actors:[{e:'🪨',x:'22%',y:'68%',a:'pop'},{e:'💧',x:'44%',y:'50%',a:'float'},{e:'🎈',x:'66%',y:'40%',a:'float'},{e:'🧒',x:'84%',y:'62%',a:'inR',small:1}], label:'Matéria',
+    txt:'Primeira parada: o que é <b>matéria</b>? É tudo aquilo que <b>tem massa e ocupa espaço</b>. A pedra, a água, o ar dentro do balão e o nosso corpo são matéria. A <b>luz do Sol não é</b>: não tem massa nem ocupa espaço.'},
+   {bg:'day', sky:'sun', actors:[{e:'⚛️',x:'30%',y:'48%',a:'float',big:1},{e:'🔵',x:'62%',y:'40%',a:'pop',small:1},{e:'🔴',x:'72%',y:'52%',a:'pop',small:1},{e:'🔵',x:'82%',y:'40%',a:'pop',small:1}], bubble:{t:'H₂O: dois hidrogênios e um oxigênio!',x:'4%',y:'8%'}, label:'Átomos e moléculas',
+    txt:'Olhando bem de perto, tudo é feito de <b>átomos</b>: as pequenas unidades que constituem a matéria. Quando átomos se unem, formam <b>moléculas</b>. A água, H₂O, tem moléculas com <b>dois átomos de hidrogênio e um de oxigênio</b>.'},
+   {bg:'day', sky:'sun', actors:[{e:'🥇',x:'26%',y:'56%',a:'pop'},{e:'💧',x:'50%',y:'56%',a:'pop'},{e:'🧂',x:'74%',y:'56%',a:'pop'},{e:'✅',x:'50%',y:'28%',a:'float',small:1}], label:'Substância pura',
+    txt:'Agora, uma prateleira de laboratório. <b>Substância pura</b> é um material feito de <b>uma única substância</b>: ouro puro, água pura, cloreto de sódio puro. Cuidado com a pegadinha: a <b>água mineral</b> tem sais dissolvidos, então é <b>mistura</b>.'},
+   {bg:'day', sky:'sun', actors:[{e:'🥤',x:'36%',y:'54%',a:'pop',big:1},{e:'🍬',x:'62%',y:'36%',a:'float',small:1},{e:'🧒',x:'78%',y:'62%',a:'inR',small:1}], bubble:{t:'Parece só água, mas tem açúcar!',x:'4%',y:'8%'}, label:'Mistura homogênea',
+    txt:'Mistura é a combinação de <b>duas ou mais substâncias</b>. Esta água com açúcar totalmente dissolvido é uma <b>mistura homogênea</b>: aspecto uniforme, <b>uma única fase</b>. Parece uma coisa só, mas tem mais de uma substância.'},
+   {bg:'day', sky:'sun', actors:[{e:'🫗',x:'30%',y:'52%',a:'pop',big:1},{e:'🥗',x:'64%',y:'58%',a:'pop'},{e:'🏖️',x:'82%',y:'40%',a:'pop',small:1}], label:'Mistura heterogênea',
+    txt:'Já aqui, água e óleo não se misturam: dá para ver o óleo por cima. É uma <b>mistura heterogênea</b>: <b>duas ou mais fases</b> distinguíveis. Água e areia e salada de frutas também. Para lembrar: matéria → pura ou mistura; mistura → homogênea ou heterogênea.'},
+   {bg:'dusk', actors:[{e:'🧊',x:'28%',y:'56%',a:'pop'},{e:'➡️',x:'50%',y:'56%',a:'pop',small:1},{e:'💧',x:'72%',y:'56%',a:'float'},{e:'☀️',x:'80%',y:'24%',a:'float',small:1}], bubble:{t:'Continua sendo água!',x:'4%',y:'8%'}, label:'Transformação física',
+    txt:'Agora, as transformações. O gelo derreteu no sol: é uma <b>transformação física</b>. A matéria mudou de forma, tamanho ou estado, mas <b>não formou novas substâncias</b>. Gelo e água líquida continuam sendo <b>H₂O</b>.'},
+   {bg:'day', sky:'sun', actors:[{e:'✂️',x:'26%',y:'48%',a:'float'},{e:'📄',x:'40%',y:'62%',a:'pop'},{e:'🍫',x:'70%',y:'58%',a:'pop'},{e:'❄️',x:'84%',y:'36%',a:'float',small:1}], label:'Mais transformações físicas',
+    txt:'Outras físicas: <b>cortar papel</b> (continua papel), <b>derreter chocolate</b> (continua chocolate), <b>congelar água</b> (continua água). Se dá para voltar só juntando ou mudando a temperatura, é física.'},
+   {bg:'dusk', actors:[{e:'🔩',x:'30%',y:'56%',a:'pop'},{e:'➡️',x:'50%',y:'56%',a:'pop',small:1},{e:'🟤',x:'70%',y:'56%',a:'pop'},{e:'💧',x:'38%',y:'30%',a:'float',small:1}], bubble:{t:'Virou ferrugem: outra substância!',x:'44%',y:'8%'}, label:'Transformação química',
+    txt:'Este prego ficou na chuva e <b>enferrujou</b>. Isso é uma <b>transformação química</b>: uma reação em que <b>novas substâncias são formadas</b>. O ferro virou ferrugem, e não volta a ser ferro só esfriando.'},
+   {bg:'night', sky:'moon', actors:[{e:'🔥',x:'26%',y:'52%',a:'float'},{e:'🍳',x:'50%',y:'60%',a:'pop'},{e:'🎂',x:'74%',y:'56%',a:'pop'},{e:'💨',x:'34%',y:'26%',a:'float',small:1}], label:'Mais transformações químicas',
+    txt:'Também são químicas: <b>queimar madeira</b>, <b>cozinhar um ovo</b>, <b>assar um bolo</b>. Mudança de cor, liberação de gás ou calor <b>podem ser indícios</b>, mas sozinhos <b>não provam</b> que houve reação. O que prova é surgir substância nova.'},
+   {bg:'dusk', actors:[{e:'⚖️',x:'50%',y:'44%',a:'float',big:1},{e:'🧊',x:'24%',y:'66%',a:'pop'},{e:'🔩',x:'76%',y:'66%',a:'pop'}], bubble:{t:'Física = mesma. Química = nova.',x:'4%',y:'8%'}, label:'Regra de ouro',
+    txt:'A <b>regra de ouro</b>: <b>física = mesma substância; química = novas substâncias</b>. O segredo é sempre perguntar: surgiu alguma substância nova?'},
+   {bg:'day', sky:'sun', actors:[{e:'🔵',x:'22%',y:'56%',a:'pop'},{e:'➕',x:'36%',y:'56%',a:'pop',small:1},{e:'🔴',x:'48%',y:'56%',a:'pop'},{e:'➡️',x:'62%',y:'56%',a:'pop',small:1},{e:'💧',x:'78%',y:'56%',a:'float'}], label:'Equação química',
+    txt:'Como se escreve uma reação? Com uma <b>equação química</b>: 2H₂ + O₂ → 2H₂O. <b>Antes da seta</b> ficam os <b>reagentes</b>, as substâncias iniciais: hidrogênio e oxigênio. <b>Depois da seta</b>, o <b>produto</b>, a substância formada: água.'},
+   {bg:'day', sky:'sun', actors:[{e:'➡️',x:'50%',y:'48%',a:'float',big:1},{e:'🧒',x:'22%',y:'62%',a:'inL'},{e:'🧑‍🔬',x:'78%',y:'62%',a:'inR'}], bubble:{t:'A seta quer dizer "vira"!',x:'4%',y:'8%'}, label:'A seta',
+    txt:'A <b>seta</b> indica a transformação dos reagentes em produtos. Leia assim: hidrogênio <b>mais</b> oxigênio <b>produz</b> água. O mesmo vale para qualquer equação: <b>esquerda = reagentes, direita = produtos</b>.'},
+   {bg:'dusk', actors:[{e:'⚛️',x:'22%',y:'56%',a:'pop'},{e:'🥤',x:'42%',y:'56%',a:'pop'},{e:'🔥',x:'62%',y:'56%',a:'pop'},{e:'➡️',x:'82%',y:'56%',a:'pop'}], label:'Resumo da prova',
+    txt:'Resumo: <b>matéria</b> tem massa e ocupa espaço, é feita de <b>átomos</b>, que formam <b>moléculas</b>. <b>Substância pura</b> é uma só; <b>mistura</b> é duas ou mais: <b>homogênea</b> (uma fase) ou <b>heterogênea</b> (várias). <b>Física</b> não forma substância nova; <b>química</b> forma. <b>Reagentes → produtos</b>.'},
+   {bg:'night', sky:'moon', actors:[{e:'🧒',x:'50%',y:'56%',a:'pop',big:1},{e:'🏆',x:'22%',y:'36%',a:'float'},{e:'🧪',x:'78%',y:'32%',a:'float',small:1},{e:'⭐',x:'16%',y:'72%',a:'float',small:1}], label:'Viagem concluída!',
+    txt:'Viagem concluída! Você viu do que as coisas são feitas, aprendeu a separar puro de mistura, física de química, e a ler uma equação. Agora é com você, Helena: vá conquistar o Mundo 1!'}
+  ]
 }];
 
 /* HISTÓRIA ANIMADA — "A viagem da Helena à Idade Média". Uma cena por ideia da matéria. */
